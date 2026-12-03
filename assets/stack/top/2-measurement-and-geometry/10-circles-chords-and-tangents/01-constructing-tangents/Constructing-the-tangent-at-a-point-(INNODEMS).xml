@@ -1,0 +1,452 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Constructing the tangent at a point (INNODEMS)</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>A learner constructs the tangent to a circle with centre \(O\) at the point \(P\) on the circle, using only compasses and a straightedge. The radius is \(OP = {@r@}\) cm. The learner</p>
+<ol>
+<li>draws the radius \(OP\) and extends it beyond \(P\),</li>
+<li>marks the point \(Q\) on the extension so that \(PQ = OP\),</li>
+<li>draws equal arcs from \(O\) and from \(Q\) that cross at \(X\) and \(Y\),</li>
+<li>draws the line \(XY\).</li>
+</ol>
+
+<div style="text-align:center;" role="img" aria-label="A circle with centre O and a point P on it. The radius OP is extended to Q with PQ equal to OP. Arcs drawn from O and from Q cross at X above the line and Y below it, and the line XY passes through P.">
+[[jsxgraph width="460px" height="300px"]]
+var board = JXG.JSXGraph.initBoard(divid, {boundingbox: [-1.4, 1.35, 2.5, -1.35],
+    keepaspectratio: true, axis: false, showCopyright: false, showNavigation: false});
+
+function lbl(x, y, txt) {
+    board.create('text', [x, y, txt], {anchorX: 'middle', anchorY: 'middle', fontSize: 13, fixed: true, highlight: false,
+        cssStyle: 'color:#333;background-color:#fff;padding:0 2px;border-radius:3px;white-space:nowrap;'});
+}
+function pt(c, name, ox, oy) {
+    return board.create('point', c, {name: name, size: 2, fixed: true, fillColor: '#333', strokeColor: '#333',
+        label: {offset: [ox, oy], anchorX: 'middle', anchorY: 'middle'}});
+}
+
+var k = 1.4, h = Math.sqrt(k * k - 1);
+board.create('circle', [[0, 0], 1], {strokeColor: '#178a8a', strokeWidth: 1.5, fixed: true});
+board.create('segment', [[0, 0], [2, 0]], {strokeColor: '#555', strokeWidth: 1, fixed: true});
+board.create('arc', [[0, 0], [k * Math.cos(-0.9), k * Math.sin(-0.9)], [k * Math.cos(0.9), k * Math.sin(0.9)]], {strokeColor: '#999', dash: 2, fixed: true});
+board.create('arc', [[2, 0], [2 - k * Math.cos(0.9), k * Math.sin(0.9)], [2 - k * Math.cos(-0.9), k * Math.sin(-0.9)]], {strokeColor: '#999', dash: 2, fixed: true});
+board.create('line', [[1, h], [1, -h]], {strokeColor: '#c0392b', strokeWidth: 1.5, fixed: true});
+pt([0, 0], 'O', -10, -10); pt([1, 0], 'P', 10, -10); pt([2, 0], 'Q', 10, -10);
+pt([1, h], 'X', 12, 6); pt([1, -h], 'Y', 12, -6);
+[[/jsxgraph]]
+</div>
+
+<p>(a) How long is \(OQ\)?</p>
+<div>\( OQ = \) [[input:ans1]]\(\text{ cm}\) [[validation:ans1]] [[feedback:prt1]]</div>
+<p>(b) What is the angle between the line \(XY\) and the radius \(OP\)?</p>
+<div>Angle \( = \) [[input:ans2]]\(^\circ\) [[validation:ans2]] [[feedback:prt2]]</div>
+<p>(c) Why must \(Q\) be marked so that \(PQ = OP\)?</p>
+<div>[[input:ans3]] [[validation:ans3]] [[feedback:prt3]]</div>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>(a) \(Q\) is on the extension of \(OP\) with \(PQ = OP\), so \(OQ = OP + PQ = {@r@} + {@r@} = {@ta_oq@}\) cm.</p>
+<p>(b) The points \(X\) and \(Y\) are each the same distance from \(O\) as from \(Q\), so \(XY\) is the perpendicular bisector of \(OQ\). It meets \(OQ\), and therefore the radius \(OP\), at \(90^\circ\).</p>
+<p>(c) Because \(PQ = OP\), the point \(P\) is the midpoint of \(OQ\). The perpendicular bisector of \(OQ\) therefore passes through \(P\). A line through \(P\) perpendicular to the radius \(OP\) is the tangent at \(P\), so \(XY\) is the required tangent. The point \(Q\) is outside the circle, and \(X\) and \(Y\) need not lie on the circle.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>3</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+    <stackversion>
+      <text>2026063000</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[r : rand_with_step(3, 7, 1);      /* radius OP in cm */
+ta_oq : 2*r;                       /* PQ = OP, so OQ = 2r */
+ta_ang : 90;                       /* XY is perpendicular to OQ, hence to OP */
+ta3 : [[1, true, "It makes \\(P\\) the midpoint of \\(OQ\\), so the perpendicular bisector of \\(OQ\\) passes through \\(P\\)."],
+       [2, false, "It puts \\(Q\\) on the circle, so the line \\(XY\\) joins two points of the circle."],
+       [3, false, "It makes the arcs from \\(O\\) and \\(Q\\) meet on the circle, so \\(X\\) and \\(Y\\) lie on the circle."],
+       [4, false, "It makes triangle \\(OPQ\\) equilateral, so every angle in it is \\(60^\\circ\\)."]];
+ta3_ok : 1;]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text/>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>\( OP={@r@};\ OQ={@ta_oq@} \)</text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Daniel Murunga</p><p id="concept"></p><p id="reviewer"></p><p id="reviewer"></p><p id="description">Given the compasses-and-straightedge construction of the tangent at a point P on a circle, the student finds the length OQ and the angle between the constructed line and the radius, and chooses why PQ must equal OP.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[[[commonstring key="symbolicprtcorrectfeedback"/]] [[commonstring key="defaultprtcorrectfeedback"/]]]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[[[commonstring key="symbolicprtpartiallycorrectfeedback"/]] [[commonstring key="defaultprtpartiallycorrectfeedback"/]]]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[[[commonstring key="symbolicprtincorrectfeedback"/]] [[commonstring key="defaultprtincorrectfeedback"/]]]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
+    <variantsselectionseed/>
+    <input>
+      <name>ans1</name>
+      <type>numerical</type>
+      <tans>ta_oq</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>numerical</type>
+      <tans>ta_ang</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>radio</type>
+      <tans>ta3</tans>
+      <boxsize>1</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options>nonotanswered</options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct OQ = 2r.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>ta_oq</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-correct</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Gave OP or PQ (r) instead of OQ.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>r</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-onlyr</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>That is the length of \(OP\) (or \(PQ\)). The segment \(OQ\) is made of both of them.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-incorrect</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>\(OQ\) is made of \(OP\) and \(PQ\), and \(PQ = OP\).</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct 90 degrees.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>ta_ang</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-correct</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Gave 180 degrees.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>180</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-straight</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>The line \(XY\) crosses \(OP\); it does not continue it. Think about what kind of line joins two points that are equally far from \(O\) and from \(Q\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-incorrect</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>\(X\) and \(Y\) are equidistant from \(O\) and \(Q\), so \(XY\) is the perpendicular bisector of \(OQ\).</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct reason: P is the midpoint of OQ.</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta3_ok</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-correct</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-incorrect</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Where is \(P\) on the segment \(OQ\)? The arcs from \(O\) and \(Q\) construct the perpendicular bisector of \(OQ\), and the tangent at \(P\) must pass through \(P\) at right angles to \(OP\).</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1</deployedseed>
+    <deployedseed>2</deployedseed>
+    <deployedseed>3</deployedseed>
+    <deployedseed>10</deployedseed>
+    <deployedseed>17</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>All correct</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta_oq</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>90</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>1</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-correct</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Gave r, gave 180, chose Q on the circle</description>
+      <testinput>
+        <name>ans1</name>
+        <value>r</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>180</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-onlyr</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt2-0-F | prt2-straight</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt3-incorrect</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Other wrong values, chose equilateral</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta_oq+1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>60</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>4</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-incorrect</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt2-0-F | prt2-incorrect</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt3-incorrect</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description>A letter in the number box (invalid)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>q</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>90</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>1</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-correct</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>
