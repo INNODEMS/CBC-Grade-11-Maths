@@ -2,47 +2,97 @@
 <quiz>
   <question type="stack">
     <name>
-      <text>Calculating the side of a triangle given 2 sides and an obtuse angle</text>
+      <text>Calculating a side with the cosine rule when the included angle is obtuse</text>
     </name>
     <questiontext format="moodle_auto_format">
-      <text><![CDATA[<p>Two sides of a triangle have lengths \(a={@a@}\) and \(b={@b@}\). The included angle is \(C={@C_deg@}^\circ\).
-</p>
-<p>Use the cosine rule
-\(c^2=a^2+b^2-2ab\cos C\) to calculate the length of side \(c\).
-
-</p>
-
-<p>Give your answer to 2 decimal places.</p>
-<p>[[input:ans1]] [[validation:ans1]][[feedback:prt1]]</p>]]></text>
+      <text><![CDATA[<p>In triangle \(ABC\), two sides are \(a = BC = {@a@}\) cm and \(b = CA = {@b@}\) cm, and the angle between them is \(C = {@C_deg@}^\circ\).</p>
+<div style="text-align:center;" role="img" aria-label="Triangle ABC with sides a and b and the included angle C marked; side c is opposite angle C.">
+[[jsxgraph width="540px" height="360px"]]
+(function() {
+  var a = {#a#}, bb = {#b#}, Cd = {#C_deg#}, xd = {#xd#}, h = {#hB#}, cc = {#c_ans#};
+  var xmin = Math.min(0, xd) - 2, xmax = bb + 2;
+  var b = JXG.JSXGraph.initBoard(divid, {boundingbox:[xmin, h + 1.8, xmax, -2], axis:false, grid:false,
+      keepaspectratio:true, showNavigation:false, showCopyright:false});
+  var bold = {fontSize:16, cssStyle:'font-weight:bold'};
+  var pC = b.create('point', [0, 0], {name:'C', fixed:true, size:3, color:'#212121', label:JXG.deepCopy(bold, {offset:[-18, -6]})});
+  var pA = b.create('point', [bb, 0], {name:'A', fixed:true, size:3, color:'#212121', label:JXG.deepCopy(bold, {offset:[8, -6]})});
+  var pB = b.create('point', [xd, h], {name:'B', fixed:true, size:3, color:'#212121', label:JXG.deepCopy(bold, {offset:[-5, 14]})});
+  b.create('segment', [pC, pA], {strokeColor:'#1565c0', strokeWidth:3, fixed:true, highlight:false});
+  b.create('segment', [pC, pB], {strokeColor:'#e65100', strokeWidth:3, fixed:true, highlight:false});
+  b.create('segment', [pA, pB], {strokeColor:'#212121', strokeWidth:2.5, dash:3, fixed:true, highlight:false});
+  b.create('angle', [pA, pC, pB], {radius:0.9, name:'C = ' + Cd + '°', fillColor:'#ffd54f', fillOpacity:0.45, strokeColor:'#f57f17', fixed:true, label:{color:'#e65100', fontSize:13}});
+  var gx = (xd + bb)/3, gy = h/3;
+  function side(P, Q, txt, col) {
+    var mx = (P[0] + Q[0])/2, my = (P[1] + Q[1])/2, vx = mx - gx, vy = my - gy, L = Math.sqrt(vx*vx + vy*vy);
+    b.create('text', [mx + 0.8*vx/L, my + 0.8*vy/L, txt], {fixed:true, anchorX:'middle', anchorY:'middle', fontSize:14, color:col});
+  }
+  side([0, 0], [xd, h], 'a = ' + a, '#e65100');
+  side([bb, 0], [xd, h], 'c = ?', '#212121');
+  b.create('text', [bb/2 + (0), 0.35, 'b = ' + bb], {fixed:true, anchorX:'middle', fontSize:14, color:'#1565c0'});
+})();
+[[/jsxgraph]]
+</div>
+<p><strong>(a)</strong> Find the value of \(\cos C\), correct to 4 decimal places. </p>
+<div>\(\cos {@C_deg@}^\circ = \) [[input:ansc]] [[validation:ansc]] [[feedback:prtc]]</div>
+<p><strong>(b)</strong> Use the cosine rule to calculate the length of side \(c\). <i>Give your answer correct to 2 decimal places. </i></p>
+<div>\(c = \) [[input:ans1]] cm [[validation:ans1]] [[feedback:prt1]]</div>]]></text>
     </questiontext>
     <generalfeedback format="moodle_auto_format">
-      <text><![CDATA[<h3>Worked solution </h3>
+      <text><![CDATA[<h3>Worked solution</h3>
+<p>We know two sides and the angle <em>between</em> them (the included angle), so the cosine rule finds the third side.</p>
 
-<p>To calculate the length of side \(c\), use the cosine rule:</p>
-
-<p>\(c^2=a^2+b^2-2ab\cos C\)</p>
-
-<p><strong>Step 1: Identify the given values.</strong></p>
-
-<p>The known sides are \(a={@a@}\) and \(b={@b@}\), and the included angle is \(C={@C_deg@}^\circ\).</p>
-
-<p><strong>Step 2: Substitute into the cosine rule.</strong></p>
-
-<p>\(
-c^2=({@a@})^2+({@b@})^2-2({@a@})({@b@})\cos({@C_deg@}^\circ)
-\)</p>
-
-<p><strong>Step 3: Consider the obtuse angle.</strong></p>
-
-<p>Since \(C\) is obtuse, \(\cos C\) is negative. Therefore, the term \(-2ab\cos C\) is positive, increasing the value of \(c^2\).</p>
-
-<p><strong>Step 4: Calculate the side length.</strong></p>
-
-<p>\(c=\sqrt{a^2+b^2-2ab\cos C}\)</p>
-
-<p>Substituting the given values gives \(c\approx {@c_ans@}\). To 2 decimal places, the length of side \(c\) is <strong>{@round(c_ans*100)/100@}</strong>.</p>]]></text>
+<p><strong>Where the rule comes from.</strong> Draw the height \(BD\) from \(B\) to the line \(CA\). In the right-angled triangle \(BDC\), \(BD = a\sin C\) and \(CD = a\cos C\), so \(DA = b - a\cos C\).[[if test="is(C_deg>90)"]] (Here \(C\) is obtuse, so \(\cos C < 0\) and \(D\) lies on \(AC\) extended beyond \(C\); the same working holds.)[[/if]] Pythagoras in the green triangle \(BDA\) gives</p>
+\[ c^2 = (a\sin C)^2 + (b - a\cos C)^2 = a^2(\sin^2 C + \cos^2 C) + b^2 - 2ab\cos C = a^2 + b^2 - 2ab\cos C, \]
+<p>using \(\sin^2 C + \cos^2 C = 1\).</p>
+<div style="text-align:center;" role="img" aria-label="Triangle ABC with sides a and b and the included angle C marked; side c is opposite angle C.">
+[[jsxgraph width="540px" height="360px"]]
+(function() {
+  var a = {#a#}, bb = {#b#}, Cd = {#C_deg#}, xd = {#xd#}, h = {#hB#}, cc = {#c_ans#};
+  var xmin = Math.min(0, xd) - 2, xmax = bb + 2;
+  var b = JXG.JSXGraph.initBoard(divid, {boundingbox:[xmin, h + 1.8, xmax, -2], axis:false, grid:false,
+      keepaspectratio:true, showNavigation:false, showCopyright:false});
+  var bold = {fontSize:16, cssStyle:'font-weight:bold'};
+  var pC = b.create('point', [0, 0], {name:'C', fixed:true, size:3, color:'#212121', label:JXG.deepCopy(bold, {offset:[-18, -6]})});
+  var pA = b.create('point', [bb, 0], {name:'A', fixed:true, size:3, color:'#212121', label:JXG.deepCopy(bold, {offset:[8, -6]})});
+  var pB = b.create('point', [xd, h], {name:'B', fixed:true, size:3, color:'#212121', label:JXG.deepCopy(bold, {offset:[-5, 14]})});
+  var pD = b.create('point', [xd, 0], {name:'D', fixed:true, size:2, color:'#616161', label:{offset:[-4, -16], fontSize:13}});
+  if (xd < 0) { b.create('segment', [pD, pC], {strokeColor:'#9e9e9e', strokeWidth:1.5, dash:3, fixed:true}); }
+  b.create('polygon', [pD, pA, pB], {fillColor:'#c8e6c9', fillOpacity:0.55, borders:{strokeWidth:0}, vertices:{visible:false}, fixed:true, highlight:false});
+  b.create('segment', [pB, pD], {strokeColor:'#6a1b9a', strokeWidth:2, dash:2, fixed:true});
+  var r = 0.4, sx = (xd < bb) ? 1 : -1;
+  b.create('polygon', [[xd, 0], [xd + sx*r, 0], [xd + sx*r, r], [xd, r]], {fillColor:'none', borders:{strokeColor:'#6a1b9a', strokeWidth:1.5}, vertices:{visible:false}, fixed:true, highlight:false});
+  b.create('text', [xd - 0.15, h/2, 'a sin C'], {fixed:true, color:'#6a1b9a', fontSize:12, anchorX:'right', anchorY:'middle'});
+  b.create('text', [xd/2, -0.55, xd >= 0 ? 'a cos C' : '−a cos C'], {fixed:true, color:'#6a1b9a', fontSize:12, anchorX:'middle'});
+  b.create('text', [(xd + bb)/2, -1.15, 'b − a cos C'], {fixed:true, color:'#2e7d32', fontSize:12, anchorX:'middle'});
+  b.create('segment', [pC, pA], {strokeColor:'#1565c0', strokeWidth:3, fixed:true, highlight:false});
+  b.create('segment', [pC, pB], {strokeColor:'#e65100', strokeWidth:3, fixed:true, highlight:false});
+  b.create('segment', [pA, pB], {strokeColor:'#212121', strokeWidth:2.5, dash:0, fixed:true, highlight:false});
+  b.create('angle', [pA, pC, pB], {radius:0.9, name:'C = ' + Cd + '°', fillColor:'#ffd54f', fillOpacity:0.45, strokeColor:'#f57f17', fixed:true, label:{color:'#e65100', fontSize:13}});
+  var gx = (xd + bb)/3, gy = h/3;
+  function side(P, Q, txt, col) {
+    var mx = (P[0] + Q[0])/2, my = (P[1] + Q[1])/2, vx = mx - gx, vy = my - gy, L = Math.sqrt(vx*vx + vy*vy);
+    b.create('text', [mx + 0.8*vx/L, my + 0.8*vy/L, txt], {fixed:true, anchorX:'middle', anchorY:'middle', fontSize:14, color:col});
+  }
+  side([0, 0], [xd, h], 'a = ' + a, '#e65100');
+  side([bb, 0], [xd, h], 'c = ' + cc.toFixed(2), '#212121');
+  b.create('text', [bb/2 + (1.2), 0.35, 'b = ' + bb], {fixed:true, anchorX:'middle', fontSize:14, color:'#1565c0'});
+})();
+[[/jsxgraph]]
+</div>
+<h4>(a) The value of \(\cos C\)</h4>
+<p><strong>Step 1: the sign of \(\cos C\).</strong> \(C = {@C_deg@}^\circ\) is between \(90^\circ\) and \(180^\circ\), so it is in Quadrant II, where cosine is <em>negative</em>. Its reference angle is \(180^\circ - {@C_deg@}^\circ = {@180-C_deg@}^\circ\), so</p>
+\[ \cos {@C_deg@}^\circ = -\cos {@180-C_deg@}^\circ = {@dispdp(cosC,4)@}. \]
+<p>In the diagram, this is why the foot \(D\) of the height falls <em>outside</em> the triangle, beyond \(C\): the length \(CD = a\cos C\) is "negative".</p>
+<h4>(b) The length of \(c\)</h4>
+<p><strong>Step 2: substitute.</strong></p>
+\[ c^2 = {@a@}^2 + {@b@}^2 - 2 \times {@a@} \times {@b@} \times \cos {@C_deg@}^\circ. \]
+<p><strong>Step 3: work out each part.</strong> \({@a@}^2 + {@b@}^2 = {@a^2+b^2@}\) and \(2 \times {@a@} \times {@b@} = {@2*a*b@}\). With \(\cos {@C_deg@}^\circ = {@dispdp(cosC,4)@}\):</p>
+\[ c^2 = {@a^2+b^2@} - {@2*a*b@} \times ({@dispdp(cosC,4)@}) = {@dispdp(c_sq,4)@}. \]
+<p>[[if test="is(C_deg>90)"]]Because \(\cos C\) is negative, subtracting it <em>adds</em>: \(c^2\) is bigger than \(a^2 + b^2\), so \(c\) is the longest side.[[else]]Multiply \(2ab\) by \(\cos C\) first, then subtract (multiplication before subtraction).[[/if]]</p>
+<p><strong>Step 4: take the square root</strong> (a length is positive):</p>
+\[ c = \sqrt{ {@dispdp(c_sq,4)@} } = {@dispdp(c_ans,4)@} \approx {@dispdp(ta1,2)@} \text{ cm}. \]]]></text>
     </generalfeedback>
-    <defaultgrade>1</defaultgrade>
+    <defaultgrade>3</defaultgrade>
     <penalty>0.1</penalty>
     <hidden>0</hidden>
     <idnumber/>
@@ -50,26 +100,39 @@ c^2=({@a@})^2+({@b@})^2-2({@a@})({@b@})\cos({@C_deg@}^\circ)
       <text>2026063000</text>
     </stackversion>
     <questionvariables>
-      <text>/* Randomise the side lengths */
-a: rand(4)+6;
-b: rand(4)+4;
-
-/* Randomise an obtuse included angle in degrees */
-C_deg: 105+15*rand(5);
-C: C_deg*%pi/180;
-
-/* Apply the cosine rule */
-c_sq: a^2+b^2-2*a*b*cos(C);
-c_ans: float(sqrt(c_sq));</text>
+      <text>/* Obtuse included angle: a = 6..9, b = 4..7, C in {100, 110, 130, 140, 145, 150} (135 is left out: sin 135 = -cos 135, so two mistakes would look the same): 4 x 4 x 6 = 96 triangles.
+   (The angles differ from the general cosine rule question, which uses 30-75, 105 and 120.)
+   Everything is a decimal (float), so the model answers are numbers. */
+a : rand(4) + 6;
+b : rand(4) + 4;
+C_deg : rand([100, 110, 130, 140, 145, 150]);
+Cr : float(C_deg*%pi/180);
+cosC : float(cos(Cr));
+cr4 : float(round(10000*cosC)/10000);                /* (a) cos C to 4 d.p. */
+w_cpos : float(-cosC);                               /* sign dropped: cos of the angle 180 - C */
+w_crad : float(cos(C_deg));                          /* radian mode */
+w_csin : float(sin(Cr));                             /* used sine */
+c_sq : float(a^2 + b^2 - 2*a*b*cosC);
+c_ans : float(sqrt(c_sq));
+ta1 : float(round(100*c_ans)/100);
+/* common slips */
+w_nosqrt : c_sq;                                     /* forgot the square root */
+w_plus : float(sqrt(a^2 + b^2 + 2*a*b*cosC));        /* + instead of - */
+w_rad : float(sqrt(a^2 + b^2 - 2*a*b*cos(C_deg)));   /* calculator in radian mode */
+w_pyth : float(sqrt(a^2 + b^2));                     /* ignored the angle */
+/* for the derivation diagram: B = (a cos C, a sin C), D = foot of the height from B */
+xd : float(a*cosC);
+hB : float(a*sin(Cr));
+DA : float(b - a*cosC);</text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
     <questionnote format="html">
-      <text>{@c_ans@}</text>
+      <text>\(a = {@a@}, b = {@b@}, C = {@C_deg@}^\circ\): \(c = {@dispdp(ta1,2)@}\)</text>
     </questionnote>
     <questiondescription format="html">
-      <text/>
+      <text><![CDATA[<p>Objective: use the cosine rule with an obtuse included angle, recognising that cos C is negative.</p>]]></text>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
@@ -92,12 +155,32 @@ c_ans: float(sqrt(c_sq));</text>
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
       <type>algebraic</type>
-      <tans>c_ans</tans>
-      <boxsize>7</boxsize>
+      <tans>ta1</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords>sin,cos,tan,asin,acos,atan,arcsin,arccos,arctan,sqrt</forbidwords>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>ansc</name>
+      <type>algebraic</type>
+      <tans>cr4</tans>
+      <boxsize>8</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -117,14 +200,23 @@ c_ans: float(sqrt(c_sq));</text>
       <autosimplify>1</autosimplify>
       <feedbackstyle>1</feedbackstyle>
       <feedbackvariables>
-        <text/>
+        <text><![CDATA[/* the correct value to 2 d.p. (0.011 allows for rounding) */
+v : float(ans1);
+okc : is(abs(v - c_ans) <= 0.011);
+nosq : is(abs(v - w_nosqrt) <= 0.011);
+plus : is(abs(v - w_plus) <= 0.011);
+radm : is(abs(v - w_rad) <= 0.011);
+/* follow-through: c worked out correctly from the student's own cos C in part (a) */
+csqs : float(a^2 + b^2 - 2*a*b*float(ansc));
+ecf : if csqs > 0 then is(abs(v - float(sqrt(csqs))) <= 0.011) else false;
+pyth : is(abs(v - w_pyth) <= 0.011);]]></text>
       </feedbackvariables>
       <node>
         <name>0</name>
         <description/>
         <answertest>AlgEquiv</answertest>
-        <sans>ans1</sans>
-        <tans>c_ans</tans>
+        <sans>okc</sans>
+        <tans>true</tans>
         <testoptions/>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
@@ -138,12 +230,482 @@ c_ans: float(sqrt(c_sq));</text>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
+        <falsenextnode>1</falsenextnode>
         <falseanswernote>prt1-1-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
       </node>
+      <node>
+        <name>1</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ecf</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You have used your value of \(\cos C\) from part (a) correctly, but that value is not right. Correct part (a) first.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>nosq</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>That is the value of \(c^2\). Take the square root to find \(c\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>plus</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Check the sign. \(\cos C\) is negative, so \(-2ab\cos C\) is <em>positive</em>: subtracting a negative number adds. Your answer is too small.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>4</falsenextnode>
+        <falseanswernote>prt1-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>radm</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-5-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your calculator seems to be in radian mode. Switch it to degree mode and try again.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>5</falsenextnode>
+        <falseanswernote>prt1-5-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>5</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>pyth</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-6-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>That is \(\sqrt{a^2 + b^2}\), which is only right when \(C = 90^\circ\). For an obtuse angle, \(c\) is longer than that: include the term \(-2ab\cos C\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-6-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Substitute \(a\), \(b\) and \(C\) into \(c^2 = a^2 + b^2 - 2ab\cos C\), work out \(c^2\), then take the square root.</p>]]></text>
+        </falsefeedback>
+      </node>
     </prt>
+    <prt>
+      <name>prtc</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text><![CDATA[vc : float(ansc);
+okc4 : is(abs(vc - cosC) <= 0.0006);
+cpos : is(abs(vc - w_cpos) <= 0.0006);
+crad : is(abs(vc - w_crad) <= 0.0006);
+csin : is(abs(vc - w_csin) <= 0.0006);]]></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>okc4</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtc-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prtc-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>cpos</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtc-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Check the sign. An obtuse angle is in Quadrant II, where cosine is negative.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prtc-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>crad</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtc-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your calculator seems to be in radian mode. Switch it to degree mode and try again.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prtc-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>csin</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtc-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>That is \(\sin C\). Use the cosine button.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtc-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Use your calculator in degree mode to find \(\\cos C\), and round to 4 decimal places.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1701</deployedseed>
+    <deployedseed>1702</deployedseed>
+    <deployedseed>1703</deployedseed>
+    <deployedseed>1704</deployedseed>
+    <deployedseed>1705</deployedseed>
+    <deployedseed>1706</deployedseed>
+    <deployedseed>1707</deployedseed>
+    <deployedseed>1708</deployedseed>
+    <deployedseed>1709</deployedseed>
+    <deployedseed>1710</deployedseed>
+    <deployedseed>1711</deployedseed>
+    <deployedseed>1712</deployedseed>
+    <deployedseed>1713</deployedseed>
+    <deployedseed>1714</deployedseed>
+    <deployedseed>1715</deployedseed>
+    <deployedseed>1716</deployedseed>
+    <deployedseed>1717</deployedseed>
+    <deployedseed>1718</deployedseed>
+    <deployedseed>1719</deployedseed>
+    <deployedseed>1720</deployedseed>
+    <deployedseed>1721</deployedseed>
+    <deployedseed>1722</deployedseed>
+    <deployedseed>1723</deployedseed>
+    <deployedseed>1724</deployedseed>
+    <deployedseed>1725</deployedseed>
+    <deployedseed>1726</deployedseed>
+    <deployedseed>1727</deployedseed>
+    <deployedseed>1728</deployedseed>
+    <deployedseed>1729</deployedseed>
+    <deployedseed>1730</deployedseed>
+    <deployedseed>1731</deployedseed>
+    <deployedseed>1732</deployedseed>
+    <deployedseed>1733</deployedseed>
+    <deployedseed>1734</deployedseed>
+    <deployedseed>1735</deployedseed>
+    <deployedseed>1736</deployedseed>
+    <deployedseed>1737</deployedseed>
+    <deployedseed>1738</deployedseed>
+    <deployedseed>1739</deployedseed>
+    <deployedseed>1740</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Both parts correct</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ansc</name>
+        <value>cr4</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtc</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtc-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Sign of cos C dropped in (a); (b) worked out from it (follow-through)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>w_plus</value>
+      </testinput>
+      <testinput>
+        <name>ansc</name>
+        <value>w_cpos</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtc</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prtc-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Radian mode in (a); forgot the square root in (b)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>w_nosqrt</value>
+      </testinput>
+      <testinput>
+        <name>ansc</name>
+        <value>w_crad</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtc</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prtc-3-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description>Correct cos C, but added instead of subtracted in (b)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>w_plus</value>
+      </testinput>
+      <testinput>
+        <name>ansc</name>
+        <value>cr4</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-4-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtc</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtc-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>5</testcase>
+      <description>Used sine in (a); radian mode in (b)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>w_rad</value>
+      </testinput>
+      <testinput>
+        <name>ansc</name>
+        <value>w_csin</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-5-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtc</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prtc-4-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>6</testcase>
+      <description>Other wrong cos C; ignored the angle in (b)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>w_pyth</value>
+      </testinput>
+      <testinput>
+        <name>ansc</name>
+        <value>cr4+5</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-6-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtc</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prtc-4-F</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>7</testcase>
+      <description>Other wrong answer in (b)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1+200</value>
+      </testinput>
+      <testinput>
+        <name>ansc</name>
+        <value>cr4</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-6-F</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtc</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtc-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>8</testcase>
+      <description>Invalid: cos typed in (a)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ansc</name>
+        <value>cos(C_deg)</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>( prt1-1-T ]</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtc</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty/>
+        <expectedanswernote>[ prtc-1-F | prtc-2-F | prtc-3-T ]</expectedanswernote>
+      </expected>
+    </qtest>
   </question>
 </quiz>

@@ -5,59 +5,85 @@
       <text>Using the sine rule to find a side</text>
     </name>
     <questiontext format="moodle_auto_format">
-      <text><![CDATA[<p>Consider triangle \(ABC\), where:</p>
-
-<ul>
-    <li>\(A={@A@}^\circ\)</li>
-    <li>\(B={@B@}^\circ\)</li>
-    <li>\(a=BC={@side_a@}\text{ cm}\)</li>
-</ul>
-
-<p><strong>(a)</strong> Calculate the length of side \(b=AC\) using the Sine Rule.</p>
-
-<p>[[input:ans1]]</p>
-<p>[[validation:ans1]][[feedback:prt1]]</p>
-
-<p><strong>Instructions:</strong> Give your answer correct to 2 decimal places.</p>]]></text>
+      <text><![CDATA[<p>In triangle \(ABC\), angle \(A = {@A@}^\circ\), angle \(B = {@B@}^\circ\) and side \(a = BC = {@side_a@}\) cm.</p>
+<div style="text-align:center;" role="img" aria-label="Triangle ABC with angles A and B marked, side a = BC given and side b = AC to be found.">
+[[jsxgraph width="560px" height="380px"]]
+(function() {
+  var Adeg = {#A#}, Bdeg = {#B#}, Cdeg = {#C#}, a = {#side_a#}, bb = {#side_b#}, c = {#side_c#};
+  var Ar = Adeg*Math.PI/180, dx = bb*Math.cos(Ar), h = bb*Math.sin(Ar);
+  var pad = 2.4;
+  var b = JXG.JSXGraph.initBoard(divid, {boundingbox:[-pad, h + pad, c + pad, -pad], axis:false, grid:false,
+      keepaspectratio:true, showNavigation:false, showCopyright:false});
+  var pA = b.create('point', [0, 0], {name:'A', fixed:true, size:3, color:'#212121', label:{offset:[-18, -6], fontSize:16, cssStyle:'font-weight:bold'}});
+  var pB = b.create('point', [c, 0], {name:'B', fixed:true, size:3, color:'#212121', label:{offset:[8, -6], fontSize:16, cssStyle:'font-weight:bold'}});
+  var pC = b.create('point', [dx, h], {name:'C', fixed:true, size:3, color:'#212121', label:{offset:[-5, 14], fontSize:16, cssStyle:'font-weight:bold'}});
+  b.create('segment', [pA, pB], {strokeColor:'#212121', strokeWidth:2.5, fixed:true, highlight:false});
+  b.create('segment', [pB, pC], {strokeColor:'#e65100', strokeWidth:3, fixed:true, highlight:false});
+  b.create('segment', [pC, pA], {strokeColor:'#1565c0', strokeWidth:3, dash:3, fixed:true, highlight:false});
+  b.create('angle', [pB, pA, pC], {radius:1.1, name:'A = ' + Adeg + '°', fillColor:'#64b5f6', fillOpacity:0.35, strokeColor:'#1565c0', fixed:true, label:{color:'#1565c0', fontSize:13}});
+  b.create('angle', [pC, pB, pA], {radius:1.1, name:'B = ' + Bdeg + '°', fillColor:'#ffb74d', fillOpacity:0.4, strokeColor:'#e65100', fixed:true, label:{color:'#e65100', fontSize:13}});
+  b.create('angle', [pA, pC, pB], {radius:0.9, name:'C  ' , fillColor:'#e0e0e0', fillOpacity:0.4, strokeColor:'#616161', fixed:true, label:{color:'#616161', fontSize:12}});
+  var gx = (dx + c)/3, gy = h/3;
+  function side(P, Q, txt, col) {
+    var mx = (P[0] + Q[0])/2, my = (P[1] + Q[1])/2, vx = mx - gx, vy = my - gy, L = Math.sqrt(vx*vx + vy*vy);
+    b.create('text', [mx + 0.95*vx/L, my + 0.95*vy/L, txt], {fixed:true, anchorX:'middle', anchorY:'middle', fontSize:14, color:col});
+  }
+  side([c, 0], [dx, h], 'a = ' + a + ' cm', '#e65100');
+  side([0, 0], [dx, h], 'b = ?', '#1565c0');
+  side([0, 0], [c, 0], 'c', '#424242');
+})();
+[[/jsxgraph]]
+</div>
+<p>Use the sine rule to calculate the length of side \(b\). <i>Give your answer correct to 2 decimal places. </i></p>
+<div>\(b = \) [[input:ans1]] cm [[validation:ans1]] [[feedback:prt1]]</div>]]></text>
     </questiontext>
     <generalfeedback format="moodle_auto_format">
       <text><![CDATA[<h3>Worked solution</h3>
-
-<p>We are given:</p>
-
-<ul>
-    <li>\(A={@A@}^\circ\)</li>
-    <li>\(B={@B@}^\circ\)</li>
-    <li>\(a={@side_a@}\text{ cm}\)</li>
-</ul>
-
-<p>We need to calculate the length of side \(b\).</p>
-
-<p><strong>Step 1: Recall the Sine Rule.</strong></p>
-
-<p>The Sine Rule states that:</p>
-
-\(\dfrac{a}{\sin A}=\dfrac{b}{\sin B}\)
-
-<p><strong>Step 2: Rearrange the formula.</strong></p>
-
-<p>Making \(b\) the subject gives:</p>
-
-\(b=\dfrac{a\sin B}{\sin A}\)
-
-<p><strong>Step 3: Substitute the known values.</strong></p>
-
-\(b=\dfrac{{@side_a@}\times\sin{@B@}^\circ}{\sin{@A@}^\circ}\)
-
-<p><strong>Step 4: Calculate the answer.</strong></p>
-
-\(b\approx{@ta1@}\text{ cm}\)
-
-<p><strong>Final Answer:</strong></p>
-
-\(\boxed{b={@ta1@}\text{ cm}}\)
-
-<p>Remember to use degree mode when evaluating the trigonometric ratios and round your answer to 2 decimal places.</p>]]></text>
+<p><strong>Step 1: choose the right pair.</strong> The sine rule pairs each side with the angle opposite it. We know side \(a\) and its opposite angle \(A\), and we want side \(b\), which is opposite angle \(B\). So we use</p>
+\[ \frac{a}{\sin A} = \frac{b}{\sin B}. \]
+<p><em>Why this works:</em> in the diagram, the height \(h = CD\) splits the triangle into two right-angled triangles. In the blue one \(h = b\sin A\), and in the orange one \(h = a\sin B\). Setting these equal gives \(b\sin A = a\sin B\), which is the sine rule. Here \(h = {@side_a@}\sin {@B@}^\circ = {@dispdp(hval,2)@}\) cm.</p>
+<div style="text-align:center;" role="img" aria-label="Triangle ABC with angles A and B marked, side a = BC given and side b = AC to be found.">
+[[jsxgraph width="560px" height="380px"]]
+(function() {
+  var Adeg = {#A#}, Bdeg = {#B#}, Cdeg = {#C#}, a = {#side_a#}, bb = {#side_b#}, c = {#side_c#};
+  var Ar = Adeg*Math.PI/180, dx = bb*Math.cos(Ar), h = bb*Math.sin(Ar);
+  var pad = 2.4;
+  var b = JXG.JSXGraph.initBoard(divid, {boundingbox:[-pad, h + pad, c + pad, -pad], axis:false, grid:false,
+      keepaspectratio:true, showNavigation:false, showCopyright:false});
+  var pA = b.create('point', [0, 0], {name:'A', fixed:true, size:3, color:'#212121', label:{offset:[-18, -6], fontSize:16, cssStyle:'font-weight:bold'}});
+  var pB = b.create('point', [c, 0], {name:'B', fixed:true, size:3, color:'#212121', label:{offset:[8, -6], fontSize:16, cssStyle:'font-weight:bold'}});
+  var pC = b.create('point', [dx, h], {name:'C', fixed:true, size:3, color:'#212121', label:{offset:[-5, 14], fontSize:16, cssStyle:'font-weight:bold'}});
+  var pD = b.create('point', [dx, 0], {name:'D', fixed:true, size:2, color:'#616161', label:{offset:[-4, -14], fontSize:13}});
+  b.create('polygon', [pA, pD, pC], {fillColor:'#bbdefb', fillOpacity:0.5, borders:{strokeWidth:0}, vertices:{visible:false}, fixed:true, highlight:false});
+  b.create('polygon', [pD, pB, pC], {fillColor:'#ffe0b2', fillOpacity:0.5, borders:{strokeWidth:0}, vertices:{visible:false}, fixed:true, highlight:false});
+  b.create('segment', [pC, pD], {strokeColor:'#6a1b9a', strokeWidth:2, dash:2, fixed:true, highlight:false});
+  b.create('polygon', [[dx, 0], [dx + 0.45, 0], [dx + 0.45, 0.45], [dx, 0.45]], {fillColor:'none', borders:{strokeColor:'#6a1b9a', strokeWidth:1.5}, vertices:{visible:false}, fixed:true, highlight:false});
+  b.create('text', [dx + 0.15, h/2, 'h'], {fixed:true, color:'#6a1b9a', fontSize:14, anchorY:'middle'});
+  b.create('text', [dx/2 - 0.4, h/2 + 1.1, 'h = b sin A'], {fixed:true, color:'#1565c0', fontSize:12, anchorX:'right'});
+  b.create('text', [(dx + c)/2 + 0.4, h/2 + 1.1, 'h = a sin B'], {fixed:true, color:'#e65100', fontSize:12, anchorX:'left'});
+  b.create('segment', [pA, pB], {strokeColor:'#212121', strokeWidth:2.5, fixed:true, highlight:false});
+  b.create('segment', [pB, pC], {strokeColor:'#e65100', strokeWidth:3, fixed:true, highlight:false});
+  b.create('segment', [pC, pA], {strokeColor:'#1565c0', strokeWidth:3, dash:0, fixed:true, highlight:false});
+  b.create('angle', [pB, pA, pC], {radius:1.1, name:'A = ' + Adeg + '°', fillColor:'#64b5f6', fillOpacity:0.35, strokeColor:'#1565c0', fixed:true, label:{color:'#1565c0', fontSize:13}});
+  b.create('angle', [pC, pB, pA], {radius:1.1, name:'B = ' + Bdeg + '°', fillColor:'#ffb74d', fillOpacity:0.4, strokeColor:'#e65100', fixed:true, label:{color:'#e65100', fontSize:13}});
+  b.create('angle', [pA, pC, pB], {radius:0.9, name:'C = ' + Cdeg + '°', fillColor:'#e0e0e0', fillOpacity:0.4, strokeColor:'#616161', fixed:true, label:{color:'#616161', fontSize:12}});
+  var gx = (dx + c)/3, gy = h/3;
+  function side(P, Q, txt, col) {
+    var mx = (P[0] + Q[0])/2, my = (P[1] + Q[1])/2, vx = mx - gx, vy = my - gy, L = Math.sqrt(vx*vx + vy*vy);
+    b.create('text', [mx + 0.95*vx/L, my + 0.95*vy/L, txt], {fixed:true, anchorX:'middle', anchorY:'middle', fontSize:14, color:col});
+  }
+  side([c, 0], [dx, h], 'a = ' + a + ' cm', '#e65100');
+  side([0, 0], [dx, h], 'b = ' + bb.toFixed(2) + ' cm', '#1565c0');
+  side([0, 0], [c, 0], 'c', '#424242');
+})();
+[[/jsxgraph]]
+</div>
+<p><strong>Step 2: make \(b\) the subject.</strong> Multiply both sides by \(\sin B\):</p>
+\[ b = \frac{a\sin B}{\sin A}. \]
+<p><strong>Step 3: substitute and calculate</strong> (calculator in degree mode):</p>
+\[ b = \frac{ {@side_a@} \times \sin {@B@}^\circ }{ \sin {@A@}^\circ } = \frac{ {@side_a@} \times {@dispdp(float(sin(Brd)),4)@} }{ {@dispdp(float(sin(Ar)),4)@} } = {@dispdp(side_b,4)@} \approx {@dispdp(ta1,2)@} \text{ cm}. \]
+<p><strong>Check:</strong> \(B = {@B@}^\circ\) is larger than \(A = {@A@}^\circ\), so \(b\) should be longer than \(a = {@side_a@}\) cm, because the larger side is opposite the larger angle. It is.</p>
+<p><strong>Final answer:</strong> \(b = {@dispdp(ta1,2)@}\) cm.</p>]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0.1</penalty>
@@ -67,32 +93,34 @@
       <text>2026063000</text>
     </stackversion>
     <questionvariables>
-      <text>/* Randomly select angle A: 35, 40, 45, 50 or 55 degrees */
-A: 35+5*rand(5);
-
-/* Randomly select angle B: 60, 65, 70, 75 or 80 degrees */
-B: 60+5*rand(5);
-
-/* Randomly select the known side a: 8 to 15 cm */
-side_a: 8+rand(8);
-
-/* Calculate the third angle */
-C: 180-A-B;
-
-/* Calculate the unknown side b using the Sine Rule */
-side_b: side_a*sin(B*%pi/180)/sin(A*%pi/180);
-
-/* Round the answer to 2 decimal places */
-ta1: round(side_b*100)/100;</text>
+      <text><![CDATA[/* B = 60..80 and A = 35..55 (steps of 5), a = 8..15 cm; C = 180 - A - B >= 45.
+   Isosceles cases with C = B (A = 40, B = 70 and A = 50, B = 65) are left out: there side c = side b, so using
+   angle C by mistake would still give the right answer. 23 angle pairs x 8 sides = 184 distinct triangles.
+   All values use float(), so the model answer is a number (exact forms such as sin(13*%pi/36) cannot be rounded). */
+B : 60 + 5*rand(5);
+A : rand(delete(180 - 2*B, [35, 40, 45, 50, 55]));
+side_a : 8 + rand(8);
+C : 180 - A - B;
+Ar : float(A*%pi/180);
+Brd : float(B*%pi/180);
+Crd : float(C*%pi/180);
+side_b : float(side_a*sin(Brd)/sin(Ar));
+ta1 : float(round(100*side_b)/100);
+side_c : float(side_a*sin(Crd)/sin(Ar));          /* for the diagram */
+hval : float(side_a*sin(Brd));                     /* height from C to AB, for the worked solution */
+/* common slips */
+w_inv : float(side_a*sin(Ar)/sin(Brd));            /* ratio upside down */
+w_rad : float(side_a*sin(B)/sin(A));               /* calculator in radian mode */
+w_c : float(round(100*side_c)/100);                /* used angle C: that is side c */]]></text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
     <questionnote format="html">
-      <text>{@ta1@}</text>
+      <text>\(A = {@A@}^\circ, B = {@B@}^\circ, a = {@side_a@}\): \(b = {@dispdp(ta1,2)@}\)</text>
     </questionnote>
     <questiondescription format="html">
-      <text/>
+      <text><![CDATA[<p>Objective: use the sine rule (from h = a sin B = b sin A) to find a side of a triangle.</p>]]></text>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
@@ -115,17 +143,19 @@ ta1: round(side_b*100)/100;</text>
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
       <type>algebraic</type>
       <tans>ta1</tans>
-      <boxsize>7</boxsize>
+      <boxsize>8</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
-      <forbidwords/>
+      <forbidwords>sin,cos,tan,asin,acos,atan,arcsin,arccos,arctan</forbidwords>
       <allowwords/>
       <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
@@ -140,14 +170,19 @@ ta1: round(side_b*100)/100;</text>
       <autosimplify>1</autosimplify>
       <feedbackstyle>1</feedbackstyle>
       <feedbackvariables>
-        <text/>
+        <text><![CDATA[/* accept the correct value to 2 d.p. (0.011 allows for rounding) */
+v : float(ans1);
+okb : is(abs(v - side_b) <= 0.011);
+inv : is(abs(v - w_inv) <= 0.011);
+rad : is(abs(v - w_rad) <= 0.011);
+usedC : is(abs(v - side_c) <= 0.011);]]></text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description>Checks for the correct value of the side</description>
+        <description/>
         <answertest>AlgEquiv</answertest>
-        <sans>ans1</sans>
-        <tans>ta1</tans>
+        <sans>okb</sans>
+        <tans>true</tans>
         <testoptions/>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
@@ -161,12 +196,241 @@ ta1: round(side_b*100)/100;</text>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
+        <falsenextnode>1</falsenextnode>
         <falseanswernote>prt1-1-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
       </node>
+      <node>
+        <name>1</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>inv</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your fraction is upside down. Start from \(\dfrac{a}{\sin A} = \dfrac{b}{\sin B}\) and multiply both sides by \(\sin B\), so \(\sin B\) goes on <em>top</em>.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>rad</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your calculator seems to be in radian mode. Switch it to degree mode and try again.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>usedC</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>That is the length of side \(c\). Side \(b\) is opposite angle \(B\), so use \(\sin B\) in the numerator.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Pair each side with the angle opposite it: \(\dfrac{a}{\sin A} = \dfrac{b}{\sin B}\). Then make \(b\) the subject.</p>]]></text>
+        </falsefeedback>
+      </node>
     </prt>
+    <deployedseed>1401</deployedseed>
+    <deployedseed>1402</deployedseed>
+    <deployedseed>1403</deployedseed>
+    <deployedseed>1404</deployedseed>
+    <deployedseed>1405</deployedseed>
+    <deployedseed>1406</deployedseed>
+    <deployedseed>1407</deployedseed>
+    <deployedseed>1408</deployedseed>
+    <deployedseed>1409</deployedseed>
+    <deployedseed>1410</deployedseed>
+    <deployedseed>1411</deployedseed>
+    <deployedseed>1412</deployedseed>
+    <deployedseed>1413</deployedseed>
+    <deployedseed>1414</deployedseed>
+    <deployedseed>1415</deployedseed>
+    <deployedseed>1416</deployedseed>
+    <deployedseed>1417</deployedseed>
+    <deployedseed>1418</deployedseed>
+    <deployedseed>1419</deployedseed>
+    <deployedseed>1420</deployedseed>
+    <deployedseed>1421</deployedseed>
+    <deployedseed>1422</deployedseed>
+    <deployedseed>1423</deployedseed>
+    <deployedseed>1424</deployedseed>
+    <deployedseed>1425</deployedseed>
+    <deployedseed>1426</deployedseed>
+    <deployedseed>1427</deployedseed>
+    <deployedseed>1428</deployedseed>
+    <deployedseed>1429</deployedseed>
+    <deployedseed>1430</deployedseed>
+    <deployedseed>1431</deployedseed>
+    <deployedseed>1432</deployedseed>
+    <deployedseed>1433</deployedseed>
+    <deployedseed>1434</deployedseed>
+    <deployedseed>1435</deployedseed>
+    <deployedseed>1436</deployedseed>
+    <deployedseed>1437</deployedseed>
+    <deployedseed>1438</deployedseed>
+    <deployedseed>1439</deployedseed>
+    <deployedseed>1440</deployedseed>
+    <deployedseed>1</deployedseed>
+    <deployedseed>2</deployedseed>
+    <deployedseed>3</deployedseed>
+    <deployedseed>4</deployedseed>
+    <deployedseed>5</deployedseed>
+    <deployedseed>6</deployedseed>
+    <deployedseed>7</deployedseed>
+    <deployedseed>8</deployedseed>
+    <deployedseed>9</deployedseed>
+    <deployedseed>10</deployedseed>
+    <deployedseed>11</deployedseed>
+    <deployedseed>12</deployedseed>
+    <deployedseed>13</deployedseed>
+    <deployedseed>14</deployedseed>
+    <deployedseed>15</deployedseed>
+    <deployedseed>16</deployedseed>
+    <deployedseed>17</deployedseed>
+    <deployedseed>18</deployedseed>
+    <deployedseed>19</deployedseed>
+    <deployedseed>20</deployedseed>
+    <deployedseed>21</deployedseed>
+    <deployedseed>22</deployedseed>
+    <deployedseed>23</deployedseed>
+    <deployedseed>24</deployedseed>
+    <deployedseed>25</deployedseed>
+    <deployedseed>26</deployedseed>
+    <deployedseed>27</deployedseed>
+    <deployedseed>28</deployedseed>
+    <deployedseed>29</deployedseed>
+    <deployedseed>30</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Correct to 2 d.p.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Sine rule ratio upside down</description>
+      <testinput>
+        <name>ans1</name>
+        <value>w_inv</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Calculator in radian mode</description>
+      <testinput>
+        <name>ans1</name>
+        <value>w_rad</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-3-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description>Used angle C (gives side c)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>w_c</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-4-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>5</testcase>
+      <description>Other wrong answer</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1+1</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-4-F</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>6</testcase>
+      <description>Invalid: trigonometric function typed</description>
+      <testinput>
+        <name>ans1</name>
+        <value>sin(B)</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
+      </expected>
+    </qtest>
   </question>
 </quiz>

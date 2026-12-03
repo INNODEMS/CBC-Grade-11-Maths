@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Seeing the horizon from a mountain (INNODEMS)</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Model the Earth as a sphere of radius \(R = 6400\) km. From the summit of a mountain of height \(h\) km, the line of sight to the horizon is a tangent to the Earth.</p>
+
+<div style="text-align:center;" role="img" aria-label="Part of a circle with centre O representing the Earth. A point P above the surface at height h. A tangent from P touches the circle at the horizon point H. OH is a radius and OP passes through the foot of the mountain.">
+[[jsxgraph width="420px" height="420px"]]
+var board = JXG.JSXGraph.initBoard(divid, {boundingbox: [-1.5, 1.6, 1.5, -1.4],
+    keepaspectratio: true, axis: false, showCopyright: false, showNavigation: false});
+
+function lbl(x, y, txt) {
+    board.create('text', [x, y, txt], {anchorX: 'middle', anchorY: 'middle', fontSize: 13, fixed: true, highlight: false,
+        cssStyle: 'color:#333;background-color:#fff;padding:0 2px;border-radius:3px;white-space:nowrap;'});
+}
+function pt(c, name, ox, oy) {
+    return board.create('point', c, {name: name, size: 2, fixed: true, fillColor: '#333', strokeColor: '#333',
+        label: {offset: [ox, oy], anchorX: 'middle', anchorY: 'middle'}});
+}
+
+var d = 1.35, a = Math.acos(1 / d);
+var Hc = [Math.sin(a), Math.cos(a)], Pc = [0, d], Oc = [0, 0];
+board.create('circle', [Oc, 1], {strokeColor: '#178a8a', strokeWidth: 1.5, fixed: true});
+board.create('segment', [Pc, Hc], {strokeColor: '#333', strokeWidth: 1.5, fixed: true});
+board.create('segment', [Oc, Hc], {strokeColor: '#555', strokeWidth: 1, fixed: true});
+board.create('segment', [Oc, Pc], {strokeColor: '#555', strokeWidth: 1, dash: 2, fixed: true});
+pt(Oc, 'O', -10, -8); pt(Pc, 'P', -10, 8); pt(Hc, 'H', 10, 8);
+lbl(-0.12, 1.17, 'h');
+lbl(0.5 * Hc[0] + 0.12, 0.5 * Hc[1], 'R');
+[[/jsxgraph]]
+</div>
+
+<p>(a) {@n1@} is \({@h1@}\) km high. Find the distance \(PH\) from its summit to the horizon, to the nearest kilometre.</p>
+<div>\( PH = \) [[input:ans1]]\(\text{ km}\) [[validation:ans1]] [[feedback:prt1]]</div>
+<p>(b) {@n2@} is \({@h2@}\) km high. Find the distance from its summit to the horizon, to the nearest kilometre.</p>
+<div>Distance \( = \) [[input:ans2]]\(\text{ km}\) [[validation:ans2]] [[feedback:prt2]]</div>
+<p>(c) Imagine a peak as high as {@n2@} standing \({@Dist@}\) km from the summit of {@n1@}. Ignoring the air and the weather, could the two summits see each other?</p>
+<div>[[input:ans3]] [[validation:ans3]] [[feedback:prt3]]</div>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>The line of sight \(PH\) is a tangent, so it is perpendicular to the radius \(OH\). In the right-angled triangle \(OHP\), \(OH = R\) and \(OP = R + h\), so</p>
+\[ PH^2 = (R + h)^2 - R^2 = 2Rh + h^2. \]
+<p>(a) \(PH = \sqrt{2\times 6400\times {@h1@} + {@h1@}^2} \approx {@ta_d1@}\) km.</p>
+<p>(b) \(PH = \sqrt{2\times 6400\times {@h2@} + {@h2@}^2} \approx {@ta_d2@}\) km.</p>
+<p>(c) The longest line of sight between the two summits just grazes the Earth. It is made of the two tangent lengths, \({@ta_d1@} + {@ta_d2@} = {@ta_d1 + ta_d2@}\) km. The summits would be \({@Dist@}\) km apart, so {@if visible then "they would be close enough to see each other." else "the curve of the Earth would be in the way and they could not see each other."@}</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>3</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+    <stackversion>
+      <text>2026111800</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/* Summits and heights in km. Earth radius 6400 km, as in the textbook. */
+R : 6400;
+places : [["Mount Kenya", 5.199], ["Mount Kilimanjaro", 5.895], ["Mount Elgon", 4.321],
+          ["Ol Donyo Lesatima in the Aberdares", 3.999], ["Mount Longonot", 2.776]];
+two : rand_selection(places, 2);
+n1 : two[1][1];  h1 : two[1][2];
+n2 : two[2][1];  h2 : two[2][2];
+ta_d1 : round(float(sqrt(2*R*h1 + h1^2)));   /* horizon distance, nearest km */
+ta_d2 : round(float(sqrt(2*R*h2 + h2^2)));
+wrong1 : float(sqrt(R*h1));                  /* dropped the factor 2 */
+wrong2 : float(sqrt(R*h2));
+sg : rand([-1, 1]);
+Dist : 10*round((ta_d1 + ta_d2 + sg*rand_with_step(30, 60, 10))/10);
+visible : is(Dist < ta_d1 + ta_d2);
+ta3 : [[1, visible, "Yes, the two summits could see each other."],
+       [2, not(visible), "No, the curve of the Earth would hide each summit from the other."]];
+ta3_ok : if visible then 1 else 2;
+ta3_bad : 3 - ta3_ok;              /* the wrong choice, for testing */]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text/>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>\( {@n1@}:{@ta_d1@},\ {@n2@}:{@ta_d2@},\ D={@Dist@},\ \text{visible}={@visible@} \)</text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Daniel Murunga</p><p id="concept"></p><p id="reviewer"></p><p id="reviewer"></p><p id="description">Given the heights of two East African summits and the radius of the Earth, the student uses the tangent to the Earth and Pythagoras' theorem to find each horizon distance, and decides whether two such summits a given distance apart could see each other.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[[[commonstring key="symbolicprtcorrectfeedback"/]] [[commonstring key="defaultprtcorrectfeedback"/]]]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[[[commonstring key="symbolicprtpartiallycorrectfeedback"/]] [[commonstring key="defaultprtpartiallycorrectfeedback"/]]]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[[[commonstring key="symbolicprtincorrectfeedback"/]] [[commonstring key="defaultprtincorrectfeedback"/]]]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
+    <variantsselectionseed/>
+    <input>
+      <name>ans1</name>
+      <type>numerical</type>
+      <tans>ta_d1</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>numerical</type>
+      <tans>ta_d2</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>radio</type>
+      <tans>ta3</tans>
+      <boxsize>1</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options>nonotanswered</options>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct horizon distance from the first summit.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>ta_d1</tans>
+        <testoptions>1</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-correct</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Used sqrt(R*h), dropping the factor 2.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>wrong1</tans>
+        <testoptions>1</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-nofactor2</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Expand \((R + h)^2 - R^2\) carefully. It is \(2Rh + h^2\), not \(Rh\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-incorrect</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>The tangent \(PH\) meets the radius \(OH\) at a right angle, and \(OP = R + h\). Use Pythagoras' theorem in triangle \(OHP\).</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct horizon distance from the second summit.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>ta_d2</tans>
+        <testoptions>1</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-correct</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Used sqrt(R*h), dropping the factor 2.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>wrong2</tans>
+        <testoptions>1</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-nofactor2</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Expand \((R + h)^2 - R^2\) carefully. It is \(2Rh + h^2\), not \(Rh\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-incorrect</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Use the same method as in part (a), with the height of the second summit.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct visibility decision.</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta3_ok</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-correct</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-incorrect</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>A line of sight that just grazes the Earth is made of the two tangent lengths from (a) and (b). Compare their total with the distance between the summits.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1</deployedseed>
+    <deployedseed>2</deployedseed>
+    <deployedseed>3</deployedseed>
+    <deployedseed>4</deployedseed>
+    <deployedseed>5</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>All correct</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta_d1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_d2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3_ok</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-correct</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Dropped the factor 2 twice, wrong decision</description>
+      <testinput>
+        <name>ans1</name>
+        <value>wrong1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>wrong2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3_bad</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-nofactor2</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt2-0-F | prt2-nofactor2</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt3-incorrect</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Other wrong distances</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta_d1+20</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_d2-20</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3_ok</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-incorrect</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt2-0-F | prt2-incorrect</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-correct</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description>A letter in the number box (invalid)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>k</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_d2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3_ok</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-correct</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

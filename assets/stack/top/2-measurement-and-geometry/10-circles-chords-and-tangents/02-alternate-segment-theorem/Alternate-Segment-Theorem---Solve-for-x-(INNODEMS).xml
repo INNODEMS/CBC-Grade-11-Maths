@@ -8,7 +8,9 @@
       <text><![CDATA[<p>In the figure, \(PT\) is a tangent to the circle at \(T\), \(TQ\) is a chord, and \(S\) lies in the alternate segment. The marked angles are</p>
 \[ \angle PTQ = ({@e1@})^\circ \qquad\text{and}\qquad \angle TSQ = ({@e2@})^\circ . \]
 
+<div style="text-align:center;" role="img" aria-label="A circle with T at the bottom and the tangent PT drawn horizontally, with P to the right of T. The chord TQ rises to the right. A point S on the far arc, in the alternate segment, is joined to T and Q. The angle PTQ between the tangent and the chord and the inscribed angle TSQ at S are each marked with one of the two expressions in x given above.">
 [[jsxgraph width="470px" height="470px"]]
+(function () {
 var A  = {#taA#};
 var a1 = {#a1#}, b1 = {#b1#};
 var a2 = {#a2#}, b2 = {#b2#};
@@ -28,8 +30,18 @@ var aT  = 270;
 function lin(a, b) {
     var s = a + 'x';
     if (b > 0)      s += ' + ' + b;
-    else if (b < 0) s += ' - ' + (-b);
+    else if (b < 0) s += ' \u2212 ' + (-b);   // true minus sign
     return '(' + s + ')°';
+}
+
+// Angle label on the bisector of the minor angle AVB, at distance r from V, on a white backing.
+function angLabel(V, A, B, r, txt) {
+    var ax = A.X() - V.X(), ay = A.Y() - V.Y(), bx = B.X() - V.X(), by = B.Y() - V.Y();
+    var la = Math.sqrt(ax * ax + ay * ay), lb = Math.sqrt(bx * bx + by * by);
+    var ux = ax / la + bx / lb, uy = ay / la + by / lb, lu = Math.sqrt(ux * ux + uy * uy);
+    board.create('text', [V.X() + r * ux / lu, V.Y() + r * uy / lu, txt],
+        {anchorX: 'middle', anchorY: 'middle', fixed: true, fontSize: 15, highlight: false,
+         cssStyle: 'background-color:#fff;padding:0 3px;border-radius:3px;white-space:nowrap;'});
 }
 
 var O = board.create('point', [0, 0], {visible: false, fixed: true});
@@ -59,24 +71,29 @@ board.create('segment', [S, Q], {strokeColor: '#333', strokeWidth: 1.5, fixed: t
 board.create('angle', [P, T, Q],
     {radius: 0.7, type: 'sector', selection: 'minor',
      fillColor: '#90caf9', fillOpacity: 0.5, strokeColor: '#1565c0',
-     name: lin(a1, b1), fixed: true});
+     withLabel: false, fixed: true});
+angLabel(T, P, Q, 1.6, lin(a1, b1));
 
 board.create('angle', [T, S, Q],
     {radius: 0.6, type: 'sector', selection: 'minor',
      fillColor: '#c5e1a5', fillOpacity: 0.5, strokeColor: '#558b2f',
-     name: lin(a2, b2), fixed: true});
+     withLabel: false, fixed: true});
+angLabel(S, T, Q, 1.7, lin(a2, b2));
+})();
 [[/jsxgraph]]
+</div>
 
-<div>(a) Find \( x = \) [[input:ans1]]\(^\circ\) [[validation:ans1]] [[feedback:prt1]]</div>
+<div>(a) Find \( x = \) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</div>
 <div>(b) Hence find \( \angle PTQ = \) [[input:ans2]]\(^\circ\) [[validation:ans2]] [[feedback:prt2]]</div>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>By the <strong>Alternate Segment Theorem</strong>, the tangent-chord angle equals the inscribed angle in the alternate segment, so \( \angle PTQ = \angle TSQ \):</p>
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p><strong>(a)</strong> By the <strong>Alternate Segment Theorem</strong>, the tangent-chord angle equals the inscribed angle in the alternate segment, so \( \angle PTQ = \angle TSQ \):</p>
 \[ {@e1@} \;=\; {@e2@}. \]
-<p>Collecting terms gives \( {@a1-a2@}\,x = {@b2-b1@} \), so</p>
+<p>The two angles are <em>equal</em>, not supplementary. Collecting the \(x\) terms on one side and the numbers on the other (changing the sign of each term you move across) gives \( {@(a1-a2)*x = b2-b1@} \), so</p>
 \[ x = {@taX@}. \]
 <p><strong>(b)</strong> Substituting back,</p>
-\[ \angle PTQ = ({@e1@}) = ({@a1@}\times {@taX@} + {@b1@})^\circ = {@taA@}^\circ , \]
+\[ \angle PTQ = ({@e1@})^\circ = ({@if b1=0 then ev(a1*taX,simp=false) else ev(a1*taX+b1,simp=false)@})^\circ = {@taA@}^\circ , \]
 <p>and as a check \( \angle TSQ = {@taA@}^\circ \) too.</p>]]></text>
     </generalfeedback>
     <defaultgrade>2</defaultgrade>
@@ -84,10 +101,10 @@ board.create('angle', [T, S, Q],
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
-      <text>2026010500</text>
+      <text>2026063000</text>
     </stackversion>
     <questionvariables>
-      <text>/* Design backwards: pick the solution x0 and common angle A, then build two
+      <text><![CDATA[/* Design backwards: pick the solution x0 and common angle A, then build two
    distinct linear expressions that both equal A at x = x0. */
 A  : rand([45,50,55,60]);
 x0 : rand([8,9,10,11,12,13,14,15]);
@@ -98,7 +115,11 @@ b2 : A - a2*x0;
 e1 : a1*x + b1;
 e2 : a2*x + b2;
 taX : x0;
-taA : A;</text>
+taA : A;
+/* Diagnostic values. xs: the angles wrongly treated as supplementary (e1 + e2 = 180).
+   xs - x0 = (180 - 2A)/(a1 + a2) >= 60/7, so xs is never x0, -x0 or near them. */
+xs : (180 - b1 - b2)/(a1 + a2);
+xsign : -x0;]]></text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
@@ -106,30 +127,32 @@ taA : A;</text>
     <questionnote format="moodle_auto_format">
       <text>\( \angle PTQ=({@e1@})^\circ,\ \angle TSQ=({@e2@})^\circ;\ x={@taX@},\ \angle PTQ={@taA@}^\circ \)</text>
     </questionnote>
-    <questiondescription format="moodle_auto_format">
-      <text/>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Daniel Murunga</p><p id="concept"></p><p id="reviewer"></p><p id="reviewer"></p><p id="description">Given a tangent-chord angle and the inscribed angle in the alternate segment as two linear expressions in x, the student equates them by the Alternate Segment Theorem, solves for x and then finds the angle.</p>]]></text>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
     <assumereal>0</assumereal>
     <prtcorrect format="html">
-      <text>Correct answer, well done.</text>
+      <text><![CDATA[[[commonstring key="symbolicprtcorrectfeedback"/]] [[commonstring key="defaultprtcorrectfeedback"/]]]]></text>
     </prtcorrect>
     <prtpartiallycorrect format="html">
-      <text>Your answer is partially correct.</text>
+      <text><![CDATA[[[commonstring key="symbolicprtpartiallycorrectfeedback"/]] [[commonstring key="defaultprtpartiallycorrectfeedback"/]]]]></text>
     </prtpartiallycorrect>
     <prtincorrect format="html">
-      <text>Incorrect answer.</text>
+      <text><![CDATA[[[commonstring key="symbolicprtincorrectfeedback"/]] [[commonstring key="defaultprtincorrectfeedback"/]]]]></text>
     </prtincorrect>
     <decimals>.</decimals>
     <scientificnotation>*10</scientificnotation>
-    <multiplicationsign>none</multiplicationsign>
+    <multiplicationsign>dot</multiplicationsign>
     <sqrtsign>1</sqrtsign>
     <complexno>i</complexno>
     <inversetrig>cos-1</inversetrig>
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
@@ -194,10 +217,60 @@ taA : A;</text>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
-        <falseanswernote>prt1-incorrect</falseanswernote>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-0-F</falseanswernote>
         <falsefeedback format="html">
-          <text><![CDATA[<p>Set the two marked angles equal (not supplementary): \( \angle PTQ = \angle TSQ \) by the Alternate Segment Theorem. Then collect the \(x\) terms and solve the linear equation. See the worked solution.</p>]]></text>
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Sign slip: moved a term across the equals sign without changing its sign, giving -x0.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>xsign</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-sign</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You set the angles equal, which is right, but a sign went wrong when you collected terms. When a term moves to the other side of the equation its sign changes. Check too that your \(x\) makes \( \angle PTQ \) a positive angle.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Treated the angles as supplementary (e1 + e2 = 180).</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>xs</tans>
+        <testoptions>0.05</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-supp</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>It looks as though you made the two angles add up to \(180^\circ\). The Alternate Segment Theorem says the tangent-chord angle is <strong>equal</strong> to the inscribed angle in the alternate segment, so set the two expressions equal to each other.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-other</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>By the Alternate Segment Theorem the two marked angles are equal, so set the two expressions equal to each other. Then collect the \(x\) terms on one side and the numbers on the other, and divide. Check your \(x\) by substituting it into both expressions: they should give the same angle.</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -236,6 +309,31 @@ taA : A;</text>
       </node>
       <node>
         <name>1</name>
+        <description>An angle must be positive: no follow-through credit for a zero or negative angle.</description>
+        <answertest>GT</answertest>
+        <sans>ans2</sans>
+        <tans>0</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>prt2-pos</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-negative</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>An angle in a figure cannot be zero or negative. Re-solve part (a) so that your \(x\) gives a positive angle, then substitute again.</p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
         <description>Follow-through: angle consistent with the student's own x.</description>
         <answertest>NumAbsolute</answertest>
         <sans>ans2</sans>
@@ -248,7 +346,7 @@ taA : A;</text>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt2-followthrough</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>Your method is right: you substituted your \(x\) into \(({@e1@})\). But your value of \(x\) is not correct, so re-solve part (a) and substitute again.</p>]]></text>
+          <text><![CDATA[<p>Your method is right: you substituted your \(x\) into \(({@e1@})^\circ\). But your value of \(x\) is not correct, so re-solve part (a) and substitute again.</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
@@ -256,7 +354,7 @@ taA : A;</text>
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt2-incorrect</falseanswernote>
         <falsefeedback format="html">
-          <text><![CDATA[<p>Not correct. Once you have \(x\), substitute it into \( \angle PTQ = ({@e1@}) \). See the worked solution.</p>]]></text>
+          <text><![CDATA[<p>Substitute your value of \(x\) into the expression for \( \angle PTQ \) and evaluate it. As a check, the expression for \( \angle TSQ \) should give the same angle.</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -307,13 +405,13 @@ taA : A;</text>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.3333333</expectedpenalty>
-        <expectedanswernote>prt1-incorrect</expectedanswernote>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-other</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
         <expectedscore>1.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt2-followthrough</expectedanswernote>
+        <expectedanswernote>prt2-0-F | prt2-pos | prt2-followthrough</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
@@ -337,7 +435,7 @@ taA : A;</text>
         <name>prt2</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.3333333</expectedpenalty>
-        <expectedanswernote>prt2-incorrect</expectedanswernote>
+        <expectedanswernote>prt2-0-F | prt2-pos | prt2-incorrect</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
@@ -355,13 +453,85 @@ taA : A;</text>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.3333333</expectedpenalty>
-        <expectedanswernote>prt1-incorrect</expectedanswernote>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-other</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.3333333</expectedpenalty>
-        <expectedanswernote>prt2-incorrect</expectedanswernote>
+        <expectedanswernote>prt2-0-F | prt2-pos | prt2-incorrect</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>5</testcase>
+      <description>Sign slip gives x = -x0; a negative angle in (b) gets no follow-through</description>
+      <testinput>
+        <name>ans1</name>
+        <value>xsign</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>-5</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-sign</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt2-0-F | prt2-negative</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>6</testcase>
+      <description>Angles treated as supplementary (x rounded to 2 d.p.); (b) correct</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ev(round(100*xs)/100.0,simp)</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>taA</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-supp</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>7</testcase>
+      <description>Invalid: a letter in the x box is rejected; (b) needs x, so it does not fire either</description>
+      <testinput>
+        <name>ans1</name>
+        <value>y</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>taA</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
       </expected>
     </qtest>
   </question>

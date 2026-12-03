@@ -9,6 +9,7 @@
 \[ AP = {@AP@}\text{ cm}, \qquad PB = {@PB@}\text{ cm}, \qquad CP = {@CP@}\text{ cm}, \]
 <p>and the length \(PD = x\) cm is unknown. Find \(PD\).</p>
 
+<div role="img" aria-label="A circle with chords AB and CD crossing at the point P inside it. AP is {#AP#} cm, PB is {#PB#} cm, CP is {#CP#} cm, and PD is marked x cm.">
 [[jsxgraph width="470px" height="470px"]]
 var AP = {#AP#}, PB = {#PB#}, CP = {#CP#}, PD = {#PD#};
 
@@ -45,29 +46,38 @@ var A = board.create('point', Ap, {name: 'A', size: 2, fixed: true, fillColor: '
 var B = board.create('point', Bp, {name: 'B', size: 2, fixed: true, fillColor: '#333', strokeColor: '#333', label: {offset: [10, 8], anchorX: 'left', anchorY: 'bottom'}});
 var C = board.create('point', Cp, {name: 'C', size: 2, fixed: true, fillColor: '#333', strokeColor: '#333', label: {offset: [-10, -8], anchorX: 'right', anchorY: 'top'}});
 var D = board.create('point', Dp, {name: 'D', size: 2, fixed: true, fillColor: '#333', strokeColor: '#333', label: {offset: [0, 12], anchorX: 'middle', anchorY: 'bottom'}});
-var P = board.create('point', [0, 0], {name: 'P', size: 2, fixed: true, fillColor: '#333', strokeColor: '#333', label: {offset: [9, -4], anchorX: 'left', anchorY: 'top'}});
+// P's label sits in the free wedge between PB (20 deg) and PD (75 deg); the four length labels lie outside it.
+var P = board.create('point', [0, 0], {name: 'P', size: 2, fixed: true, fillColor: '#333', strokeColor: '#333', label: {offset: [8, 9], anchorX: 'left', anchorY: 'bottom'}});
 
 board.create('segment', [A, B], {strokeColor: '#1565c0', strokeWidth: 2.5, fixed: true});
 board.create('segment', [C, D], {strokeColor: '#d32f2f', strokeWidth: 2.5, fixed: true});
 
 var nAB = [-uy, ux], nCD = [-vy, vx], off = 0.55;
+// Label at the midpoint of p1-p2, pushed off the chord along the normal n (side sgn).
+// The anchor follows the normal so the whole text sits on that side, clear of the chord.
 function lbl(p1, p2, n, sgn, txt) {
+    var nx = sgn * n[0], ny = sgn * n[1];
     board.create('text',
-        [(p1[0] + p2[0]) / 2 + sgn * off * n[0], (p1[1] + p2[1]) / 2 + sgn * off * n[1], txt],
-        {anchorX: 'middle', anchorY: 'middle', fontSize: 13, fixed: true, cssStyle: 'color:#333'});
+        [(p1[0] + p2[0]) / 2 + off * nx, (p1[1] + p2[1]) / 2 + off * ny, txt],
+        {anchorX: nx > 0.35 ? 'left' : (nx < -0.35 ? 'right' : 'middle'),
+         anchorY: ny > 0.35 ? 'bottom' : (ny < -0.35 ? 'top' : 'middle'),
+         fontSize: 13, fixed: true, highlight: false,
+         cssStyle: 'color:#333;background-color:#fff;padding:0 2px;border-radius:3px;white-space:nowrap;'});
 }
 lbl(Ap, [0, 0], nAB,  1, AP + ' cm');
 lbl([0, 0], Bp, nAB, -1, PB + ' cm');
 lbl(Cp, [0, 0], nCD,  1, CP + ' cm');
 lbl([0, 0], Dp, nCD,  1, 'x cm');
 [[/jsxgraph]]
+</div>
 
-<div>\( PD = \) [[input:ans1]]\(\text{ cm}\) [[validation:ans1]] [[feedback:prt1]]</div>]]></text>
+<div>\( PD = \) [[input:ans1]]\(\text{ cm}\) [[validation:ans1]]</div>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>When two chords intersect inside a circle, the product of the two parts of one chord equals the product of the two parts of the other:</p>
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>By the Intersecting Chords Theorem, when two chords cross inside a circle, the product of the two parts of one chord equals the product of the two parts of the other. Each product uses the two pieces of the <em>same</em> chord, measured from the crossing point \(P\):</p>
 \[ AP \cdot PB = CP \cdot PD. \]
-<p>Substituting the given lengths,</p>
+<p>Substitute the three known lengths and divide by \(CP\) to isolate the unknown part:</p>
 \[ {@AP@} \cdot {@PB@} = {@CP@} \cdot PD \;\;\Longrightarrow\;\; PD = \frac{{@AP@} \cdot {@PB@}}{{@CP@}} = \frac{{@AP*PB@}}{{@CP@}} = {@ta1@}. \]
 <p>So \(PD = {@ta1@}\) cm.</p>]]></text>
     </generalfeedback>
@@ -76,7 +86,7 @@ lbl([0, 0], Dp, nCD,  1, 'x cm');
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
-      <text>2025010100</text>
+      <text>2026063000</text>
     </stackversion>
     <questionvariables>
       <text><![CDATA[/* Design backwards via the factor parametrisation
@@ -86,7 +96,8 @@ lbl([0, 0], Dp, nCD,  1, 'x cm');
    one at random. Constraints: p#q and r#s (so each given length and the answer are
    distinct, and the additive distractor differs from the answer); AP#PB (the two
    mispairing distractors stay distinct); CP#PD (answer not equal to CP); all four
-   parts in [2,12]; chord totals <= 15. Over this whole space the answer and the
+   parts in [2,12]; chord totals <= 15; AP+PB > CP (so the additive
+   distractor is a positive length). Over this whole space the answer and the
    three distractors are pairwise distinct, so marking is deterministic. */
 params : sublist(
   create_list([p,q,r,s], p,1,4, q,1,4, r,2,5, s,2,5),
@@ -95,7 +106,8 @@ params : sublist(
     and z[1]*z[3]#z[2]*z[4] and z[1]*z[4]#z[2]*z[3]
     and z[1]*z[3]>=2 and z[1]*z[3]<=12 and z[2]*z[4]>=2 and z[2]*z[4]<=12
     and z[1]*z[4]>=2 and z[1]*z[4]<=12 and z[2]*z[3]>=2 and z[2]*z[3]<=12
-    and z[1]*z[3]+z[2]*z[4]<=15 and z[1]*z[4]+z[2]*z[3]<=15 )));
+    and z[1]*z[3]+z[2]*z[4]<=15 and z[1]*z[4]+z[2]*z[3]<=15
+    and z[1]*z[3]+z[2]*z[4]>z[1]*z[4] )));
 sel : rand(params);
 AP : sel[1]*sel[3];
 PB : sel[2]*sel[4];
@@ -107,25 +119,25 @@ wrong_cross : CP*PB/AP;      /* mispairing: AP*PD = CP*PB  (paired AP with PD) *
 wrong_pair : AP*CP/PB;       /* mispairing: AP*CP = PD*PB  (paired AP with CP) */]]></text>
     </questionvariables>
     <specificfeedback format="html">
-      <text/>
+      <text>[[feedback:prt1]]</text>
     </specificfeedback>
     <questionnote format="moodle_auto_format">
       <text>\( AP={@AP@},\ PB={@PB@},\ CP={@CP@},\ PD={@ta1@} \) cm</text>
     </questionnote>
-    <questiondescription format="moodle_auto_format">
-      <text/>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Daniel Murunga</p><p id="concept"></p><p id="reviewer"></p><p id="reviewer"></p><p id="description">Given two chords AB and CD of a circle that intersect at P, with AP, PB and CP known, the student uses the Intersecting Chords Theorem to find the remaining segment PD.</p>]]></text>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
     <assumereal>0</assumereal>
     <prtcorrect format="html">
-      <text>Correct answer, well done.</text>
+      <text><![CDATA[[[commonstring key="symbolicprtcorrectfeedback"/]] [[commonstring key="defaultprtcorrectfeedback"/]]]]></text>
     </prtcorrect>
     <prtpartiallycorrect format="html">
-      <text>Your answer is partially correct.</text>
+      <text><![CDATA[[[commonstring key="symbolicprtpartiallycorrectfeedback"/]] [[commonstring key="defaultprtpartiallycorrectfeedback"/]]]]></text>
     </prtpartiallycorrect>
     <prtincorrect format="html">
-      <text>Incorrect answer.</text>
+      <text><![CDATA[[[commonstring key="symbolicprtincorrectfeedback"/]] [[commonstring key="defaultprtincorrectfeedback"/]]]]></text>
     </prtincorrect>
     <decimals>.</decimals>
     <scientificnotation>*10</scientificnotation>
@@ -136,6 +148,8 @@ wrong_pair : AP*CP/PB;       /* mispairing: AP*CP = PD*PB  (paired AP with CP) *
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
@@ -151,8 +165,8 @@ wrong_pair : AP*CP/PB;       /* mispairing: AP*CP = PD*PB  (paired AP with CP) *
       <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
-      <mustverify>1</mustverify>
-      <showvalidation>3</showvalidation>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
       <options/>
     </input>
     <prt>
@@ -274,10 +288,10 @@ wrong_pair : AP*CP/PB;       /* mispairing: AP*CP = PD*PB  (paired AP with CP) *
     <deployedseed>8008</deployedseed>
     <qtest>
       <testcase>1</testcase>
-      <description>Correct answer</description>
+      <description>Correct answer, from the theorem AP*PB/CP</description>
       <testinput>
         <name>ans1</name>
-        <value>ta1</value>
+        <value>AP*PB/CP</value>
       </testinput>
       <expected>
         <name>prt1</name>
@@ -296,8 +310,8 @@ wrong_pair : AP*CP/PB;       /* mispairing: AP*CP = PD*PB  (paired AP with CP) *
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-additive</expectedanswernote>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-additive</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
@@ -310,8 +324,8 @@ wrong_pair : AP*CP/PB;       /* mispairing: AP*CP = PD*PB  (paired AP with CP) *
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-cross</expectedanswernote>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-cross</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
@@ -324,8 +338,8 @@ wrong_pair : AP*CP/PB;       /* mispairing: AP*CP = PD*PB  (paired AP with CP) *
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-mispair</expectedanswernote>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-2-F | prt1-mispair</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
@@ -338,8 +352,22 @@ wrong_pair : AP*CP/PB;       /* mispairing: AP*CP = PD*PB  (paired AP with CP) *
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-other</expectedanswernote>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-2-F | prt1-other</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>6</testcase>
+      <description>Invalid: a letter in the number box is rejected at validation</description>
+      <testinput>
+        <name>ans1</name>
+        <value>w</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
       </expected>
     </qtest>
   </question>

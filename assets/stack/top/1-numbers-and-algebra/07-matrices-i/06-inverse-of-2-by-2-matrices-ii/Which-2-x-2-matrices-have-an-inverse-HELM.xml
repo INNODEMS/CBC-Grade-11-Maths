@@ -2,27 +2,27 @@
 <quiz>
   <question type="stack">
     <name>
-      <text>Which 2 x 2 matrices have an inverse? HELM</text>
+      <text>Determining which 2x2 matrices have an inverse</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p class="HELM_exercise">Exercise</p>
-<p>Which of the following matrices are invertible?</p>
-<ol class="HELM_parts">
-<li><p>\(A = {@A@}\) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p></li>
-<li><p>\(B = {@B@}\) [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</p></li>
-<li><p>\(C = {@C@}\) [[input:ans3]] [[validation:ans3]] [[feedback:prt3]]</p></li>
-<li><p>\(D = {@D@}\) [[input:ans4]] [[validation:ans4]] [[feedback:prt4]]</p></li>
-<li><p>\(E = {@E@}\) [[input:ans5]] [[validation:ans5]] [[feedback:prt5]]</p></li>
+      <text><![CDATA[<p>Determine whether each of the following \(2 \times 2\) matrices is invertible:</p>
+<ol style="list-style-type: lower-alpha;">
+  <li><p>\(A = {@A@}\) &nbsp; [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p></li>
+  <li><p>\(B = {@B@}\) &nbsp; [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</p></li>
+  <li><p>\(C = {@C@}\) &nbsp; [[input:ans3]] [[validation:ans3]] [[feedback:prt3]]</p></li>
+  <li><p>\(D = {@D@}\) &nbsp; [[input:ans4]] [[validation:ans4]] [[feedback:prt4]]</p></li>
+  <li><p>\(E = {@E@}\) &nbsp; [[input:ans5]] [[validation:ans5]] [[feedback:prt5]]</p></li>
 </ol>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>Recall that a \(2 \times 2\) has an inverse if and only if its determinant is nonzero.</p>
-<ol class="HELM_parts">
-    <li>The determinant of \(A = {@A@}\) is \(\det A  = {@detWithSteps(A), simp=false@}= {@ev(detWithSteps(A),simp)@} \neq 0\). Therefore, \(A\) is <b>invertible</b>.</li>
-    <li>The determinant of \(B = {@B@}\) is \(\det B = {@detWithSteps(B), simp=false@} = {@ev(detWithSteps(B),simp)@} \neq 0\). Therefore, \(B\) is <b>invertible</b>.</li>
-    <li>The determinant of \(C = {@C@}\) is \(\det C = {@detWithSteps(C), simp=false@} = {@ev(detWithSteps(C),simp)@}\). Therefore, \(C\) is <b>not invertible</b>.</li>
-    <li>The determinant of \(D = {@D@}\) is \(\det D  = {@detWithSteps(D), simp=false@} = {@ev(detWithSteps(D),simp)@} \neq 0\). Therefore, \(D\) is <b>invertible</b>.</li>
-    <li>The determinant of \(E = {@E@}\) is \(\det E = {@detWithSteps(E), simp=false@} = {@ev(detWithSteps(E),simp)@}\). Therefore, \(E\) is <b>not invertible</b>.</li>
+      <text><![CDATA[<p><b>Worked Solution:</b></p>
+<p>Recall that a \(2 \times 2\) matrix \(M = {@mat_abcd@}\) has an inverse if and only if its determinant \(\det(M) = (a)(d) - (b)(c)\) is nonzero.</p>
+<ol style="list-style-type: lower-alpha;">
+  <li>The determinant of \(A = {@A@}\) is \(\det(A) = {@detA_expr@} = {@detA_prod@} = {@detA_val@}{@detA_neq@}\). Therefore, \(A\) is <b>{@concA@}</b>.</li>
+  <li>The determinant of \(B = {@B@}\) is \(\det(B) = {@detB_expr@} = {@detB_prod@} = {@detB_val@}{@detB_neq@}\). Therefore, \(B\) is <b>{@concB@}</b>.</li>
+  <li>The determinant of \(C = {@C@}\) is \(\det(C) = {@detC_expr@} = {@detC_prod@} = {@detC_val@}{@detC_neq@}\). Therefore, \(C\) is <b>{@concC@}</b>.</li>
+  <li>The determinant of \(D = {@D@}\) is \(\det(D) = {@detD_expr@} = {@detD_prod@} = {@detD_val@}{@detD_neq@}\). Therefore, \(D\) is <b>{@concD@}</b>.</li>
+  <li>The determinant of \(E = {@E@}\) is \(\det(E) = {@detE_expr@} = {@detE_prod@} = {@detE_val@}{@detE_neq@}\). Therefore, \(E\) is <b>{@concE@}</b>.</li>
 </ol>]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
@@ -33,47 +33,97 @@
       <text>2026010500</text>
     </stackversion>
     <questionvariables>
-      <text><![CDATA[x1:rand(9)+1;
-x2:rand(9)+1;
-x3:rand(9)+1;
-x4:rand(9)+1;
-x5:rand(9)+1;
-x6:rand(9)+1;
-a1:rand([-4,-3,-2,-1,1,2,3,4]);
-a2:rand([-4,-3,-2,-1,1,2,3,4]);
+      <text><![CDATA[nz_pool   : [-7, -6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 7];
+all_pool  : [-7, -6, -5, -4, -3, -2, -1, 0, 1, 2, 3, 4, 5, 6, 7];
+mult_pool : [-4, -3, -2, 2, 3, 4];
 
-A:matrix([rand(4)+5,rand(4)+1],[rand(4)+1,rand(4)+5]);
-B:matrix([rand(9)+1,0],[0,rand(9)+1]);
-C:matrix([x1,x2],[x1*a1,x2*a1]);
-D:matrix([x5*((-1)^(rand([0,1]))), rand(9)], [rand_with_step(-9,9,1),x6*((-1)^(rand([0,1])))]);
-E:matrix([x3,a2*x3],[x4,a2*x4]);
+/* Matrix M1: general invertible 2x2 matrix with non-zero signed entries */
+m1_11 : rand(nz_pool);
+m1_12 : rand(nz_pool);
+m1_21 : rand(nz_pool);
+m1_22 : rand(sublist(nz_pool, lambda([x], not is(m1_11*x - m1_12*m1_21 = 0))));
+M1    : matrix([m1_11, m1_12], [m1_21, m1_22]);
 
-Ainverse:invert(A);
-Binverse:invert(B);
-Dinverse:invert(D);
+/* Matrix M2: invertible triangular or diagonal 2x2 matrix */
+m2_11  : rand(nz_pool);
+m2_22  : rand(nz_pool);
+m2_off : rand(all_pool);
+M2     : if is(rand(2) = 0) then matrix([m2_11, m2_off], [0, m2_22]) else matrix([m2_11, 0], [m2_off, m2_22]);
 
+/* Matrix M3: general invertible 2x2 matrix allowing zero entries */
+m3_11 : rand(nz_pool);
+m3_12 : rand(all_pool);
+m3_21 : rand(all_pool);
+m3_22 : rand(sublist(nz_pool, lambda([x], not is(m3_11*x - m3_12*m3_21 = 0))));
+M3    : matrix([m3_11, m3_12], [m3_21, m3_22]);
 
-tav:[["Invertible",true],["Not invertible",false]];
-tav2:[["Invertible",false],["Not invertible",true]];
-ta1: "Invertible";
-ta2: "Invertible";
-ta3: "Not invertible";
-ta4: "Invertible";
-ta5: "Not invertible";
+/* Matrix S1: non-invertible 2x2 matrix via proportional rows */
+s1_1 : rand(nz_pool);
+s1_2 : rand(delete(-s1_1, delete(s1_1, nz_pool)));
+k1   : rand(mult_pool);
+S1   : matrix([s1_1, s1_2], [k1*s1_1, k1*s1_2]);
 
-/* Needed for answer */
-simp: false;
-detWithSteps(A) := A[1,1] * A[2,2] - A[1,2] * A[2,1];]]></text>
+/* Matrix S2: non-invertible 2x2 matrix via proportional columns */
+s2_1 : rand(nz_pool);
+s2_2 : rand(delete(-s2_1, delete(s2_1, nz_pool)));
+k2   : rand(mult_pool);
+S2   : matrix([s2_1, k2*s2_1], [s2_2, k2*s2_2]);
+
+/* Randomize order of invertible and non-invertible matrices across A, B, C, D, E */
+items : random_permutation([[M1, true], [M2, true], [M3, true], [S1, false], [S2, false]]);
+
+A : items[1][1]; invA : items[1][2];
+B : items[2][1]; invB : items[2][2];
+C : items[3][1]; invC : items[3][2];
+D : items[4][1]; invD : items[4][2];
+E : items[5][1]; invE : items[5][2];
+
+/* Dropdown options and model answers */
+make_tav(flag) := if flag then [["Invertible", true], ["Not invertible", false]] else [["Invertible", false], ["Not invertible", true]];
+make_ta(flag)  := if flag then "Invertible" else "Not invertible";
+
+tav1 : make_tav(invA); ta1 : make_ta(invA);
+tav2 : make_tav(invB); ta2 : make_ta(invB);
+tav3 : make_tav(invC); ta3 : make_ta(invC);
+tav4 : make_tav(invD); ta4 : make_ta(invD);
+tav5 : make_tav(invE); ta5 : make_ta(invE);
+
+/* Bracket-notation determinant strings and values */
+det_expr(M) := sconcat("(", M[1,1], ")(", M[2,2], ") - (", M[1,2], ")(", M[2,1], ")");
+det_prod(M) := sconcat("(", M[1,1]*M[2,2], ") - (", M[1,2]*M[2,1], ")");
+det_val(M)  := M[1,1]*M[2,2] - M[1,2]*M[2,1];
+
+detA_expr : det_expr(A); detA_prod : det_prod(A); detA_val : det_val(A);
+detA_neq  : if invA then " \\neq 0" else "";
+concA     : if invA then "invertible" else "not invertible";
+
+detB_expr : det_expr(B); detB_prod : det_prod(B); detB_val : det_val(B);
+detB_neq  : if invB then " \\neq 0" else "";
+concB     : if invB then "invertible" else "not invertible";
+
+detC_expr : det_expr(C); detC_prod : det_prod(C); detC_val : det_val(C);
+detC_neq  : if invC then " \\neq 0" else "";
+concC     : if invC then "invertible" else "not invertible";
+
+detD_expr : det_expr(D); detD_prod : det_prod(D); detD_val : det_val(D);
+detD_neq  : if invD then " \\neq 0" else "";
+concD     : if invD then "invertible" else "not invertible";
+
+detE_expr : det_expr(E); detE_prod : det_prod(E); detE_val : det_val(E);
+detE_neq  : if invE then " \\neq 0" else "";
+concE     : if invE then "invertible" else "not invertible";
+
+mat_abcd : matrix([a, b], [c, d]);]]></text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
-    <questionnote format="moodle_auto_format">
-      <text>\[ A = {@A@}, {@ta1@} \quad B = {@B@}, {@ta2@} \quad  C={@C@}, {@ta3@}\]
-\[ D={@D@}, {@ta4@}, E={@E@}, {@ta5@}\]</text>
+    <questionnote format="html">
+      <text>\(A = {@A@}\ ({@ta1@}),\ B = {@B@}\ ({@ta2@}),\ C = {@C@}\ ({@ta3@}),\ D = {@D@}\ ({@ta4@}),\ E = {@E@}\ ({@ta5@}\)</text>
     </questionnote>
-    <questiondescription format="moodle_auto_format">
-      <text/>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="concept">Inverse of 2 by 2 Matrices II (Determinant Criterion for Invertibility)</p>
+<p id="description">Grade 11 CBE: Determining whether 2x2 matrices are invertible by checking whether their determinant ad - bc is nonzero.</p>]]></text>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
@@ -96,11 +146,13 @@ detWithSteps(A) := A[1,1] * A[2,2] - A[1,2] * A[2,1];]]></text>
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
       <type>dropdown</type>
-      <tans>tav</tans>
+      <tans>tav1</tans>
       <boxsize>15</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
@@ -118,7 +170,7 @@ detWithSteps(A) := A[1,1] * A[2,2] - A[1,2] * A[2,1];]]></text>
     <input>
       <name>ans2</name>
       <type>dropdown</type>
-      <tans>tav</tans>
+      <tans>tav2</tans>
       <boxsize>15</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
@@ -136,7 +188,7 @@ detWithSteps(A) := A[1,1] * A[2,2] - A[1,2] * A[2,1];]]></text>
     <input>
       <name>ans3</name>
       <type>dropdown</type>
-      <tans>tav2</tans>
+      <tans>tav3</tans>
       <boxsize>15</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
@@ -154,7 +206,7 @@ detWithSteps(A) := A[1,1] * A[2,2] - A[1,2] * A[2,1];]]></text>
     <input>
       <name>ans4</name>
       <type>dropdown</type>
-      <tans>tav</tans>
+      <tans>tav4</tans>
       <boxsize>15</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
@@ -172,7 +224,7 @@ detWithSteps(A) := A[1,1] * A[2,2] - A[1,2] * A[2,1];]]></text>
     <input>
       <name>ans5</name>
       <type>dropdown</type>
-      <tans>tav2</tans>
+      <tans>tav5</tans>
       <boxsize>15</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
@@ -197,15 +249,15 @@ detWithSteps(A) := A[1,1] * A[2,2] - A[1,2] * A[2,1];]]></text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
+        <description>Check invertibility classification for A</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans1</sans>
         <tans>ta1</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
-        <truepenalty/>
+        <truepenalty>0</truepenalty>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-1-T</trueanswernote>
         <truefeedback format="html">
@@ -213,7 +265,7 @@ detWithSteps(A) := A[1,1] * A[2,2] - A[1,2] * A[2,1];]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
-        <falsepenalty/>
+        <falsepenalty>0.1</falsepenalty>
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt1-1-F</falseanswernote>
         <falsefeedback format="html">
@@ -231,15 +283,15 @@ detWithSteps(A) := A[1,1] * A[2,2] - A[1,2] * A[2,1];]]></text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
+        <description>Check invertibility classification for B</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans2</sans>
         <tans>ta2</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
-        <truepenalty/>
+        <truepenalty>0</truepenalty>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt2-1-T</trueanswernote>
         <truefeedback format="html">
@@ -247,7 +299,7 @@ detWithSteps(A) := A[1,1] * A[2,2] - A[1,2] * A[2,1];]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
-        <falsepenalty/>
+        <falsepenalty>0.1</falsepenalty>
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt2-1-F</falseanswernote>
         <falsefeedback format="html">
@@ -265,15 +317,15 @@ detWithSteps(A) := A[1,1] * A[2,2] - A[1,2] * A[2,1];]]></text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
+        <description>Check invertibility classification for C</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans3</sans>
         <tans>ta3</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
-        <truepenalty/>
+        <truepenalty>0</truepenalty>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt3-1-T</trueanswernote>
         <truefeedback format="html">
@@ -281,7 +333,7 @@ detWithSteps(A) := A[1,1] * A[2,2] - A[1,2] * A[2,1];]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
-        <falsepenalty/>
+        <falsepenalty>0.1</falsepenalty>
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt3-1-F</falseanswernote>
         <falsefeedback format="html">
@@ -299,15 +351,15 @@ detWithSteps(A) := A[1,1] * A[2,2] - A[1,2] * A[2,1];]]></text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
+        <description>Check invertibility classification for D</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans4</sans>
         <tans>ta4</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
-        <truepenalty/>
+        <truepenalty>0</truepenalty>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt4-1-T</trueanswernote>
         <truefeedback format="html">
@@ -315,7 +367,7 @@ detWithSteps(A) := A[1,1] * A[2,2] - A[1,2] * A[2,1];]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
-        <falsepenalty/>
+        <falsepenalty>0.1</falsepenalty>
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt4-1-F</falseanswernote>
         <falsefeedback format="html">
@@ -333,15 +385,15 @@ detWithSteps(A) := A[1,1] * A[2,2] - A[1,2] * A[2,1];]]></text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
+        <description>Check invertibility classification for E</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans5</sans>
         <tans>ta5</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
-        <truepenalty/>
+        <truepenalty>0</truepenalty>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt5-1-T</trueanswernote>
         <truefeedback format="html">
@@ -349,7 +401,7 @@ detWithSteps(A) := A[1,1] * A[2,2] - A[1,2] * A[2,1];]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
-        <falsepenalty/>
+        <falsepenalty>0.1</falsepenalty>
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt5-1-F</falseanswernote>
         <falsefeedback format="html">
@@ -367,9 +419,68 @@ detWithSteps(A) := A[1,1] * A[2,2] - A[1,2] * A[2,1];]]></text>
     <deployedseed>918658444</deployedseed>
     <deployedseed>1326790233</deployedseed>
     <deployedseed>1626275970</deployedseed>
+    <deployedseed>1001</deployedseed>
+    <deployedseed>2002</deployedseed>
+    <deployedseed>3003</deployedseed>
+    <deployedseed>4004</deployedseed>
+    <deployedseed>5005</deployedseed>
+    <deployedseed>6006</deployedseed>
+    <deployedseed>7007</deployedseed>
+    <deployedseed>8008</deployedseed>
+    <deployedseed>9009</deployedseed>
+    <deployedseed>10010</deployedseed>
+    <deployedseed>11011</deployedseed>
+    <deployedseed>12012</deployedseed>
+    <deployedseed>13013</deployedseed>
+    <deployedseed>14014</deployedseed>
+    <deployedseed>15015</deployedseed>
+    <deployedseed>988254645</deployedseed>
+    <deployedseed>2107474013</deployedseed>
+    <deployedseed>1955395865</deployedseed>
+    <deployedseed>65484021</deployedseed>
+    <deployedseed>1948802160</deployedseed>
+    <deployedseed>2110856809</deployedseed>
+    <deployedseed>852441077</deployedseed>
+    <deployedseed>1061939133</deployedseed>
+    <deployedseed>1557205498</deployedseed>
+    <deployedseed>843017326</deployedseed>
+    <deployedseed>1480058162</deployedseed>
+    <deployedseed>2130467273</deployedseed>
+    <deployedseed>338911233</deployedseed>
+    <deployedseed>1981038556</deployedseed>
+    <deployedseed>1255745503</deployedseed>
+    <deployedseed>2091853282</deployedseed>
+    <deployedseed>1965580784</deployedseed>
+    <deployedseed>661507465</deployedseed>
+    <deployedseed>1453033182</deployedseed>
+    <deployedseed>274102774</deployedseed>
+    <deployedseed>1048108837</deployedseed>
+    <deployedseed>10519985</deployedseed>
+    <deployedseed>2049749468</deployedseed>
+    <deployedseed>1899579162</deployedseed>
+    <deployedseed>861995015</deployedseed>
+    <deployedseed>2137304814</deployedseed>
+    <deployedseed>1131153008</deployedseed>
+    <deployedseed>1988781159</deployedseed>
+    <deployedseed>993110135</deployedseed>
+    <deployedseed>55685033</deployedseed>
+    <deployedseed>1736439768</deployedseed>
+    <deployedseed>1360059267</deployedseed>
+    <deployedseed>1443899813</deployedseed>
+    <deployedseed>1958242735</deployedseed>
+    <deployedseed>1402692129</deployedseed>
+    <deployedseed>1825765760</deployedseed>
+    <deployedseed>1720737503</deployedseed>
+    <deployedseed>1589469032</deployedseed>
+    <deployedseed>1256100369</deployedseed>
+    <deployedseed>2025610614</deployedseed>
+    <deployedseed>1791281719</deployedseed>
+    <deployedseed>1914885159</deployedseed>
+    <deployedseed>811003179</deployedseed>
+    <deployedseed>468840164</deployedseed>
     <qtest>
       <testcase>1</testcase>
-      <description/>
+      <description>All five matrices classified correctly</description>
       <testinput>
         <name>ans1</name>
         <value>ta1</value>
@@ -423,26 +534,26 @@ detWithSteps(A) := A[1,1] * A[2,2] - A[1,2] * A[2,1];]]></text>
     </qtest>
     <qtest>
       <testcase>2</testcase>
-      <description/>
+      <description>All five matrices classified incorrectly</description>
       <testinput>
         <name>ans1</name>
-        <value>first(mcq_incorrect(tav))</value>
+        <value>first(mcq_incorrect(tav1))</value>
       </testinput>
       <testinput>
         <name>ans2</name>
-        <value>first(mcq_incorrect(tav))</value>
+        <value>first(mcq_incorrect(tav2))</value>
       </testinput>
       <testinput>
         <name>ans3</name>
-        <value>first(mcq_incorrect(tav2))</value>
+        <value>first(mcq_incorrect(tav3))</value>
       </testinput>
       <testinput>
         <name>ans4</name>
-        <value>first(mcq_incorrect(tav))</value>
+        <value>first(mcq_incorrect(tav4))</value>
       </testinput>
       <testinput>
         <name>ans5</name>
-        <value>first(mcq_incorrect(tav2))</value>
+        <value>first(mcq_incorrect(tav5))</value>
       </testinput>
       <expected>
         <name>prt1</name>

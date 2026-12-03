@@ -1,0 +1,1178 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Drawing a cubic using a table of values and using it to find the roots</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Consider the cubic function</p>
+\[ y = {@cexpr@}. \]
+<p>You will draw its graph for \({@xlo@} \le x \le {@xhi@}\) and use the graph to solve the equation \({@ceq@}\).</p>
+<p><strong>(a)</strong> Complete the table of values. </p>
+<table border="1" cellpadding="6" style="border-collapse:collapse;text-align:center;margin:auto;">
+<tr><th>\(x\)</th><td>\({@tx[1]@}\)</td><td>\({@tx[2]@}\)</td><td>\({@tx[3]@}\)</td><td>\({@tx[4]@}\)</td><td>\({@tx[5]@}\)</td><td>\({@tx[6]@}\)</td><td>\({@tx[7]@}\)</td></tr>
+<tr><th>\(y\)</th><td>[[input:ansY1]] [[validation:ansY1]]</td><td>\({@ty[2]@}\)</td><td>[[input:ansY2]] [[validation:ansY2]]</td><td>\({@ty[4]@}\)</td><td>[[input:ansY3]] [[validation:ansY3]]</td><td>\({@ty[6]@}\)</td><td>[[input:ansY4]] [[validation:ansY4]]</td></tr>
+</table>
+<div>[[feedback:prtY1]] [[feedback:prtY2]] [[feedback:prtY3]] [[feedback:prtY4]]</div>
+<p><strong>(b)</strong> Plot the seven points from your table. Drag each red point up or down until it sits at its \(y\)-value. A smooth curve is drawn through the points. </p>
+<div style="text-align:center;">
+[[jsxgraph width="400px" height="440px" input-ref-ansg="gRef"]]
+(function() {
+  var TX = {#tx#};
+  var x0 = {#xlo#} - 1, x1 = {#xhi#} + 1, y0 = {#pylo#}, y1 = {#pyhi#}, ys = {#ystep#};
+  var b = JXG.JSXGraph.initBoard(divid, {boundingbox:[x0, y1, x1, y0], axis:false, grid:false, keepaspectratio:false,
+      showCopyright:false, showNavigation:false, pan:{enabled:false}, zoom:{enabled:false}});
+  var i, gy;
+  for (i = Math.ceil(x0); i <= x1; i++) {
+    b.create('segment', [ [i, y0], [i, y1] ], {strokeColor:'#dddddd', strokeWidth:1, fixed:true, highlight:false});
+  }
+  for (gy = Math.ceil(y0/ys)*ys; gy <= y1; gy += ys) {
+    b.create('segment', [ [x0, gy], [x1, gy] ], {strokeColor:'#dddddd', strokeWidth:1, fixed:true, highlight:false});
+  }
+  b.create('axis', [ [0, 0], [1, 0] ], {name:'x', withLabel:true, label:{position:'rt', offset:[-12, 12]},
+      ticks:{ticksDistance:1, minorTicks:0, insertTicks:false, label:{fontSize:11}}});
+  b.create('axis', [ [0, 0], [0, 1] ], {name:'y', withLabel:true, label:{position:'rt', offset:[10, -4]},
+      ticks:{ticksDistance:ys, minorTicks:0, insertTicks:false, label:{fontSize:11}}});
+  var inp = document.getElementById(gRef);
+  var start = [];
+  try { start = JSON.parse(inp.value); } catch (e) { start = []; }
+  var pts = [], labs = [];
+  function save() {
+    var v = [];
+    for (var j = 0; j < 7; j++) { v.push(Math.round(pts[j].Y())); }
+    inp.value = '[' + v.join(',') + ']';
+    inp.dispatchEvent(new Event('change'));
+  }
+  function makePoint(k) {
+    var y = (start.length === 7) ? start[k] : 0;
+    var p = b.create('point', [TX[k], y], {name:'', size:4, color:'#cc0000', fillColor:'#cc0000', showInfobox:false});
+    p.on('drag', function() {
+      var yy = Math.max(Math.ceil(y0), Math.min(Math.floor(y1), Math.round(p.Y())));
+      p.setPositionDirectly(JXG.COORDS_BY_USER, [TX[k], yy]);
+      save();
+    });
+    var lab = b.create('text', [function() { return p.X() + 0.12; }, function() { return p.Y(); },
+        function() { return '(' + TX[k] + ', ' + Math.round(p.Y()) + ')'; }],
+        {fixed:true, visible:false, fontSize:12, color:'#7a0000', anchorY:'middle', highlight:false});
+    labs.push(lab);
+    /* show only the coordinates of the point being clicked or dragged */
+    p.on('down', function() {
+      for (var j = 0; j < labs.length; j++) { labs[j].setAttribute({visible:false}); }
+      lab.setAttribute({visible:true});
+    });
+    return p;
+  }
+  for (i = 0; i < 7; i++) { pts.push(makePoint(i)); }
+  b.create('curve', JXG.Math.Numerics.CardinalSpline(pts, 0.5), {strokeColor:'#1f4fd8', strokeWidth:2, highlight:false});
+})();
+[[/jsxgraph]]
+</div>
+<div style="display:none">[[input:ansg]] [[validation:ansg]]</div>
+<div>[[feedback:prtg]]</div>
+<p><strong>(c)</strong> Use your graph to solve \({@ceq@}\). Give the three solutions, in any order. </p>
+<div>\(x =\) [[input:ansR1]], \(x =\) [[input:ansR2]], \(x =\) [[input:ansR3]] [[validation:ansR1]] [[validation:ansR2]] [[validation:ansR3]] [[feedback:prtr]]</div>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked solution</h3>
+<h4>(a) Table of values</h4>
+<p>Substitute each value of \(x\) into \(y = {@cexpr@}\). Work out each term separately, then add. For example, for \(x = {@t1@}\):</p>
+<ul>
+<li>\(x^3\) term: \({@a0@} \times ({@t1@})^3 = {@a0@} \times ({@t1^3@}) = {@a0*t1^3@}\) <em>(a negative number cubed is negative)</em></li>
+<li>\(x^2\) term: \({@b0@} \times ({@t1@})^2 = {@b0@} \times {@t1^2@} = {@b0*t1^2@}\) <em>(a negative number squared is positive)</em></li>
+<li>\(x\) term: \({@c0@} \times ({@t1@}) = {@c0*t1@}\)</li>
+<li>constant: \({@d0@}\)</li>
+</ul>
+<p>Adding: \(y = ({@a0*t1^3@}) + ({@b0*t1^2@}) + ({@c0*t1@}) + ({@d0@}) = {@ty[1]@}\). The completed table is:</p>
+<table border="1" cellpadding="6" style="border-collapse:collapse;text-align:center;margin:auto;">
+<tr><th>\(x\)</th><td>\({@tx[1]@}\)</td><td>\({@tx[2]@}\)</td><td>\({@tx[3]@}\)</td><td>\({@tx[4]@}\)</td><td>\({@tx[5]@}\)</td><td>\({@tx[6]@}\)</td><td>\({@tx[7]@}\)</td></tr>
+<tr><th>\(y\)</th><td>\({@ty[1]@}\)</td><td>\({@ty[2]@}\)</td><td>\({@ty[3]@}\)</td><td>\({@ty[4]@}\)</td><td>\({@ty[5]@}\)</td><td>\({@ty[6]@}\)</td><td>\({@ty[7]@}\)</td></tr>
+</table>
+<h4>(b) The graph</h4>
+<p>Plot the seven points \((x, y)\) and join them with a smooth curve, not straight lines. The curve has the S-shape typical of a cubic.
+[[if test="is(a0 > 0)"]]Because the coefficient of \(x^3\) is positive, the curve rises from bottom left to top right.[[/if]][[if test="is(a0 < 0)"]]Because the coefficient of \(x^3\) is negative, the curve falls from top left to bottom right.[[/if]]</p>
+<div style="text-align:center;" role="img" aria-label="The graph of the cubic through the seven table points, crossing the x-axis at three points.">
+[[jsxgraph width="400px" height="440px"]]
+(function() {
+  var TX = {#tx#}, TY = {#ty#}, R = [{#r1#}, {#r2#}, {#r3#}];
+  var A = {#a0#}, B = {#b0#}, C = {#c0#}, D = {#d0#};
+  var x0 = {#xlo#} - 1, x1 = {#xhi#} + 1, y0 = {#pylo#}, y1 = {#pyhi#}, ys = {#ystep#};
+  var b = JXG.JSXGraph.initBoard(divid, {boundingbox:[x0, y1, x1, y0], axis:false, grid:false, keepaspectratio:false,
+      showCopyright:false, showNavigation:false});
+  var i, gy;
+  for (i = Math.ceil(x0); i <= x1; i++) {
+    b.create('segment', [ [i, y0], [i, y1] ], {strokeColor:'#dddddd', strokeWidth:1, fixed:true, highlight:false});
+  }
+  for (gy = Math.ceil(y0/ys)*ys; gy <= y1; gy += ys) {
+    b.create('segment', [ [x0, gy], [x1, gy] ], {strokeColor:'#dddddd', strokeWidth:1, fixed:true, highlight:false});
+  }
+  b.create('axis', [ [0, 0], [1, 0] ], {name:'x', withLabel:true, label:{position:'rt', offset:[-12, 12]},
+      ticks:{ticksDistance:1, minorTicks:0, insertTicks:false, label:{fontSize:11}}});
+  b.create('axis', [ [0, 0], [0, 1] ], {name:'y', withLabel:true, label:{position:'rt', offset:[10, -4]},
+      ticks:{ticksDistance:ys, minorTicks:0, insertTicks:false, label:{fontSize:11}}});
+  b.create('functiongraph', [function(x) { return A*x*x*x + B*x*x + C*x + D; }, TX[0], TX[6]],
+      {strokeColor:'#1f4fd8', strokeWidth:2.5, highlight:false});
+  for (i = 0; i < 7; i++) {
+    b.create('point', [TX[i], TY[i]], {name:'', size:2, color:'#000000', fixed:true, highlight:false});
+  }
+  for (i = 0; i < 3; i++) {
+    b.create('point', [R[i], 0], {name:'x = ' + R[i], size:4, color:'#cc0000', fixed:true, highlight:false,
+        label:{offset:[-14, (i % 2 === 0) ? 16 : -16], fontSize:12, color:'#cc0000'}});
+  }
+})();
+[[/jsxgraph]]
+</div>
+<h4>(c) Solving the equation from the graph</h4>
+<p>The solutions of \({@ceq@}\) are the values of \(x\) where \(y = 0\), that is, where the curve crosses the \(x\)-axis (the red points). A cubic can cross the \(x\)-axis up to three times. Here it crosses at</p>
+\[ x = {@r1@}, \qquad x = {@r2@}, \qquad x = {@r3@}. \]
+<p>You can see the same values in the table, where \(y = 0\). Notice also that \(y\) changes sign between neighbouring points on either side of each root.</p>
+<p><strong>Check:</strong> the function factorises as \(y = {@cfac@}\), and each factor is zero at one of these values of \(x\).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>6</defaultgrade>
+    <penalty>0.1</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+    <stackversion>
+      <text>2026063000</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/* Roots first (design backwards): 19 sets of three whole-number roots. */
+/* For each set the table runs past both outer roots and every y-value lies between -30 and 30. */
+/* Left out: sets where the x^2 term is 0 or where the two table slips below give the same value. */
+trips : [[-4,-3,-1], [-4,-3,0], [-4,-2,0], [-4,-1,0], [-3,-2,0], [-3,-2,1], [-3,-1,1], [-3,0,1], [-2,-1,1], [-2,-1,2], [-2,1,2], [-1,0,2], [-1,1,3], [-1,2,3], [0,1,3], [0,1,4], [0,2,4], [0,3,4], [1,2,4]];
+tr : rand(trips);
+r1 : tr[1];
+r2 : tr[2];
+r3 : tr[3];
+/* leading coefficient 1 or -1 */
+a0 : rand([1, -1]);
+b0 : -a0*(r1 + r2 + r3);
+c0 : a0*(r1*r2 + r1*r3 + r2*r3);
+d0 : -a0*r1*r2*r3;
+cexpr : a0*x^3 + b0*x^2 + c0*x + d0;
+ceq : cexpr = 0;
+cfac : a0*(x - r1)*(x - r2)*(x - r3);
+/* table of values: seven whole numbers centred on the roots */
+xlo : floor((r1 + r3)/2) - 3;
+xhi : xlo + 6;
+tx : makelist(xlo + i - 1, i, 1, 7);
+ty : makelist(a0*(tx[i] - r1)*(tx[i] - r2)*(tx[i] - r3), i, 1, 7);
+/* common slips in the table, for negative x only (9999 and 8888 mean no slip to look for) */
+/* wc: a negative number cubed taken as positive */
+wc : makelist(if tx[i] < 0 then ty[i] - 2*a0*tx[i]^3 else 9999, i, 1, 7);
+/* ws: a negative number squared taken as negative */
+ws : makelist(if (tx[i] < 0) and not(is(b0 = 0)) and not(is(ty[i] - 2*b0*tx[i]^2 = wc[i])) then ty[i] - 2*b0*tx[i]^2 else 8888, i, 1, 7);
+/* graph window and y grid spacing */
+ymin : lmin(ty);
+ymax : lmax(ty);
+ystep : if is(ymax - ymin > 30) then 5 else 2;
+pylo : ymin - 3;
+pyhi : ymax + 3;
+/* worked example for the first table cell */
+t1 : tx[1];
+/* values used by the question tests */
+tw1 : wc[1];
+tw2 : ws[1];
+tw3 : ty[1] + 1;
+gstu : [wc[1], ty[2], ty[3], ty[4], ty[5], ty[6], ty[7]];
+gtwo : [ty[1], ty[2] + 1, ty[3], ty[4] + 1, ty[5], ty[6], ty[7]];
+gzero : [0, 0, 0, 0, 0, 0, 0];
+rbad : r3 + 10;]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text/>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>\(y = {@cexpr@}\), table \({@xlo@} \le x \le {@xhi@}\); roots \({@r1@}, {@r2@}, {@r3@}\)</text>
+    </questionnote>
+    <questiondescription format="moodle_auto_format">
+      <text><![CDATA[<p>Objective: complete a table of values for a cubic, draw its graph, and use the graph to solve the cubic equation.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>none</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
+    <variantsselectionseed/>
+    <input>
+      <name>ansg</name>
+      <type>algebraic</type>
+      <tans>ty</tans>
+      <boxsize>20</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options>hideanswer</options>
+    </input>
+    <input>
+      <name>ansR1</name>
+      <type>algebraic</type>
+      <tans>r1</tans>
+      <boxsize>4</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>ansR2</name>
+      <type>algebraic</type>
+      <tans>r2</tans>
+      <boxsize>4</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>ansR3</name>
+      <type>algebraic</type>
+      <tans>r3</tans>
+      <boxsize>4</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>ansY1</name>
+      <type>algebraic</type>
+      <tans>ty[1]</tans>
+      <boxsize>4</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>ansY2</name>
+      <type>algebraic</type>
+      <tans>ty[3]</tans>
+      <boxsize>4</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>ansY3</name>
+      <type>algebraic</type>
+      <tans>ty[5]</tans>
+      <boxsize>4</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>ansY4</name>
+      <type>algebraic</type>
+      <tans>ty[7]</tans>
+      <boxsize>4</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <prt>
+      <name>prtg</name>
+      <value>2.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text><![CDATA[/* the plotted y-values, one for each x in the table */
+gl : if listp(ansg) and is(length(ansg) = 7) then ansg else [99, 99, 99, 99, 99, 99, 99];
+/* the table as the student completed it, for follow-through */
+st : [ansY1, ty[2], ansY2, ty[4], ansY3, ty[6], ansY4];
+ncov : (if is(gl[1] = ty[1]) then 1 else 0)+(if is(gl[2] = ty[2]) then 1 else 0)+(if is(gl[3] = ty[3]) then 1 else 0)+(if is(gl[4] = ty[4]) then 1 else 0)+(if is(gl[5] = ty[5]) then 1 else 0)+(if is(gl[6] = ty[6]) then 1 else 0)+(if is(gl[7] = ty[7]) then 1 else 0);
+necf : (if is(gl[1] = st[1]) then 1 else 0)+(if is(gl[2] = st[2]) then 1 else 0)+(if is(gl[3] = st[3]) then 1 else 0)+(if is(gl[4] = st[4]) then 1 else 0)+(if is(gl[5] = st[5]) then 1 else 0)+(if is(gl[6] = st[6]) then 1 else 0)+(if is(gl[7] = st[7]) then 1 else 0);
+allok : is(ncov = 7);
+ecfok : is(necf = 7);
+mostok : is(ncov >= 5);
+/* x-values of the points that are not yet in the right place */
+wx : delete(1000, makelist(if is(gl[i] = ty[i]) then 1000 else tx[i], i, 1, 7));]]></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>allok</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtg-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prtg-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ecfok</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtg-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You have plotted the values from your table correctly, but some of your table values in part (a) are wrong. Correct the table and then move those points.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prtg-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>mostok</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtg-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Most of your points are in the right place. Check the points with these \(x\)-values against the table: \({@wx@}\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtg-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Each point must sit at the \(y\)-value from the table for its \(x\). Click each red point to see its coordinates, and drag it up or down until they match the table.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prtr</name>
+      <value>2.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text>sa : [ansR1, ansR2, ansR3];
+nr : (if member(r1, sa) then 1 else 0) + (if member(r2, sa) then 1 else 0) + (if member(r3, sa) then 1 else 0);
+three : is(nr = 3);
+two : is(nr = 2);
+one : is(nr = 1);</text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>three</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtr-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prtr-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>two</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.6666667</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtr-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Two of your solutions are correct. The solutions are the values of \(x\) where the curve crosses the \(x\)-axis, that is, where \(y = 0\). This cubic crosses the \(x\)-axis three times.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prtr-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>one</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.3333333</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtr-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>One of your solutions is correct. The solutions are the values of \(x\) where the curve crosses the \(x\)-axis, that is, where \(y = 0\). This cubic crosses the \(x\)-axis three times.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtr-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>The solutions are the values of \(x\) where the curve crosses the \(x\)-axis, that is, where \(y = 0\). This cubic crosses the \(x\)-axis three times.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prtY1</name>
+      <value>0.5000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansY1</sans>
+        <tans>ty[1]</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtY1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prtY1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansY1</sans>
+        <tans>wc[1]</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtY1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>For \(x = {@tx[1]@}\), check the \(x^3\) term. A negative number cubed is <em>negative</em>.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prtY1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansY1</sans>
+        <tans>ws[1]</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtY1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>For \(x = {@tx[1]@}\), check the \(x^2\) term. A negative number squared is <em>positive</em>.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtY1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Substitute \(x = {@tx[1]@}\) into \(y = {@cexpr@}\). Work out each term separately, taking care with the signs, then add.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prtY2</name>
+      <value>0.5000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansY2</sans>
+        <tans>ty[3]</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtY2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prtY2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansY2</sans>
+        <tans>wc[3]</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtY2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>For \(x = {@tx[3]@}\), check the \(x^3\) term. A negative number cubed is <em>negative</em>.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prtY2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansY2</sans>
+        <tans>ws[3]</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtY2-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>For \(x = {@tx[3]@}\), check the \(x^2\) term. A negative number squared is <em>positive</em>.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtY2-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Substitute \(x = {@tx[3]@}\) into \(y = {@cexpr@}\). Work out each term separately, taking care with the signs, then add.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prtY3</name>
+      <value>0.5000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansY3</sans>
+        <tans>ty[5]</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtY3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prtY3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansY3</sans>
+        <tans>wc[5]</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtY3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>For \(x = {@tx[5]@}\), check the \(x^3\) term. A negative number cubed is <em>negative</em>.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prtY3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansY3</sans>
+        <tans>ws[5]</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtY3-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>For \(x = {@tx[5]@}\), check the \(x^2\) term. A negative number squared is <em>positive</em>.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtY3-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Substitute \(x = {@tx[5]@}\) into \(y = {@cexpr@}\). Work out each term separately, taking care with the signs, then add.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prtY4</name>
+      <value>0.5000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansY4</sans>
+        <tans>ty[7]</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtY4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prtY4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansY4</sans>
+        <tans>wc[7]</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtY4-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>For \(x = {@tx[7]@}\), check the \(x^3\) term. A negative number cubed is <em>negative</em>.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prtY4-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansY4</sans>
+        <tans>ws[7]</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtY4-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>For \(x = {@tx[7]@}\), check the \(x^2\) term. A negative number squared is <em>positive</em>.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtY4-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Substitute \(x = {@tx[7]@}\) into \(y = {@cexpr@}\). Work out each term separately, taking care with the signs, then add.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>332287126</deployedseed>
+    <deployedseed>308163398</deployedseed>
+    <deployedseed>333443059</deployedseed>
+    <deployedseed>286227107</deployedseed>
+    <deployedseed>588934032</deployedseed>
+    <deployedseed>184224667</deployedseed>
+    <deployedseed>613654462</deployedseed>
+    <deployedseed>541127871</deployedseed>
+    <deployedseed>733853840</deployedseed>
+    <deployedseed>956772934</deployedseed>
+    <deployedseed>167574786</deployedseed>
+    <deployedseed>523489566</deployedseed>
+    <deployedseed>759109403</deployedseed>
+    <deployedseed>415827741</deployedseed>
+    <deployedseed>888619159</deployedseed>
+    <deployedseed>662648224</deployedseed>
+    <deployedseed>598769562</deployedseed>
+    <deployedseed>907582470</deployedseed>
+    <deployedseed>274124837</deployedseed>
+    <deployedseed>226356935</deployedseed>
+    <deployedseed>815216972</deployedseed>
+    <deployedseed>508120170</deployedseed>
+    <deployedseed>917733324</deployedseed>
+    <deployedseed>544183668</deployedseed>
+    <deployedseed>840380640</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>All correct</description>
+      <testinput>
+        <name>ansg</name>
+        <value>ty</value>
+      </testinput>
+      <testinput>
+        <name>ansR1</name>
+        <value>r1</value>
+      </testinput>
+      <testinput>
+        <name>ansR2</name>
+        <value>r2</value>
+      </testinput>
+      <testinput>
+        <name>ansR3</name>
+        <value>r3</value>
+      </testinput>
+      <testinput>
+        <name>ansY1</name>
+        <value>ty[1]</value>
+      </testinput>
+      <testinput>
+        <name>ansY2</name>
+        <value>ty[3]</value>
+      </testinput>
+      <testinput>
+        <name>ansY3</name>
+        <value>ty[5]</value>
+      </testinput>
+      <testinput>
+        <name>ansY4</name>
+        <value>ty[7]</value>
+      </testinput>
+      <expected>
+        <name>prtg</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtg-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtr</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtr-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtY1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtY1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtY2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtY2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtY3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtY3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtY4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtY4-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Negative cubed taken as positive in the first cell; graph plotted from that table (follow-through); roots in another order</description>
+      <testinput>
+        <name>ansg</name>
+        <value>gstu</value>
+      </testinput>
+      <testinput>
+        <name>ansR1</name>
+        <value>r3</value>
+      </testinput>
+      <testinput>
+        <name>ansR2</name>
+        <value>r1</value>
+      </testinput>
+      <testinput>
+        <name>ansR3</name>
+        <value>r2</value>
+      </testinput>
+      <testinput>
+        <name>ansY1</name>
+        <value>tw1</value>
+      </testinput>
+      <testinput>
+        <name>ansY2</name>
+        <value>ty[3]</value>
+      </testinput>
+      <testinput>
+        <name>ansY3</name>
+        <value>ty[5]</value>
+      </testinput>
+      <testinput>
+        <name>ansY4</name>
+        <value>ty[7]</value>
+      </testinput>
+      <expected>
+        <name>prtg</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtg-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtr</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtr-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtY1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prtY1-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Negative squared taken as negative; two points misplaced; two roots correct</description>
+      <testinput>
+        <name>ansg</name>
+        <value>gtwo</value>
+      </testinput>
+      <testinput>
+        <name>ansR1</name>
+        <value>r1</value>
+      </testinput>
+      <testinput>
+        <name>ansR2</name>
+        <value>r2</value>
+      </testinput>
+      <testinput>
+        <name>ansR3</name>
+        <value>rbad</value>
+      </testinput>
+      <testinput>
+        <name>ansY1</name>
+        <value>tw2</value>
+      </testinput>
+      <testinput>
+        <name>ansY2</name>
+        <value>ty[3]</value>
+      </testinput>
+      <testinput>
+        <name>ansY3</name>
+        <value>ty[5]</value>
+      </testinput>
+      <testinput>
+        <name>ansY4</name>
+        <value>ty[7]</value>
+      </testinput>
+      <expected>
+        <name>prtg</name>
+        <expectedscore>0.5000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prtg-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtr</name>
+        <expectedscore>0.6666667</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prtr-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtY1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prtY1-3-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description>Other wrong table value; points not moved; one root correct</description>
+      <testinput>
+        <name>ansg</name>
+        <value>gzero</value>
+      </testinput>
+      <testinput>
+        <name>ansR1</name>
+        <value>r1</value>
+      </testinput>
+      <testinput>
+        <name>ansR2</name>
+        <value>50</value>
+      </testinput>
+      <testinput>
+        <name>ansR3</name>
+        <value>51</value>
+      </testinput>
+      <testinput>
+        <name>ansY1</name>
+        <value>tw3</value>
+      </testinput>
+      <testinput>
+        <name>ansY2</name>
+        <value>ty[3]</value>
+      </testinput>
+      <testinput>
+        <name>ansY3</name>
+        <value>ty[5]</value>
+      </testinput>
+      <testinput>
+        <name>ansY4</name>
+        <value>ty[7]</value>
+      </testinput>
+      <expected>
+        <name>prtg</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prtg-3-F</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtr</name>
+        <expectedscore>0.3333333</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prtr-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtY1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prtY1-3-F</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>5</testcase>
+      <description>No correct roots</description>
+      <testinput>
+        <name>ansg</name>
+        <value>ty</value>
+      </testinput>
+      <testinput>
+        <name>ansR1</name>
+        <value>50</value>
+      </testinput>
+      <testinput>
+        <name>ansR2</name>
+        <value>51</value>
+      </testinput>
+      <testinput>
+        <name>ansR3</name>
+        <value>52</value>
+      </testinput>
+      <testinput>
+        <name>ansY1</name>
+        <value>ty[1]</value>
+      </testinput>
+      <testinput>
+        <name>ansY2</name>
+        <value>ty[3]</value>
+      </testinput>
+      <testinput>
+        <name>ansY3</name>
+        <value>ty[5]</value>
+      </testinput>
+      <testinput>
+        <name>ansY4</name>
+        <value>ty[7]</value>
+      </testinput>
+      <expected>
+        <name>prtr</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prtr-3-F</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

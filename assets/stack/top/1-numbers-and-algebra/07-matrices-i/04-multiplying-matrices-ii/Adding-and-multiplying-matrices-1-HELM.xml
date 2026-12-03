@@ -2,12 +2,10 @@
 <quiz>
   <question type="stack">
     <name>
-      <text>Adding and multiplying matrices 1 HELM</text>
+      <text>Matrix multiplication, scalar multiplication, and right-distributivity</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p class="HELM_exercise">Exercise</p>
-<p>If \(A = {@matrixa@},\) \(B = {@matrixb@}\) and \(C={@matrixc@},\) find:</p>
-<br>
+      <text><![CDATA[<p>If \(A = {@matrixa@},\) \(B = {@matrixb@}\) and \(C = {@matrixc@},\) find:</p>
 <ol class="HELM_parts">
   <li><div>\(AB = \) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</div><div><br></div></li>
   <li><div>\(AC = \) [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</div><div><br></div></li>
@@ -17,11 +15,51 @@
 </ol>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>
-\[A = {@AA@}, \qquad B = {@BB@}, \qquad C = {@CC@}\]
-<br>
-\begin{align*} AB &amp; = {@AB@} \\ &amp; = {@ABs@} \\ AC &amp; = {@AC@} \\ &amp; = {@ACs@}\end{align*}
-</p><p>It is always true that \((A+B)C=AC+BC\), so the answers to parts (c) and (d) must be the same.</p><p>\begin{align*} (A+B)C &amp; = AC+BC \\ &amp; = {@ACs@} + {@BC@} \\ &amp; = {@ACs@} + {@BCs@} \\ &amp; = \begin{bmatrix} {@ACs[1,1]+BCs[1,1]@} &amp; {@ACs[1,2]+BCs[1,2]@}&nbsp; \\ {@ACs[2,1]+BCs[2,1]@} &amp; {@ACs[2,2]+BCs[2,2]@} \end{bmatrix} \\ &amp; = {@ta4@} \\ 2A-3C &amp; = \begin{bmatrix} {@2*AA[1,1]-3*CC[1,1]@} &amp; {@2*AA[1,2]-3*CC[1,2]@} \\ {@2*AA[2,1]-3*CC[2,1]@} &amp; {@2*AA[2,2]-3*CC[2,2]@} \end{bmatrix} \\ &amp; = {@ta5@}\\ \end{align*}</p>]]></text>
+      <text><![CDATA[<p><b>Worked Solution:</b></p>
+<p>We are given \(A = {@AA@}\), \(B = {@BB@}\), and \(C = {@CC@}\).</p>
+<p><b>(a)</b> Multiply each row of \(A\) by each column of \(B\):</p>
+\[
+\begin{aligned}
+AB &= {@AA@}{@BB@} \\
+   &= {@AB_tex@} \\
+   &= \boxed{{@ta1@}}
+\end{aligned}
+\]
+<p><b>(b)</b> Multiply each row of \(A\) by each column of \(C\):</p>
+\[
+\begin{aligned}
+AC &= {@AA@}{@CC@} \\
+   &= {@AC_tex@} \\
+   &= \boxed{{@ta2@}}
+\end{aligned}
+\]
+<p><b>(c)</b> First add \(A\) and \(B\), then multiply the sum on the right by \(C\):</p>
+\[
+A + B = {@ApB_tex@} = {@ApB@}
+\]
+\[
+\begin{aligned}
+(A+B)C &= {@ApB@}{@CC@} \\
+       &= {@ApBC_tex@} \\
+       &= \boxed{{@ta3@}}
+\end{aligned}
+\]
+<p><b>(d)</b> Because matrix multiplication is right-distributive, \((A+B)C = AC + BC\), so parts (c) and (d) give the same matrix. Computing \(BC\) and adding to \(AC\):</p>
+\[
+\begin{aligned}
+AC + BC &= {@ta2@} + {@BC_tex@} \\
+        &= {@ta2@} + {@BCs@} \\
+        &= {@ACpBC_tex@} \\
+        &= \boxed{{@ta4@}}
+\end{aligned}
+\]
+<p><b>(e)</b> Multiply each entry of \(A\) by \(2\), each entry of \(C\) by \(-3\), and add corresponding entries:</p>
+\[
+\begin{aligned}
+2A - 3C &= {@lin_tex@} \\
+        &= \boxed{{@ta5@}}
+\end{aligned}
+\]]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0</penalty>
@@ -31,50 +69,71 @@
       <text>2026010500</text>
     </stackversion>
     <questionvariables>
-      <text><![CDATA[matrixa: matrix([rand_with_step(-5,5,1),rand_with_step(-5,5,1)],[rand_with_step(-5,5,1),rand_with_step(-5,5,1)]);
-matrixa: ev(matrixa,simp);
-matrixb: matrix([rand_with_step(-5,5,1),rand_with_step(-5,5,1)],[rand_with_step(-5,5,1),rand_with_step(-5,5,1)]);
-matrixb: ev(matrixb,simp);
-matrixc: matrix([rand_with_step(-5,5,1),rand_with_step(-5,5,1)],[rand_with_step(-5,5,1),rand_with_step(-5,5,1)]);
-matrixc: ev(matrixc,simp);
+      <text><![CDATA[matrixa : genmatrix(lambda([i,j], rand_with_step(-5, 5, 1)), 2, 2);
+matrixb : genmatrix(lambda([i,j], rand_with_step(-5, 5, 1)), 2, 2);
+matrixc : genmatrix(lambda([i,j], rand_with_step(-5, 5, 1)), 2, 2);
 
-ta1: ev(matrixa.matrixb,simp);
-ta2: ev(matrixa.matrixc,simp);
-ta3: ev((matrixa+matrixb).matrixc,simp);
-ta4: ev(matrixa.matrixc+matrixb.matrixc,simp);
-ta5: ev(2*matrixa-3*matrixc,simp);
+AA : matrixa;
+BB : matrixb;
+CC : matrixc;
 
-/* what follows is only for general feedback */
+ApB : matrixa + matrixb;
+BCs : matrixb . matrixc;
 
-AA: ev(matrixa,simp);
-BB: ev(matrixb,simp);
-CC: ev(matrixc,simp);
-AAT: ev(transpose(matrixa),simp);
-BBT: ev(transpose(matrixb),simp);
-CCT: ev(transpose(matrixc),simp);
+ta1 : matrixa . matrixb;
+ta2 : matrixa . matrixc;
+ta3 : ApB . matrixc;
+ta4 : ta2 + BCs;
+ta5 : 2*matrixa - 3*matrixc;
 
-AB: zeromatrix (first(matrix_size(AA)), first(matrix_size(BBT)));
-SS: for a:1 thru first(matrix_size(AA)) do for b:1 thru first(matrix_size(BBT)) do AB[ev(a,simp),ev(b,simp)]:apply("+",zip_with("*",AA[ev(a,simp)],BBT[ev(b,simp)]));
-ABs: ev(AB,simp);
+/* Bracket-style intermediate formatting helpers */
+fmt_pair(x, y) := if is(x < 0) then sconcat("(", x, ")(", y, ")") else sconcat(x, "(", y, ")");
+mul_cell(M1, M2, i, j) := sconcat(fmt_pair(M1[i,1], M2[1,j]), " + ", fmt_pair(M1[i,2], M2[2,j]));
+mul_tex(M1, M2) := sconcat("\\begin{bmatrix} ", mul_cell(M1, M2, 1, 1), " & ", mul_cell(M1, M2, 1, 2), " \\\\ ", mul_cell(M1, M2, 2, 1), " & ", mul_cell(M1, M2, 2, 2), " \\end{bmatrix}");
 
-AC: zeromatrix(first(matrix_size(AA)), first(matrix_size(CCT)));
-SS: for a:1 thru first(matrix_size(AA)) do for c:1 thru first(matrix_size(CCT)) do AC[ev(a,simp),ev(c,simp)]:apply("+",zip_with("*",AA[ev(a,simp)],CCT[ev(c,simp)]));
-ACs: ev(AC,simp);
+add_cell(M1, M2, i, j) := sconcat(M1[i,j], " + ", if is(M2[i,j] < 0) then sconcat("(", M2[i,j], ")") else string(M2[i,j]));
+add_tex(M1, M2) := sconcat("\\begin{bmatrix} ", add_cell(M1, M2, 1, 1), " & ", add_cell(M1, M2, 1, 2), " \\\\ ", add_cell(M1, M2, 2, 1), " & ", add_cell(M1, M2, 2, 2), " \\end{bmatrix}");
 
-BC: zeromatrix(first(matrix_size(BB)), first(matrix_size(CCT)));
-SS: for b:1 thru first(matrix_size(BB)) do for c:1 thru first(matrix_size(CCT)) do BC[ev(b,simp),ev(c,simp)]:apply("+",zip_with("*",BB[ev(b,simp)],CCT[ev(c,simp)]));
-BCs: ev(BC,simp);]]></text>
+lin_cell(i, j) := sconcat(fmt_pair(2, matrixa[i,j]), " + ", fmt_pair(-3, matrixc[i,j]));
+lin_tex : sconcat("\\begin{bmatrix} ", lin_cell(1, 1), " & ", lin_cell(1, 2), " \\\\ ", lin_cell(2, 1), " & ", lin_cell(2, 2), " \\end{bmatrix}");
+
+AB_tex    : mul_tex(AA, BB);
+AC_tex    : mul_tex(AA, CC);
+ApB_tex   : add_tex(AA, BB);
+ApBC_tex  : mul_tex(ApB, CC);
+BC_tex    : mul_tex(BB, CC);
+ACpBC_tex : add_tex(ta2, BCs);
+
+/* Collision-safe, pre-evaluated distractors for PRT and qtest */
+E11 : matrix([1, 0], [0, 0]);
+make_distinct(cand, target, alt) := if is(cand = target or cand = alt) then (if is(target + E11 = alt) then target + 2*E11 else target + E11) else cand;
+
+wrong1_ba  : make_distinct(matrixb . matrixa, ta1, ta1);
+wrong1_gen : make_distinct(transpose(ta1), ta1, wrong1_ba);
+
+wrong2_ca  : make_distinct(matrixc . matrixa, ta2, ta2);
+wrong2_gen : make_distinct(transpose(ta2), ta2, wrong2_ca);
+
+wrong3_cab : make_distinct(matrixc . ApB, ta3, ta3);
+wrong3_gen : make_distinct(transpose(ta3), ta3, wrong3_cab);
+
+wrong4_cacb : make_distinct(matrixc . matrixa + matrixc . matrixb, ta4, ta4);
+wrong4_gen  : make_distinct(transpose(ta4), ta4, wrong4_cacb);
+
+wrong5_plus : make_distinct(2*matrixa + 3*matrixc, ta5, ta5);
+wrong5_gen  : make_distinct(transpose(ta5), ta5, wrong5_plus);]]></text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
-    <questionnote format="moodle_auto_format">
-      <text>\(A = {@matrixa@}, B = {@matrixb@}, C ={@matrixc@}\)</text>
+    <questionnote format="html">
+      <text>\(A = {@matrixa@},\ B = {@matrixb@},\ C = {@matrixc@}\)</text>
     </questionnote>
-    <questiondescription format="moodle_auto_format">
-      <text/>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="concept">Multiplying Matrices II (Matrix Products, Scalar Combinations, and Distributivity)</p>
+<p id="description">Grade 11 CBE: Computing matrix products AB and AC, verifying right-distributivity (A+B)C = AC+BC, and evaluating linear combinations 2A-3C.</p>]]></text>
     </questiondescription>
-    <questionsimplify>0</questionsimplify>
+    <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
     <assumereal>0</assumereal>
     <prtcorrect format="html">
@@ -95,12 +154,14 @@ BCs: ev(BC,simp);]]></text>
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
       <type>matrix</type>
       <tans>ta1</tans>
-      <boxsize>1</boxsize>
+      <boxsize>2</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -118,7 +179,7 @@ BCs: ev(BC,simp);]]></text>
       <name>ans2</name>
       <type>matrix</type>
       <tans>ta2</tans>
-      <boxsize>1</boxsize>
+      <boxsize>2</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -136,7 +197,7 @@ BCs: ev(BC,simp);]]></text>
       <name>ans3</name>
       <type>matrix</type>
       <tans>ta3</tans>
-      <boxsize>1</boxsize>
+      <boxsize>2</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -154,7 +215,7 @@ BCs: ev(BC,simp);]]></text>
       <name>ans4</name>
       <type>matrix</type>
       <tans>ta4</tans>
-      <boxsize>1</boxsize>
+      <boxsize>2</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -172,7 +233,7 @@ BCs: ev(BC,simp);]]></text>
       <name>ans5</name>
       <type>matrix</type>
       <tans>ta5</tans>
-      <boxsize>1</boxsize>
+      <boxsize>2</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -196,12 +257,12 @@ BCs: ev(BC,simp);]]></text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
-        <answertest>CasEqual</answertest>
+        <description>Correct AB</description>
+        <answertest>AlgEquiv</answertest>
         <sans>ans1</sans>
         <tans>ta1</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
@@ -213,8 +274,33 @@ BCs: ev(BC,simp);]]></text>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
+        <falsenextnode>1</falsenextnode>
         <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Computed BA instead of AB</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>wrong1_ba</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>It looks like you computed \(BA\) instead of \(AB\). Multiply each row of \(A\) by each column of \(B\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
@@ -230,12 +316,12 @@ BCs: ev(BC,simp);]]></text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
-        <answertest>CasEqual</answertest>
+        <description>Correct AC</description>
+        <answertest>AlgEquiv</answertest>
         <sans>ans2</sans>
         <tans>ta2</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
@@ -247,8 +333,33 @@ BCs: ev(BC,simp);]]></text>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
+        <falsenextnode>1</falsenextnode>
         <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Computed CA instead of AC</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>wrong2_ca</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>It looks like you computed \(CA\) instead of \(AC\). Multiply each row of \(A\) by each column of \(C\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
@@ -264,12 +375,12 @@ BCs: ev(BC,simp);]]></text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
-        <answertest>CasEqual</answertest>
+        <description>Correct (A+B)C</description>
+        <answertest>AlgEquiv</answertest>
         <sans>ans3</sans>
         <tans>ta3</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
@@ -281,8 +392,33 @@ BCs: ev(BC,simp);]]></text>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
+        <falsenextnode>1</falsenextnode>
         <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Computed C(A+B) instead of (A+B)C</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>wrong3_cab</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>It looks like you computed \(C(A+B)\) instead of \((A+B)C\). Keep \(C\) on the right when multiplying.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
@@ -298,12 +434,12 @@ BCs: ev(BC,simp);]]></text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
-        <answertest>CasEqual</answertest>
+        <description>Correct AC+BC</description>
+        <answertest>AlgEquiv</answertest>
         <sans>ans4</sans>
         <tans>ta4</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
@@ -315,8 +451,33 @@ BCs: ev(BC,simp);]]></text>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
+        <falsenextnode>1</falsenextnode>
         <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Computed CA+CB instead of AC+BC</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>wrong4_cacb</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>It looks like you computed \(CA + CB\) instead of \(AC + BC\). Notice that \(AC + BC\) should match \((A+B)C\) from part (c).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-2-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
@@ -332,12 +493,12 @@ BCs: ev(BC,simp);]]></text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
-        <answertest>CasEqual</answertest>
+        <description>Correct 2A-3C</description>
+        <answertest>AlgEquiv</answertest>
         <sans>ans5</sans>
         <tans>ta5</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
@@ -349,8 +510,33 @@ BCs: ev(BC,simp);]]></text>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
+        <falsenextnode>1</falsenextnode>
         <falseanswernote>prt5-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Added 3C instead of subtracting 3C</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans5</sans>
+        <tans>wrong5_plus</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>It looks like you computed \(2A + 3C\) instead of \(2A - 3C\). Remember to subtract \(3C\) from \(2A\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt5-2-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
@@ -375,9 +561,60 @@ BCs: ev(BC,simp);]]></text>
     <deployedseed>1966106599</deployedseed>
     <deployedseed>1211628417</deployedseed>
     <deployedseed>239342529</deployedseed>
+    <deployedseed>1001</deployedseed>
+    <deployedseed>2002</deployedseed>
+    <deployedseed>3003</deployedseed>
+    <deployedseed>4004</deployedseed>
+    <deployedseed>5005</deployedseed>
+    <deployedseed>6006</deployedseed>
+    <deployedseed>9855558</deployedseed>
+    <deployedseed>1991876821</deployedseed>
+    <deployedseed>1764141387</deployedseed>
+    <deployedseed>1191824701</deployedseed>
+    <deployedseed>1327863398</deployedseed>
+    <deployedseed>1135985688</deployedseed>
+    <deployedseed>422826915</deployedseed>
+    <deployedseed>2073412</deployedseed>
+    <deployedseed>1359964417</deployedseed>
+    <deployedseed>281016308</deployedseed>
+    <deployedseed>1412987589</deployedseed>
+    <deployedseed>359628070</deployedseed>
+    <deployedseed>899081422</deployedseed>
+    <deployedseed>817557031</deployedseed>
+    <deployedseed>27976015</deployedseed>
+    <deployedseed>1284067629</deployedseed>
+    <deployedseed>1810949822</deployedseed>
+    <deployedseed>660044067</deployedseed>
+    <deployedseed>774069241</deployedseed>
+    <deployedseed>1241618089</deployedseed>
+    <deployedseed>1169507566</deployedseed>
+    <deployedseed>565304025</deployedseed>
+    <deployedseed>615082236</deployedseed>
+    <deployedseed>1961373078</deployedseed>
+    <deployedseed>1212143134</deployedseed>
+    <deployedseed>845488298</deployedseed>
+    <deployedseed>1479889175</deployedseed>
+    <deployedseed>573579714</deployedseed>
+    <deployedseed>1829473765</deployedseed>
+    <deployedseed>1333199198</deployedseed>
+    <deployedseed>293364326</deployedseed>
+    <deployedseed>752666297</deployedseed>
+    <deployedseed>1657491807</deployedseed>
+    <deployedseed>1215738243</deployedseed>
+    <deployedseed>344605252</deployedseed>
+    <deployedseed>821803805</deployedseed>
+    <deployedseed>491573517</deployedseed>
+    <deployedseed>1905803304</deployedseed>
+    <deployedseed>1720217969</deployedseed>
+    <deployedseed>1287803971</deployedseed>
+    <deployedseed>5170419</deployedseed>
+    <deployedseed>346788396</deployedseed>
+    <deployedseed>1232748396</deployedseed>
+    <deployedseed>912185896</deployedseed>
+    <deployedseed>1744037721</deployedseed>
     <qtest>
       <testcase>1</testcase>
-      <description/>
+      <description>All 5 parts correct</description>
       <testinput>
         <name>ans1</name>
         <value>ta1</value>
@@ -401,140 +638,140 @@ BCs: ev(BC,simp);]]></text>
       <expected>
         <name>prt1</name>
         <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty/>
+        <expectedpenalty>0.0000000</expectedpenalty>
         <expectedanswernote>prt1-1-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
         <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty/>
+        <expectedpenalty>0.0000000</expectedpenalty>
         <expectedanswernote>prt2-1-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt3</name>
         <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty/>
+        <expectedpenalty>0.0000000</expectedpenalty>
         <expectedanswernote>prt3-1-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt4</name>
         <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty/>
+        <expectedpenalty>0.0000000</expectedpenalty>
         <expectedanswernote>prt4-1-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt5</name>
         <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty/>
+        <expectedpenalty>0.0000000</expectedpenalty>
         <expectedanswernote>prt5-1-T</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
       <testcase>2</testcase>
-      <description/>
+      <description>Targeted misconception errors across all 5 parts</description>
       <testinput>
         <name>ans1</name>
-        <value>ev(transpose(matrixa),simp)</value>
+        <value>wrong1_ba</value>
       </testinput>
       <testinput>
         <name>ans2</name>
-        <value>ev(transpose(matrixa),simp)</value>
+        <value>wrong2_ca</value>
       </testinput>
       <testinput>
         <name>ans3</name>
-        <value>ev(transpose(matrixa),simp)</value>
+        <value>wrong3_cab</value>
       </testinput>
       <testinput>
         <name>ans4</name>
-        <value>ev(transpose(matrixa),simp)</value>
+        <value>wrong4_cacb</value>
       </testinput>
       <testinput>
         <name>ans5</name>
-        <value>ev(transpose(matrixa),simp)</value>
+        <value>wrong5_plus</value>
       </testinput>
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-1-F</expectedanswernote>
+        <expectedanswernote>prt1-2-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt2-1-F</expectedanswernote>
+        <expectedanswernote>prt2-2-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt3</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt3-1-F</expectedanswernote>
+        <expectedanswernote>prt3-2-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt4</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt4-1-F</expectedanswernote>
+        <expectedanswernote>prt4-2-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt5</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt5-1-F</expectedanswernote>
+        <expectedanswernote>prt5-2-T</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
       <testcase>3</testcase>
-      <description/>
+      <description>Generic arithmetic errors across all 5 parts</description>
       <testinput>
         <name>ans1</name>
-        <value>ev(transpose(ta1),simp)</value>
+        <value>wrong1_gen</value>
       </testinput>
       <testinput>
         <name>ans2</name>
-        <value>ev(transpose(ta2),simp)</value>
+        <value>wrong2_gen</value>
       </testinput>
       <testinput>
         <name>ans3</name>
-        <value>ev(transpose(ta3),simp)</value>
+        <value>wrong3_gen</value>
       </testinput>
       <testinput>
         <name>ans4</name>
-        <value>ev(transpose(ta4),simp)</value>
+        <value>wrong4_gen</value>
       </testinput>
       <testinput>
         <name>ans5</name>
-        <value>ev(transpose(ta5),simp)</value>
+        <value>wrong5_gen</value>
       </testinput>
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-1-F</expectedanswernote>
+        <expectedanswernote>prt1-2-F</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt2-1-F</expectedanswernote>
+        <expectedanswernote>prt2-2-F</expectedanswernote>
       </expected>
       <expected>
         <name>prt3</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt3-1-F</expectedanswernote>
+        <expectedanswernote>prt3-2-F</expectedanswernote>
       </expected>
       <expected>
         <name>prt4</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt4-1-F</expectedanswernote>
+        <expectedanswernote>prt4-2-F</expectedanswernote>
       </expected>
       <expected>
         <name>prt5</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt5-1-F</expectedanswernote>
+        <expectedanswernote>prt5-2-F</expectedanswernote>
       </expected>
     </qtest>
   </question>

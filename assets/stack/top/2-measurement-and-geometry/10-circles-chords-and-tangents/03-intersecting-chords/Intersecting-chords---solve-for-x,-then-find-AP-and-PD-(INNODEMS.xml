@@ -8,6 +8,7 @@
       <text><![CDATA[<p>In the figure, the chords \(AB\) and \(CD\) of the circle intersect at \(P\). The lengths are</p>
 \[ AP = ({@eAP@})\text{ cm}, \quad PB = {@PB@}\text{ cm}, \quad CP = {@CP@}\text{ cm}, \quad PD = ({@ePD@})\text{ cm}. \]
 
+<div role="img" aria-label="A circle with chords AB and CD crossing at the point P inside it. AP is marked ({#eAP#}) cm, PB is {#PB#} cm, CP is {#CP#} cm, and PD is marked ({#ePD#}) cm.">
 [[jsxgraph width="470px" height="470px"]]
 var AP = {#ta_AP#}, PB = {#PB#}, CP = {#CP#}, PD = {#ta_PD#};
 var b1 = {#b1#}, b2 = {#b2#};
@@ -42,16 +43,23 @@ var A = board.create('point', Ap, {name: 'A', size: 2, fixed: true, fillColor: '
 var B = board.create('point', Bp, {name: 'B', size: 2, fixed: true, fillColor: '#333', strokeColor: '#333', label: {offset: [10, 8], anchorX: 'left', anchorY: 'bottom'}});
 var C = board.create('point', Cp, {name: 'C', size: 2, fixed: true, fillColor: '#333', strokeColor: '#333', label: {offset: [-10, -8], anchorX: 'right', anchorY: 'top'}});
 var D = board.create('point', Dp, {name: 'D', size: 2, fixed: true, fillColor: '#333', strokeColor: '#333', label: {offset: [0, 12], anchorX: 'middle', anchorY: 'bottom'}});
-var P = board.create('point', [0, 0], {name: 'P', size: 2, fixed: true, fillColor: '#333', strokeColor: '#333', label: {offset: [9, -4], anchorX: 'left', anchorY: 'top'}});
+// P's label sits in the free wedge between PB (20 deg) and PD (75 deg); the four length labels lie outside it.
+var P = board.create('point', [0, 0], {name: 'P', size: 2, fixed: true, fillColor: '#333', strokeColor: '#333', label: {offset: [8, 9], anchorX: 'left', anchorY: 'bottom'}});
 
 board.create('segment', [A, B], {strokeColor: '#1565c0', strokeWidth: 2.5, fixed: true});
 board.create('segment', [C, D], {strokeColor: '#d32f2f', strokeWidth: 2.5, fixed: true});
 
 var nAB = [-uy, ux], nCD = [-vy, vx], off = 0.6;
+// Label at the midpoint of p1-p2, pushed off the chord along the normal n (side sgn).
+// The anchor follows the normal so the whole text sits on that side, clear of the chord.
 function lbl(p1, p2, n, sgn, txt) {
+    var nx = sgn * n[0], ny = sgn * n[1];
     board.create('text',
-        [(p1[0] + p2[0]) / 2 + sgn * off * n[0], (p1[1] + p2[1]) / 2 + sgn * off * n[1], txt],
-        {anchorX: 'middle', anchorY: 'middle', fontSize: 13, fixed: true, cssStyle: 'color:#333'});
+        [(p1[0] + p2[0]) / 2 + off * nx, (p1[1] + p2[1]) / 2 + off * ny, txt],
+        {anchorX: nx > 0.35 ? 'left' : (nx < -0.35 ? 'right' : 'middle'),
+         anchorY: ny > 0.35 ? 'bottom' : (ny < -0.35 ? 'top' : 'middle'),
+         fontSize: 13, fixed: true, highlight: false,
+         cssStyle: 'color:#333;background-color:#fff;padding:0 2px;border-radius:3px;white-space:nowrap;'});
 }
 function xexp(b) { return '(x' + (b > 0 ? ' + ' + b : ' - ' + (-b)) + ') cm'; }
 
@@ -60,24 +68,28 @@ lbl([0, 0], Bp, nAB, -1, PB + ' cm');
 lbl(Cp, [0, 0], nCD,  1, CP + ' cm');
 lbl([0, 0], Dp, nCD,  1, xexp(b2));
 [[/jsxgraph]]
+</div>
 
 <div>(a) Find \( x = \) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</div>
 <div>(b) Hence find \( AP = \) [[input:ans2]]\(\text{ cm}\) [[validation:ans2]] [[feedback:prt2]]</div>
 <div>(c) and \( PD = \) [[input:ans3]]\(\text{ cm}\) [[validation:ans3]] [[feedback:prt3]]</div>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>When two chords intersect inside a circle, \( AP\cdot PB = CP\cdot PD \). Substituting the expressions and the given numbers,</p>
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>By the Intersecting Chords Theorem, when two chords cross inside a circle the product of the two parts of one chord equals the product of the two parts of the other: \( AP\cdot PB = CP\cdot PD \). Each product uses the two pieces of the <em>same</em> chord. Substituting the expressions and the given numbers,</p>
 \[ ({@eAP@})\,({@PB@}) = ({@CP@})\,({@ePD@}). \]
-<p>Expanding and collecting the \(x\)-terms gives the linear equation</p>
+<p>Expanding both sides,</p>
+\[ {@expand(PB*eAP)@} = {@expand(CP*ePD)@}, \]
+<p>and collecting the \(x\)-terms on one side gives the linear equation</p>
 \[ {@PB-CP@}\,x = {@CP*b2 - PB*b1@}, \qquad\text{so}\qquad x = {@ta_x@}. \]
-<p>Substituting back, \( AP = {@ta_AP@}\) cm and \( PD = {@ta_PD@}\) cm.</p>]]></text>
+<p>Substituting \(x = {@ta_x@}\) back into the expressions, \( AP = {@ta_AP@}\) cm and \( PD = {@ta_PD@}\) cm. As a check, \( AP\cdot PB = {@ta_AP*PB@} = CP\cdot PD \).</p>]]></text>
     </generalfeedback>
     <defaultgrade>3</defaultgrade>
     <penalty>0</penalty>
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
-      <text>2025010100</text>
+      <text>2026063000</text>
     </stackversion>
     <questionvariables>
       <text><![CDATA[/* Design backwards: AP0=p*r, PB=q*s, CP=p*s, PD0=q*r  => AP0*PB = CP*PD0.
@@ -107,7 +119,12 @@ eAP : x + b1;
 ePD : x + b2;
 ta_x : xsol;
 ta_AP : AP;
-ta_PD : PD;]]></text>
+ta_PD : PD;
+/* Diagnostic: mispairing AP*CP = PB*PD (a part of each chord in one product).
+   It gives x = (PB*b2 - CP*b1)/(CP - PB); it equals ta_x only if p = q, which is
+   excluded, so it never coincides with the answer. The additive slip
+   AP + PB = CP + PD cancels x, so it has no number to diagnose. */
+wrong_pair_x : (PB*b2 - CP*b1)/(CP - PB);]]></text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
@@ -115,30 +132,32 @@ ta_PD : PD;]]></text>
     <questionnote format="moodle_auto_format">
       <text>\( AP={@eAP@},\ PB={@PB@},\ CP={@CP@},\ PD={@ePD@};\ x={@ta_x@},\ AP={@ta_AP@},\ PD={@ta_PD@} \)</text>
     </questionnote>
-    <questiondescription format="moodle_auto_format">
-      <text/>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Daniel Murunga</p><p id="concept"></p><p id="reviewer"></p><p id="reviewer"></p><p id="description">Given two intersecting chords whose segments AP and PD are linear expressions in x and whose other two segments are numbers, the student uses the Intersecting Chords Theorem to form and solve a linear equation for x, then substitutes to find AP and PD.</p>]]></text>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
     <assumereal>0</assumereal>
     <prtcorrect format="html">
-      <text>Correct answer, well done.</text>
+      <text><![CDATA[[[commonstring key="symbolicprtcorrectfeedback"/]] [[commonstring key="defaultprtcorrectfeedback"/]]]]></text>
     </prtcorrect>
     <prtpartiallycorrect format="html">
-      <text>Your answer is partially correct.</text>
+      <text><![CDATA[[[commonstring key="symbolicprtpartiallycorrectfeedback"/]] [[commonstring key="defaultprtpartiallycorrectfeedback"/]]]]></text>
     </prtpartiallycorrect>
     <prtincorrect format="html">
-      <text>Incorrect answer.</text>
+      <text><![CDATA[[[commonstring key="symbolicprtincorrectfeedback"/]] [[commonstring key="defaultprtincorrectfeedback"/]]]]></text>
     </prtincorrect>
     <decimals>.</decimals>
     <scientificnotation>*10</scientificnotation>
-    <multiplicationsign>none</multiplicationsign>
+    <multiplicationsign>dot</multiplicationsign>
     <sqrtsign>1</sqrtsign>
     <complexno>i</complexno>
     <inversetrig>cos-1</inversetrig>
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
@@ -154,8 +173,8 @@ ta_PD : PD;]]></text>
       <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
-      <mustverify>1</mustverify>
-      <showvalidation>3</showvalidation>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
       <options/>
     </input>
     <input>
@@ -172,8 +191,8 @@ ta_PD : PD;]]></text>
       <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
-      <mustverify>1</mustverify>
-      <showvalidation>3</showvalidation>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
       <options/>
     </input>
     <input>
@@ -190,8 +209,8 @@ ta_PD : PD;]]></text>
       <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
-      <mustverify>1</mustverify>
-      <showvalidation>3</showvalidation>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
       <options/>
     </input>
     <prt>
@@ -221,10 +240,35 @@ ta_PD : PD;]]></text>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Mispairing AP*CP = PB*PD.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>wrong_pair_x</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-mispair</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>It looks like you set \( AP\cdot CP = PB\cdot PD \), multiplying a part of chord \(AB\) by a part of chord \(CD\). Each product must use the two parts of the <em>same</em> chord: \( AP\cdot PB \) for chord \(AB\) and \( CP\cdot PD \) for chord \(CD\). Set those equal and solve again.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt1-incorrect</falseanswernote>
         <falsefeedback format="html">
-          <text><![CDATA[<p>Use the intersecting-chords relationship \( AP\cdot PB = CP\cdot PD \). Substitute the two expressions and the two given numbers, expand the brackets, and solve the resulting linear equation for \(x\). Have another go.</p>]]></text>
+          <text><![CDATA[<p>Use the Intersecting Chords Theorem \( AP\cdot PB = CP\cdot PD \). Substitute the two expressions and the two given numbers, expand the brackets, and solve the resulting linear equation for \(x\). Have another go.</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -356,18 +400,18 @@ ta_PD : PD;]]></text>
     <deployedseed>8008</deployedseed>
     <qtest>
       <testcase>1</testcase>
-      <description>All correct</description>
+      <description>All correct, x from the linear equation</description>
       <testinput>
         <name>ans1</name>
-        <value>ta_x</value>
+        <value>(CP*b2-PB*b1)/(PB-CP)</value>
       </testinput>
       <testinput>
         <name>ans2</name>
-        <value>ta_AP</value>
+        <value>ta_x+b1</value>
       </testinput>
       <testinput>
         <name>ans3</name>
-        <value>ta_PD</value>
+        <value>ta_x+b2</value>
       </testinput>
       <expected>
         <name>prt1</name>
@@ -407,19 +451,19 @@ ta_PD : PD;]]></text>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-incorrect</expectedanswernote>
+        <expectedanswernote>prt1-0-F | prt1-incorrect</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
         <expectedscore>1.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt2-followthrough</expectedanswernote>
+        <expectedanswernote>prt2-0-F | prt2-followthrough</expectedanswernote>
       </expected>
       <expected>
         <name>prt3</name>
         <expectedscore>1.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt3-followthrough</expectedanswernote>
+        <expectedanswernote>prt3-0-F | prt3-followthrough</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
@@ -447,7 +491,7 @@ ta_PD : PD;]]></text>
         <name>prt2</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt2-incorrect</expectedanswernote>
+        <expectedanswernote>prt2-0-F | prt2-incorrect</expectedanswernote>
       </expected>
       <expected>
         <name>prt3</name>
@@ -475,19 +519,87 @@ ta_PD : PD;]]></text>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-incorrect</expectedanswernote>
+        <expectedanswernote>prt1-0-F | prt1-incorrect</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt2-incorrect</expectedanswernote>
+        <expectedanswernote>prt2-0-F | prt2-incorrect</expectedanswernote>
       </expected>
       <expected>
         <name>prt3</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt3-incorrect</expectedanswernote>
+        <expectedanswernote>prt3-0-F | prt3-incorrect</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>5</testcase>
+      <description>Mispairing AP*CP = PB*PD in (a); AP and PD follow through</description>
+      <testinput>
+        <name>ans1</name>
+        <value>wrong_pair_x</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>wrong_pair_x+b1</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>wrong_pair_x+b2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-mispair</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-0-F | prt2-followthrough</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-0-F | prt3-followthrough</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>6</testcase>
+      <description>Invalid (a): a letter in the number box; (b) and (c) need (a) for follow-through, so no PRT fires</description>
+      <testinput>
+        <name>ans1</name>
+        <value>w</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_AP</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta_PD</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
       </expected>
     </qtest>
   </question>

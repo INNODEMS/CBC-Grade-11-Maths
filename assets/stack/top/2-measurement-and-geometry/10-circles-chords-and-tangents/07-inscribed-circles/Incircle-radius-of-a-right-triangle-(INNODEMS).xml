@@ -11,6 +11,7 @@
 <p>Its <em>inscribed</em> circle (centre \(I\), in blue) is the circle inside the triangle that
 touches all three sides. Find its radius, in centimetres.</p>
 
+<div role="img" aria-label="A right-angled triangle ABC with the right angle at C. Leg BC is labelled {#sa#}, leg CA is labelled {#sb#} and the hypotenuse AB is labelled {#sc#}. A blue circle with centre I sits inside the triangle, touching all three sides.">
 [[jsxgraph width='430px' height='430px']]
 var Ax=0, Ay={#sb#}, Bx={#sa#}, By=0, Cx=0, Cy=0;   // right angle at C
 var la=Math.hypot(Bx-Cx,By-Cy), lb=Math.hypot(Ax-Cx,Ay-Cy), lc=Math.hypot(Ax-Bx,Ay-By);
@@ -36,11 +37,13 @@ board.create('text',[(Bx+Cx)/2,(By+Cy)/2-dy,{#sa#}],sl);
 board.create('text',[(Cx+Ax)/2-dx,(Cy+Ay)/2,{#sb#}],sl);
 board.create('text',[(Ax+Bx)/2+2*dx,(Ay+By)/2+2*dy,{#sc#}],sl);
 [[/jsxgraph]]
+</div>
 
 <div>Radius of the inscribed circle: \(r = \) [[input:ans1]] [[validation:ans1]] cm [[feedback:prt1]]</div>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>The inradius is the area divided by the semi-perimeter, \(r=\Delta/s\). With
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>The inscribed circle touches all three sides, so its centre \(I\) is the same distance \(r\) from each side. Joining \(I\) to the three vertices cuts the triangle into three smaller triangles, each with a side of \(ABC\) as its base and height \(r\). Adding their areas gives \(\Delta=\tfrac12 r(a+b+c)=r\,s\), so the inradius is the area divided by the <em>semi</em>-perimeter, \(r=\Delta/s\). With
 \(a={@sa@}\), \(b={@sb@}\), \(c={@sc@}\) (the legs are \(a\) and \(b\)):</p>
 \[ s = \frac{a+b+c}{2} = {@ssemi@}, \qquad \Delta = \tfrac12 a b = {@area@}, \qquad
    r = \frac{\Delta}{s} = \frac{{@area@}}{{@ssemi@}} = {@rin@}\text{ cm}. \]
@@ -52,10 +55,10 @@ board.create('text',[(Ax+Bx)/2+2*dx,(Ay+By)/2+2*dy,{#sc#}],sl);
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
-      <text>2025010100</text>
+      <text>2026063000</text>
     </stackversion>
     <questionvariables>
-      <text>mn   : rand([[2,1],[3,1],[3,2],[4,1],[4,2],[4,3]]);
+      <text>mn   : rand([[6,1],[3,1],[3,2],[4,1],[4,2],[4,3],[5,1],[5,2],[5,3],[5,4]]); /* (m,n) for a Pythagorean triple; (2,1), the 3-4-5 triangle, is left out because its r = 1 */
 m    : mn[1];
 nn   : mn[2];
 sa   : m^2 - nn^2;        /* leg a = BC, opposite A */
@@ -65,6 +68,7 @@ ssemi: (sa + sb + sc)/2;  /* semi-perimeter */
 area : sa*sb/2;           /* area = half product of legs */
 rin  : area/ssemi;        /* inradius = n(m-nn) = (a+b-c)/2 */
 dia  : 2*rin;             /* diameter (a common slip) */
+rhalf: rin/2;             /* area divided by the full perimeter, not s */
 ta1  : rin;</text>
     </questionvariables>
     <specificfeedback format="html">
@@ -73,8 +77,8 @@ ta1  : rin;</text>
     <questionnote format="moodle_auto_format">
       <text>\((m,n)=({@m@},{@nn@})\); \(a={@sa@}, b={@sb@}, c={@sc@}\); \(r={@rin@}\)</text>
     </questionnote>
-    <questiondescription format="moodle_auto_format">
-      <text/>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Daniel Murunga</p><p id="concept"></p><p id="reviewer"></p><p id="reviewer"></p><p id="description">Given the three sides of a right-angled triangle, the student finds the radius of its inscribed circle using r = area / semi-perimeter.</p>]]></text>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
@@ -97,6 +101,8 @@ ta1  : rin;</text>
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
@@ -193,18 +199,48 @@ ta1  : rin;</text>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>Diagnose: divided the area by the full perimeter; else generic</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>rhalf</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-perimeter</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>That is half the inradius: it looks as if you divided the area by the whole perimeter \(a+b+c\). The three small triangles from \(I\) give \(\Delta=\tfrac12 r(a+b+c)\), so divide by the <em>semi</em>-perimeter \(s=\tfrac12(a+b+c)\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt1-wrong</falseanswernote>
         <falsefeedback format="html">
-          <text><![CDATA[<p>Not correct. Find the area \(\Delta\) and the semi-perimeter \(s=(a+b+c)/2\), then use \(r=\Delta/s\).</p>]]></text>
+          <text><![CDATA[<p>Not correct. The inradius is the area divided by the semi-perimeter. Find the area \(\Delta\) (half the product of the two legs) and \(s=(a+b+c)/2\), then use \(r=\Delta/s\).</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
-    <deployedseed>1001</deployedseed>
-    <deployedseed>2002</deployedseed>
-    <deployedseed>3003</deployedseed>
-    <deployedseed>4004</deployedseed>
-    <deployedseed>5005</deployedseed>
+    <deployedseed>1</deployedseed>
+    <deployedseed>2</deployedseed>
+    <deployedseed>3</deployedseed>
+    <deployedseed>4</deployedseed>
+    <deployedseed>5</deployedseed>
+    <deployedseed>8</deployedseed>
+    <deployedseed>10</deployedseed>
+    <deployedseed>15</deployedseed>
+    <deployedseed>17</deployedseed>
+    <deployedseed>24</deployedseed>
     <qtest>
       <testcase>1</testcase>
       <description>Correct inradius</description>
@@ -221,6 +257,20 @@ ta1  : rin;</text>
     </qtest>
     <qtest>
       <testcase>2</testcase>
+      <description>Correct inradius entered as a decimal</description>
+      <testinput>
+        <name>ans1</name>
+        <value>float(rin)</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
       <description>Gave the diameter</description>
       <testinput>
         <name>ans1</name>
@@ -229,12 +279,12 @@ ta1  : rin;</text>
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-diameter</expectedanswernote>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-diameter</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
-      <testcase>3</testcase>
+      <testcase>4</testcase>
       <description>Gave the area</description>
       <testinput>
         <name>ans1</name>
@@ -243,12 +293,26 @@ ta1  : rin;</text>
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-area</expectedanswernote>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-area</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
-      <testcase>4</testcase>
+      <testcase>5</testcase>
+      <description>Divided the area by the full perimeter</description>
+      <testinput>
+        <name>ans1</name>
+        <value>rhalf</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-2-F | prt1-perimeter</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>6</testcase>
       <description>Generic wrong value</description>
       <testinput>
         <name>ans1</name>
@@ -257,8 +321,22 @@ ta1  : rin;</text>
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-wrong</expectedanswernote>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-2-F | prt1-wrong</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>7</testcase>
+      <description>Invalid input: a letter in the number box</description>
+      <testinput>
+        <name>ans1</name>
+        <value>x</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
       </expected>
     </qtest>
   </question>

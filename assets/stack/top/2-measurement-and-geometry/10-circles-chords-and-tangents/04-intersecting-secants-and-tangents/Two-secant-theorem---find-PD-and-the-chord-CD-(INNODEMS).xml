@@ -7,6 +7,7 @@
     <questiontext format="html">
       <text><![CDATA[<p>From an external point \(P\), two secants are drawn to a circle. The first secant meets the circle at \(A\) and \(B\), with \( PA = {@PA@} \) cm and \( AB = {@AB@} \) cm. The second secant meets the circle at \(C\) and \(D\), with \( PC = {@PC@} \) cm.</p>
 
+<div style="text-align:center;" role="img" aria-label="A circle with an external point P on the right. One secant from P meets the circle at A and then B, with PA = {#PA#} cm and AB = {#AB#} cm. A second secant from P meets the circle at C and then D, with PC = {#PC#} cm.">
 [[jsxgraph width="480px" height="430px"]]
 var PA = {#PA#}, PB = {#PB#}, PC = {#PC#}, PD = {#ta_pd#};
 
@@ -44,22 +45,33 @@ var C = board.create('point', Cp, {name: 'C', size: 2, fixed: true, fillColor: '
 var D = board.create('point', Dp, {name: 'D', size: 2, fixed: true, fillColor: '#333', strokeColor: '#333', label: {offset: [-4, -12], anchorX: 'right', anchorY: 'top'}});
 var P = board.create('point', Pp, {name: 'P', size: 2, fixed: true, fillColor: '#333', strokeColor: '#333', label: {offset: [10, 0], anchorX: 'left', anchorY: 'middle'}});
 
-function lbl(p1, p2, dy, txt) {
-    board.create('text', [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2 + dy, txt],
-        {anchorX: 'middle', anchorY: 'middle', fontSize: 13, fixed: true, cssStyle: 'color:#333'});
+// Label at the midpoint of p1-p2, pushed off the line along its normal: above it when
+// side > 0, below when side < 0. The push scales with the circle, so it clears the line
+// on every variant; the white backing keeps it legible where it meets the circle.
+function lbl(p1, p2, side, txt) {
+    var dx = p2[0] - p1[0], dy = p2[1] - p1[1], L = Math.hypot(dx, dy) || 1;
+    var nx = -dy / L, ny = dx / L;
+    if (ny * side < 0) { nx = -nx; ny = -ny; }
+    var k = 0.1 * rr;
+    board.create('text', [(p1[0] + p2[0]) / 2 + k * nx, (p1[1] + p2[1]) / 2 + k * ny, txt],
+        {anchorX: 'middle', anchorY: 'middle', fontSize: 13, fixed: true, highlight: false,
+         cssStyle: 'color:#333;background-color:#fff;padding:0 2px;border-radius:3px;white-space:nowrap;'});
 }
 lbl(Pp, Ap,  0.8, PA + ' cm');
 lbl(Ap, Bp,  0.8, PB - PA + ' cm');
 lbl(Pp, Cp, -0.8, PC + ' cm');
 [[/jsxgraph]]
+</div>
 
 <div>(a) Find \( PD = \) [[input:ans1]]\(\text{ cm}\) [[validation:ans1]] [[feedback:prt1]]</div>
 <div>(b) Hence find the chord length \( CD = \) [[input:ans2]]\(\text{ cm}\) [[validation:ans2]] [[feedback:prt2]]</div>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>We are told \(PA\) and \(AB\), so first find the whole distance from \(P\) to \(B\):</p>
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>The <strong>Two-Secant Theorem</strong> says that for two secants from the same external point, the external segment times the <em>whole</em> secant is the same for both: \(PA\cdot PB = PC\cdot PD\). Both lengths in each product are measured from \(P\).</p>
+<p>We are told \(PA\) and \(AB\), so first find the whole distance from \(P\) to \(B\):</p>
 \[ PB = PA + AB = {@PA@} + {@AB@} = {@PB@}\text{ cm}. \]
-<p>By the <strong>two-secant theorem</strong>, \( PA\cdot PB = PC\cdot PD \), so</p>
+<p>Now apply the theorem and divide by \(PC\):</p>
 \[ {@PA@}\times{@PB@} = {@PC@}\times PD \quad\Rightarrow\quad PD = \frac{{@PA@}\times{@PB@}}{{@PC@}} = {@ta_pd@}\text{ cm}. \]
 <p>The chord \(CD\) is the part of the second secant inside the circle:</p>
 \[ CD = PD - PC = {@ta_pd@} - {@PC@} = {@ta_cd@}\text{ cm}. \]]]></text>
@@ -69,7 +81,7 @@ lbl(Pp, Cp, -0.8, PC + ' cm');
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
-      <text>2025010100</text>
+      <text>2026063000</text>
     </stackversion>
     <questionvariables>
       <text><![CDATA[/* Randomise (PA, AB, PC); PB = PA + AB; require PA*PB divisible by PC so PD is a
@@ -102,20 +114,20 @@ wrong_chord_pd : PC + PA*AB/PC; /* used the chords: PA*AB = PC*CD, so PD = PC + 
     <questionnote format="moodle_auto_format">
       <text>\( PA={@PA@},\ AB={@AB@},\ PC={@PC@};\ PB={@PB@},\ PD={@ta_pd@},\ CD={@ta_cd@} \) cm</text>
     </questionnote>
-    <questiondescription format="moodle_auto_format">
-      <text/>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Daniel Murunga</p><p id="concept"></p><p id="reviewer"></p><p id="reviewer"></p><p id="description">Given the segments PA and AB of one secant and the external segment PC of a second secant from the same external point P, the student uses the Two-Secant Theorem to find PD and then the chord CD.</p>]]></text>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
     <assumereal>0</assumereal>
     <prtcorrect format="html">
-      <text>Correct answer, well done.</text>
+      <text><![CDATA[[[commonstring key="symbolicprtcorrectfeedback"/]] [[commonstring key="defaultprtcorrectfeedback"/]]]]></text>
     </prtcorrect>
     <prtpartiallycorrect format="html">
-      <text>Your answer is partially correct.</text>
+      <text><![CDATA[[[commonstring key="symbolicprtpartiallycorrectfeedback"/]] [[commonstring key="defaultprtpartiallycorrectfeedback"/]]]]></text>
     </prtpartiallycorrect>
     <prtincorrect format="html">
-      <text>Incorrect answer.</text>
+      <text><![CDATA[[[commonstring key="symbolicprtincorrectfeedback"/]] [[commonstring key="defaultprtincorrectfeedback"/]]]]></text>
     </prtincorrect>
     <decimals>.</decimals>
     <scientificnotation>*10</scientificnotation>
@@ -126,6 +138,8 @@ wrong_chord_pd : PC + PA*AB/PC; /* used the chords: PA*AB = PC*CD, so PD = PC + 
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
@@ -260,7 +274,7 @@ wrong_chord_pd : PC + PA*AB/PC; /* used the chords: PA*AB = PC*CD, so PD = PC + 
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-chordprod</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>It looks like you applied the theorem to the chords inside the circle, as \(PA\cdot AB = PC\cdot CD\). The two-secant theorem instead uses the <em>whole</em> secants measured from \(P\): \(PA\cdot PB = PC\cdot PD\), where \(PB = PA + AB\) and \(PD\) is the full distance from \(P\) to \(D\). Set it up that way and try again.</p>]]></text>
+          <text><![CDATA[<p>It looks like you applied the theorem to the chords inside the circle, as \(PA\cdot AB = PC\cdot CD\). The Two-Secant Theorem instead uses the <em>whole</em> secants measured from \(P\): \(PA\cdot PB = PC\cdot PD\), where \(PB = PA + AB\) and \(PD\) is the full distance from \(P\) to \(D\). Set it up that way and try again.</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
@@ -268,7 +282,7 @@ wrong_chord_pd : PC + PA*AB/PC; /* used the chords: PA*AB = PC*CD, so PD = PC + 
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt1-incorrect</falseanswernote>
         <falsefeedback format="html">
-          <text><![CDATA[<p>Use the two-secant theorem \(PA\cdot PB = PC\cdot PD\), remembering that \(PB = PA + AB\). Form the equation and solve for \(PD\). Have another go.</p>]]></text>
+          <text><![CDATA[<p>Use the Two-Secant Theorem \(PA\cdot PB = PC\cdot PD\), remembering that \(PB = PA + AB\). Form the equation and solve for \(PD\). Have another go.</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -278,7 +292,9 @@ wrong_chord_pd : PC + PA*AB/PC; /* used the chords: PA*AB = PC*CD, so PD = PC + 
       <autosimplify>1</autosimplify>
       <feedbackstyle>1</feedbackstyle>
       <feedbackvariables>
-        <text/>
+        <text><![CDATA[/* Follow-through only for a PD that lies beyond C (PD > PC), so a chord length is positive.
+   Otherwise point at ta_cd, which node 0 has already rejected, so node 1 cannot fire. */
+ft_cd : if is(ans1 > PC) then ans1 - PC else ta_cd;]]></text>
       </feedbackvariables>
       <node>
         <name>0</name>
@@ -307,19 +323,19 @@ wrong_chord_pd : PC + PA*AB/PC; /* used the chords: PA*AB = PC*CD, so PD = PC + 
       </node>
       <node>
         <name>1</name>
-        <description>Follow-through: CD = (student's PD) - PC.</description>
+        <description>Follow-through: CD = (student's PD) - PC earns full credit.</description>
         <answertest>NumAbsolute</answertest>
         <sans>ans2</sans>
-        <tans>ans1-PC</tans>
+        <tans>ft_cd</tans>
         <testoptions>0.01</testoptions>
         <quiet>1</quiet>
         <truescoremode>=</truescoremode>
-        <truescore>0</truescore>
+        <truescore>1</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt2-followthrough</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>That is \(PD - PC\) using your value of \(PD\), so your method is right &mdash; but your \(PD\) is not correct yet. Fix part (a), then subtract \(PC\) again.</p>]]></text>
+          <text><![CDATA[<p>Your \(CD\) is \(PD - PC\) worked out from your own value of \(PD\), so this part earns follow-through credit. Your \(PD\) in part (a) is not correct yet: fix it there, and \(CD\) will follow.</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
@@ -356,14 +372,16 @@ wrong_chord_pd : PC + PA*AB/PC; /* used the chords: PA*AB = PC*CD, so PD = PC + 
         </falsefeedback>
       </node>
     </prt>
-    <deployedseed>1001</deployedseed>
-    <deployedseed>2002</deployedseed>
-    <deployedseed>3003</deployedseed>
-    <deployedseed>4004</deployedseed>
-    <deployedseed>5005</deployedseed>
-    <deployedseed>6006</deployedseed>
-    <deployedseed>7007</deployedseed>
-    <deployedseed>8008</deployedseed>
+    <deployedseed>1</deployedseed>
+    <deployedseed>2</deployedseed>
+    <deployedseed>3</deployedseed>
+    <deployedseed>4</deployedseed>
+    <deployedseed>5</deployedseed>
+    <deployedseed>6</deployedseed>
+    <deployedseed>7</deployedseed>
+    <deployedseed>8</deployedseed>
+    <deployedseed>10</deployedseed>
+    <deployedseed>11</deployedseed>
     <qtest>
       <testcase>1</testcase>
       <description>Both correct</description>
@@ -402,8 +420,8 @@ wrong_chord_pd : PC + PA*AB/PC; /* used the chords: PA*AB = PC*CD, so PD = PC + 
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-useAB</expectedanswernote>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-useAB</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
@@ -432,13 +450,13 @@ wrong_chord_pd : PC + PA*AB/PC; /* used the chords: PA*AB = PC*CD, so PD = PC + 
       <expected>
         <name>prt2</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt2-gavePD</expectedanswernote>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt2-0-F | prt2-1-F | prt2-gavePD</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
       <testcase>4</testcase>
-      <description>Wrong PD; CD follows through</description>
+      <description>Wrong PD; CD follows through (full credit for b)</description>
       <testinput>
         <name>ans1</name>
         <value>ev(ta_pd+1,simp)</value>
@@ -450,14 +468,14 @@ wrong_chord_pd : PC + PA*AB/PC; /* used the chords: PA*AB = PC*CD, so PD = PC + 
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-incorrect</expectedanswernote>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-2-F | prt1-incorrect</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
-        <expectedscore>0.0000000</expectedscore>
+        <expectedscore>1.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt2-followthrough</expectedanswernote>
+        <expectedanswernote>prt2-0-F | prt2-followthrough</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
@@ -465,7 +483,7 @@ wrong_chord_pd : PC + PA*AB/PC; /* used the chords: PA*AB = PC*CD, so PD = PC + 
       <description>Both wrong (generic)</description>
       <testinput>
         <name>ans1</name>
-        <value>ev(ta_pd+3,simp)</value>
+        <value>ev(ta_pd+1,simp)</value>
       </testinput>
       <testinput>
         <name>ans2</name>
@@ -474,14 +492,86 @@ wrong_chord_pd : PC + PA*AB/PC; /* used the chords: PA*AB = PC*CD, so PD = PC + 
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-incorrect</expectedanswernote>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-2-F | prt1-incorrect</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
         <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt2-0-F | prt2-1-F | prt2-incorrect</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>6</testcase>
+      <description>(a) gave PA*AB as PD; (b) follows through</description>
+      <testinput>
+        <name>ans1</name>
+        <value>wrong_rawprod</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ev(wrong_rawprod-PC,simp)</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-rawproduct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt2-incorrect</expectedanswernote>
+        <expectedanswernote>prt2-0-F | prt2-followthrough</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>7</testcase>
+      <description>(a) used the chords PA*AB = PC*CD; (b) correct</description>
+      <testinput>
+        <name>ans1</name>
+        <value>wrong_chord_pd</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_cd</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-2-F | prt1-chordprod</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>8</testcase>
+      <description>(a) correct; (b) a letter typed in the number box (invalid)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta_pd</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>t</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
       </expected>
     </qtest>
   </question>

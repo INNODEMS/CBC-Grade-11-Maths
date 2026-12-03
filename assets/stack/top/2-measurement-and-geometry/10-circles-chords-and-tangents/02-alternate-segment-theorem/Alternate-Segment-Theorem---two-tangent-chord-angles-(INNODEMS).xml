@@ -8,7 +8,9 @@
       <text><![CDATA[<p>In the figure, \(PTL\) is a tangent to the circle at \(T\), and \(TQ\) and \(TS\) are chords. The point \(S\) lies in the alternate segment. You are given that</p>
 \[ \angle PTQ = {@p@}^\circ \qquad\text{and}\qquad \angle LTS = {@q@}^\circ . \]
 
+<div style="text-align:center;" role="img" aria-label="A circle with T at the bottom. The tangent at T is horizontal, with L to the left of T and P to the right. The chord TQ rises to the right and the chord TS rises to the left, and S is joined to Q. The angle PTQ is marked {#p#} degrees and the angle LTS is marked {#q#} degrees. The angle at S in triangle TSQ is marked alpha and the angle at Q is marked beta.">
 [[jsxgraph width="470px" height="470px"]]
+(function () {
 var p = {#p#};
 var q = {#q#};
 
@@ -23,6 +25,16 @@ var board = JXG.JSXGraph.initBoard(divid, {
 var R   = 2.5;
 var rad = Math.PI / 180;
 var aT  = 270;                       // T at the bottom; tangent is horizontal
+
+// Angle label on the bisector of the minor angle AVB, at distance r from V, on a white backing.
+function angLabel(V, A, B, r, txt) {
+    var ax = A.X() - V.X(), ay = A.Y() - V.Y(), bx = B.X() - V.X(), by = B.Y() - V.Y();
+    var la = Math.sqrt(ax * ax + ay * ay), lb = Math.sqrt(bx * bx + by * by);
+    var ux = ax / la + bx / lb, uy = ay / la + by / lb, lu = Math.sqrt(ux * ux + uy * uy);
+    board.create('text', [V.X() + r * ux / lu, V.Y() + r * uy / lu, txt],
+        {anchorX: 'middle', anchorY: 'middle', fixed: true, fontSize: 15, highlight: false,
+         cssStyle: 'background-color:#fff;padding:0 3px;border-radius:3px;'});
+}
 
 var O = board.create('point', [0, 0], {visible: false, fixed: true});
 board.create('circle', [O, R], {strokeColor: '#888', strokeWidth: 1.5, fixed: true});
@@ -53,27 +65,34 @@ board.create('segment', [S, Q], {strokeColor: '#333', strokeWidth: 1.5, fixed: t
 board.create('angle', [P, T, Q],
     {radius: 0.7, type: 'sector', selection: 'minor',
      fillColor: '#90caf9', fillOpacity: 0.5, strokeColor: '#1565c0',
-     name: p + '°', fixed: true});
+     withLabel: false, fixed: true});
+angLabel(T, P, Q, 1.05, p + '°');
 board.create('angle', [S, T, L],
     {radius: 0.55, type: 'sector', selection: 'minor',
      fillColor: '#ffcc80', fillOpacity: 0.5, strokeColor: '#ef6c00',
-     name: q + '°', fixed: true});
+     withLabel: false, fixed: true});
+angLabel(T, S, L, 0.95, q + '°');
 
 board.create('angle', [T, S, Q],
     {radius: 0.55, type: 'sector', selection: 'minor',
      fillColor: '#c5e1a5', fillOpacity: 0.5, strokeColor: '#558b2f',
-     name: 'α', fixed: true});
+     withLabel: false, fixed: true});
+angLabel(S, T, Q, 0.9, 'α');
 board.create('angle', [T, Q, S],
     {radius: 0.55, type: 'sector', selection: 'minor',
      fillColor: '#ce93d8', fillOpacity: 0.5, strokeColor: '#7b1fa2',
-     name: 'β', fixed: true});
+     withLabel: false, fixed: true});
+angLabel(Q, T, S, 0.9, 'β');
+})();
 [[/jsxgraph]]
+</div>
 
-<div>(a) Find \( \alpha = \angle TSQ = \) [[input:ans1]]\(^\circ\) [[validation:ans1]]\(^\circ\) [[feedback:prt1]]</div>
-<div>(b) Find \( \beta = \angle TQS = \) [[input:ans2]]\(^\circ\) [[validation:ans2]]\(^\circ\) [[feedback:prt2]]</div>]]></text>
+<div>(a) Find \( \alpha = \angle TSQ = \) [[input:ans1]]\(^\circ\) [[validation:ans1]] [[feedback:prt1]]</div>
+<div>(b) Find \( \beta = \angle TQS = \) [[input:ans2]]\(^\circ\) [[validation:ans2]] [[feedback:prt2]]</div>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>By the <strong>Alternate Segment Theorem</strong>, a tangent-chord angle equals the inscribed angle in the alternate segment (on the other side of that chord).</p>
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>By the <strong>Alternate Segment Theorem</strong>, a tangent-chord angle equals the inscribed angle in the alternate segment (on the other side of that chord).</p>
 <p><strong>(a)</strong> For the chord \(TQ\), the tangent-chord angle is \( \angle PTQ = {@p@}^\circ \). Its alternate segment contains \(S\), so</p>
 \[ \alpha = \angle TSQ = \angle PTQ = {@p@}^\circ . \]
 <p><strong>(b)</strong> For the chord \(TS\), the tangent-chord angle is \( \angle LTS = {@q@}^\circ \). Its alternate segment contains \(Q\), so</p>
@@ -85,7 +104,7 @@ board.create('angle', [T, Q, S],
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
-      <text>2025010100</text>
+      <text>2026063000</text>
     </stackversion>
     <questionvariables>
       <text><![CDATA[/* angs chosen so that angT = 180 - p - q is always >= 65, hence distinct from
@@ -103,20 +122,20 @@ angT : 180 - p - q;]]></text>
     <questionnote format="moodle_auto_format">
       <text>\( \angle PTQ = {@p@}^\circ,\ \angle LTS = {@q@}^\circ \) (so \(\alpha={@ta1@}^\circ,\ \beta={@ta2@}^\circ\))</text>
     </questionnote>
-    <questiondescription format="moodle_auto_format">
-      <text/>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Daniel Murunga</p><p id="concept"></p><p id="reviewer"></p><p id="reviewer"></p><p id="description">Given the two angles that a tangent makes with two chords from its point of contact, the student uses the Alternate Segment Theorem to find the two other angles of the triangle formed by the chords, matching each tangent-chord angle to the correct chord.</p>]]></text>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
     <assumereal>0</assumereal>
     <prtcorrect format="html">
-      <text>Correct answer, well done.</text>
+      <text><![CDATA[[[commonstring key="symbolicprtcorrectfeedback"/]] [[commonstring key="defaultprtcorrectfeedback"/]]]]></text>
     </prtcorrect>
     <prtpartiallycorrect format="html">
-      <text>Your answer is partially correct.</text>
+      <text><![CDATA[[[commonstring key="symbolicprtpartiallycorrectfeedback"/]] [[commonstring key="defaultprtpartiallycorrectfeedback"/]]]]></text>
     </prtpartiallycorrect>
     <prtincorrect format="html">
-      <text>Incorrect answer.</text>
+      <text><![CDATA[[[commonstring key="symbolicprtincorrectfeedback"/]] [[commonstring key="defaultprtincorrectfeedback"/]]]]></text>
     </prtincorrect>
     <decimals>.</decimals>
     <scientificnotation>*10</scientificnotation>
@@ -127,6 +146,8 @@ angT : 180 - p - q;]]></text>
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
@@ -211,7 +232,7 @@ angT : 180 - p - q;]]></text>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-swap</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>Make sure you don't confuse the angle at \(S\) with the angle at \(Q\). Which angle is in the alternate segment for the chord \(TQ\)?</p>]]></text>
+          <text><![CDATA[<p>That is the tangent-chord angle for the other chord, \(TS\). The angle \( \alpha \) at \(S\) stands on the chord \(TQ\), so by the Alternate Segment Theorem it matches the angle between the tangent and the chord \(TQ\), on the other side of that chord.</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
@@ -236,7 +257,7 @@ angT : 180 - p - q;]]></text>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-angleT</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>Make sure you apply the Alternate Segment Theorem correctly.</p>]]></text>
+          <text><![CDATA[<p>That is \( \angle STQ \), the angle of triangle \(TSQ\) at \(T\). You need the angle at \(S\). By the Alternate Segment Theorem, the angle at \(S\) standing on the chord \(TQ\) equals the angle between the tangent and that chord.</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
@@ -244,7 +265,7 @@ angT : 180 - p - q;]]></text>
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt1-other</falseanswernote>
         <falsefeedback format="html">
-          <text><![CDATA[<p>Which angle is in the alternate segment for the chord \(TQ\)?</p>]]></text>
+          <text><![CDATA[<p>The angle \( \alpha = \angle TSQ \) stands on the chord \(TQ\). By the Alternate Segment Theorem it equals the angle between the tangent and the chord \(TQ\). Find that angle in the figure.</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -295,7 +316,7 @@ angT : 180 - p - q;]]></text>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt2-swap</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>Make sure you don't confuse the angle at \(S\) with the angle at \(Q\). Which angle is in the alternate segment for the chord \(TS\)?.</p>]]></text>
+          <text><![CDATA[<p>That is the tangent-chord angle for the other chord, \(TQ\). The angle \( \beta \) at \(Q\) stands on the chord \(TS\), so by the Alternate Segment Theorem it matches the angle between the tangent and the chord \(TS\), on the other side of that chord.</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
@@ -320,7 +341,7 @@ angT : 180 - p - q;]]></text>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt2-angleT</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>That is \( \angle STQ\), the angle of the triangle at \(T\). You need the angle at \(Q\), namely \( \angle TQS\), which by the Alternate Segment Theorem equals \( \angle LTS\).</p>]]></text>
+          <text><![CDATA[<p>That is \( \angle STQ \), the angle of triangle \(TSQ\) at \(T\). You need the angle at \(Q\). By the Alternate Segment Theorem, the angle at \(Q\) standing on the chord \(TS\) equals the angle between the tangent and that chord.</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
@@ -328,7 +349,7 @@ angT : 180 - p - q;]]></text>
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt2-other</falseanswernote>
         <falsefeedback format="html">
-          <text><![CDATA[<p>Not correct. Hint: \( \angle TQS\) is the inscribed angle in the alternate segment for the chord \(TS\), so it equals the tangent-chord angle \( \angle LTS\). See the worked solution.</p>]]></text>
+          <text><![CDATA[<p>The angle \( \beta = \angle TQS \) stands on the chord \(TS\). By the Alternate Segment Theorem it equals the angle between the tangent and the chord \(TS\). Find that angle in the figure.</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -338,8 +359,10 @@ angT : 180 - p - q;]]></text>
     <deployedseed>4004</deployedseed>
     <deployedseed>5005</deployedseed>
     <deployedseed>6006</deployedseed>
-    <deployedseed>7007</deployedseed>
     <deployedseed>8008</deployedseed>
+    <deployedseed>9009</deployedseed>
+    <deployedseed>10010</deployedseed>
+    <deployedseed>18018</deployedseed>
     <qtest>
       <testcase>1</testcase>
       <description>Both correct</description>
@@ -379,13 +402,13 @@ angT : 180 - p - q;]]></text>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.3333333</expectedpenalty>
-        <expectedanswernote>prt1-swap</expectedanswernote>
+        <expectedanswernote>prt1-0-F | prt1-swap</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.3333333</expectedpenalty>
-        <expectedanswernote>prt2-swap</expectedanswernote>
+        <expectedanswernote>prt2-0-F | prt2-swap</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
@@ -403,7 +426,7 @@ angT : 180 - p - q;]]></text>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.3333333</expectedpenalty>
-        <expectedanswernote>prt1-angleT</expectedanswernote>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-angleT</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
@@ -427,13 +450,61 @@ angT : 180 - p - q;]]></text>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.3333333</expectedpenalty>
-        <expectedanswernote>prt1-other</expectedanswernote>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-other</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.3333333</expectedpenalty>
-        <expectedanswernote>prt2-other</expectedanswernote>
+        <expectedanswernote>prt2-0-F | prt2-1-F | prt2-other</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>5</testcase>
+      <description>Part (b) gives the angle at T; part (a) correct</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>angT</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt2-0-F | prt2-1-F | prt2-angleT</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>6</testcase>
+      <description>Invalid (a): a letter in the number box is rejected at validation; (b) still marked</description>
+      <testinput>
+        <name>ans1</name>
+        <value>y</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
       </expected>
     </qtest>
   </question>

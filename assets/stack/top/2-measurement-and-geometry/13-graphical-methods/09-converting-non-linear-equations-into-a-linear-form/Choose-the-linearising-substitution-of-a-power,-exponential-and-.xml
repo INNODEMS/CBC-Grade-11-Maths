@@ -12,21 +12,108 @@
 <div>[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</div>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[[[ if test="is(eqtype=1)" ]]
-<p>Take natural logarithms of \(y=a\,x^{b}\): \[ \ln(y)=\ln(a)+b\ln(x). \] Comparing with \(Y=mX+c\): \(Y=\ln(y)\), \(X=\ln(x)\), gradient \(b\), intercept \(\ln(a)\).</p>
-[[ elif test="is(eqtype=2)" ]]
-<p>Take natural logarithms of \(y=a\,e^{b x}\): \[ \ln(y)=\ln(a)+b x. \] Comparing with \(Y=mX+c\): \(Y=\ln(y)\), \(X=x\), gradient \(b\), intercept \(\ln(a)\).</p>
-[[ else ]]
-<p>The equation \(y=a+b\,\ln(x)\) is already linear in \(\ln(x)\): \[ y = b\,\ln(x) + a. \] Comparing with \(Y=mX+c\): \(Y=y\), \(X=\ln(x)\), gradient \(b\), intercept \(a\).</p>
-[[/ if ]]
-<p>Plotting \(Y=y\) against \(X=x\) with no transformation would leave the relationship curved.</p>]]></text>
+      <text><![CDATA[<h3>Worked solution</h3>
+<p> A straight line has the form \(Y = mX + c\), where \(m\) (the gradient) and \(c\) (the \(Y\)-intercept) are constants.</p>
+<p> To linearise an equation, rewrite it so that the unknown constants \(a\) and \(b\) appear <em>only</em> in the gradient and the intercept, while \(Y\) and \(X\) are built from \(y\) and \(x\) alone. </p>
+<p>The tool for this is the laws of logarithms:</p>
+\[ \ln(PQ) = \ln P + \ln Q, \qquad \ln\left(P^{n}\right) = n\ln P, \qquad \ln\left(e^{k}\right) = k. \]
+[[if test="is(eqtype=1)"]]
+<p><strong>Step 1: identify the form.</strong> \(y = a\,x^{b}\) is a <strong>power</strong> law: \(x\) is raised to the unknown power \(b\), and the result is multiplied by \(a\). Plotted directly it is a curve.</p>
+<p><strong>Step 2: take natural logarithms of both sides.</strong></p>
+\[ \ln(y) = \ln\left(a\,x^{b}\right). \]
+<p><strong>Step 3: use the laws of logarithms.</strong> The product rule splits \(a\) from \(x^{b}\), and the power rule brings \(b\) down in front:</p>
+\[ \ln(y) = \ln(a) + \ln\left(x^{b}\right) = \ln(a) + b\ln(x). \]
+<p><strong>Step 4: write it in the order \(Y = mX + c\)</strong> and match each part:</p>
+\[ \underbrace{\ln(y)}_{Y} = \underbrace{b}_{m}\,\underbrace{\ln(x)}_{X} + \underbrace{\ln(a)}_{c}. \]
+<p>So plot \(Y = \ln(y)\) on the vertical axis against \(X = \ln(x)\) on the horizontal axis. The gradient of the line is \(b\), and the intercept is \(\ln(a)\), so \(a = e^{c}\).</p>
+[[elif test="is(eqtype=2)"]]
+<p><strong>Step 1: identify the form.</strong> \(y = a\,e^{bx}\) is an <strong>exponential</strong> law: the variable \(x\) is in the power, and the result is multiplied by \(a\). Plotted directly it is a curve.</p>
+<p><strong>Step 2: take natural logarithms of both sides.</strong></p>
+\[ \ln(y) = \ln\left(a\,e^{bx}\right). \]
+<p><strong>Step 3: use the laws of logarithms.</strong> The product rule splits \(a\) from \(e^{bx}\), and \(\ln\left(e^{bx}\right) = bx\):</p>
+\[ \ln(y) = \ln(a) + \ln\left(e^{bx}\right) = \ln(a) + bx. \]
+<p><strong>Step 4: write it in the order \(Y = mX + c\)</strong> and match each part:</p>
+\[ \underbrace{\ln(y)}_{Y} = \underbrace{b}_{m}\,\underbrace{x}_{X} + \underbrace{\ln(a)}_{c}. \]
+<p>So plot \(Y = \ln(y)\) on the vertical axis against \(X = x\) on the horizontal axis. Only \(y\) is transformed, because \(x\) was already in the power and the logarithm brings it down. The gradient of the line is \(b\), and the intercept is \(\ln(a)\), so \(a = e^{c}\).</p>
+[[else]]
+<p><strong>Step 1: identify the form.</strong> \(y = a + b\ln(x)\) is a <strong>logarithmic</strong> law: \(y\) depends on \(\ln(x)\), not on \(x\) itself. Plotted against \(x\) it is a curve.</p>
+<p><strong>Step 2: decide whether logarithms are needed.</strong> Here \(y\) is already on its own and \(b\) already multiplies \(\ln(x)\), so there is nothing to take logarithms of. Taking \(\ln\) of both sides would give \(\ln(a + b\ln(x))\), which cannot be split up.</p>
+<p><strong>Step 3: reorder the terms.</strong></p>
+\[ y = b\ln(x) + a. \]
+<p><strong>Step 4: match it with \(Y = mX + c\):</strong></p>
+\[ \underbrace{y}_{Y} = \underbrace{b}_{m}\,\underbrace{\ln(x)}_{X} + \underbrace{a}_{c}. \]
+<p>So plot \(Y = y\) on the vertical axis against \(X = \ln(x)\) on the horizontal axis. The gradient of the line is \(b\), and the intercept is \(a\).</p>
+[[/if]]
+<div style="text-align:center;">
+<div style="display:inline-block;vertical-align:top;margin:4px;" role="img" aria-label="An example of the original curve, y plotted against x.">
+<p style="margin:0;"><strong>Before:</strong> \(y\) against \(x\) (curved)</p>
+[[jsxgraph width="300px" height="270px"]]
+(function() {
+  var t = {#eqtype#};
+  var A = (t === 3) ? 1 : 2, B = (t === 1) ? 1.5 : ((t === 2) ? 0.4 : 2);
+  function f(x) { return (t === 1) ? A*Math.pow(x, B) : ((t === 2) ? A*Math.exp(B*x) : A + B*Math.log(x)); }
+  var lo = (t === 3) ? 0.2 : 0, ymin = Math.min(0, f(lo)) - 1, ymax = f(5) + 1.5;
+  var b = JXG.JSXGraph.initBoard(divid, {boundingbox:[-0.6, ymax, 5.6, ymin], axis:true, grid:false, keepaspectratio:false,
+      showCopyright:false, showNavigation:false, pan:{enabled:false}, zoom:{enabled:false}});
+  b.create('functiongraph', [f, lo, 5.3], {strokeColor:'#c62828', strokeWidth:2.5, highlight:false});
+  for (var x = 1; x <= 5; x++) {
+    b.create('point', [x, f(x)], {name:'', size:2, color:'#000000', fixed:true, highlight:false, showInfobox:false});
+  }
+  b.create('text', [5.5, 0, 'x'], {anchorX:'right', anchorY:'bottom', fixed:true, fontSize:13, highlight:false});
+  b.create('text', [0.1, ymax, 'y'], {anchorY:'top', fixed:true, fontSize:13, highlight:false});
+})();
+[[/jsxgraph]]
+</div>
+<div style="display:inline-block;vertical-align:top;margin:4px;" role="img" aria-label="The same data after the substitution: Y plotted against X lies on a straight line.">
+<p style="margin:0;"><strong>After:</strong> \(Y\) against \(X\) (straight line)</p>
+[[jsxgraph width="300px" height="270px"]]
+(function() {
+  var t = {#eqtype#};
+  var A = (t === 3) ? 1 : 2, B = (t === 1) ? 1.5 : ((t === 2) ? 0.4 : 2);
+  function f(x) { return (t === 1) ? A*Math.pow(x, B) : ((t === 2) ? A*Math.exp(B*x) : A + B*Math.log(x)); }
+  function TX(x) { return (t === 2) ? x : Math.log(x); }
+  function TY(y) { return (t === 3) ? y : Math.log(y); }
+  var c = (t === 3) ? A : Math.log(A);
+  var xs = [1, 2, 3, 4, 5], X = [], Y = [], i;
+  for (i = 0; i < 5; i++) { X.push(TX(xs[i])); Y.push(TY(f(xs[i]))); }
+  var xl = Math.min(0, X[0]) - 0.4, xh = X[4] + 0.6;
+  var yl = Math.min(0, c, Y[0]) - 0.6, yh = Y[4] + 0.8;
+  var b = JXG.JSXGraph.initBoard(divid, {boundingbox:[xl, yh, xh, yl], axis:true, grid:false, keepaspectratio:false,
+      showCopyright:false, showNavigation:false, pan:{enabled:false}, zoom:{enabled:false}});
+  b.create('functiongraph', [function(u) { return B*u + c; }, xl, xh], {strokeColor:'#1565c0', strokeWidth:2.5, highlight:false});
+  for (i = 0; i < 5; i++) {
+    b.create('point', [X[i], Y[i]], {name:'', size:2, color:'#000000', fixed:true, highlight:false, showInfobox:false});
+  }
+  b.create('point', [0, c], {name:'intercept c', size:3, color:'#2e7d32', fixed:true, highlight:false, showInfobox:false,
+      label:{offset:[6, -12], fontSize:11, color:'#2e7d32'}});
+  var xn = (t === 2) ? 'X = x' : 'X = ln x', yn = (t === 3) ? 'Y = y' : 'Y = ln y';
+  b.create('text', [xh - 0.05, 0, xn], {anchorX:'right', anchorY:'bottom', fixed:true, fontSize:12, highlight:false});
+  b.create('text', [0.05, yh, yn], {anchorY:'top', fixed:true, fontSize:12, highlight:false});
+})();
+[[/jsxgraph]]
+</div>
+<p style="font-size:0.9em;margin-top:2px;">Example values used in these graphs: [[if test="is(eqtype=1)"]]\(y = 2x^{1.5}\)[[elif test="is(eqtype=2)"]]\(y = 2e^{0.4x}\)[[else]]\(y = 1 + 2\ln(x)\)[[/if]]. The points that curve on the left lie on a straight line on the right.</p>
+</div>
+<p><strong>Why the other choices do not work.</strong></p>
+<ul>
+<li>\(Y = y,\ X = x\): no transformation, so the graph stays curved.</li>
+[[if test="is(eqtype=1)"]]<li>\(Y = \ln(y),\ X = x\): this gives \(\ln(y) = \ln(a) + b\ln(x)\) plotted against \(x\), which is still curved because the right-hand side contains \(\ln(x)\), not \(x\). This choice suits \(y = a\,e^{bx}\).</li>
+<li>\(Y = y,\ X = \ln(x)\): \(y = a\,x^{b}\) is not a linear function of \(\ln(x)\). This choice suits \(y = a + b\ln(x)\).</li>[[/if]]
+[[if test="is(eqtype=2)"]]<li>\(Y = \ln(y),\ X = \ln(x)\): this gives \(\ln(y) = \ln(a) + bx\) plotted against \(\ln(x)\), which is curved because the right-hand side contains \(x\), not \(\ln(x)\). This choice suits \(y = a\,x^{b}\).</li>
+<li>\(Y = y,\ X = \ln(x)\): \(y = a\,e^{bx}\) is not a linear function of \(\ln(x)\). This choice suits \(y = a + b\ln(x)\).</li>[[/if]]
+[[if test="is(eqtype=3)"]]<li>\(Y = \ln(y),\ X = \ln(x)\): \(\ln(y) = \ln(a + b\ln(x))\) is not a linear function of \(\ln(x)\). This choice suits \(y = a\,x^{b}\).</li>
+<li>\(Y = \ln(y),\ X = x\): \(\ln(y)\) is not a linear function of \(x\) here. This choice suits \(y = a\,e^{bx}\).</li>[[/if]]
+</ul>
+
+<p>A quick way to remember: take the logarithm of whichever variable has the unknown power or exponent attached to it, and leave alone a variable that is already "linear" in the equation.</p>
+<p><strong>Therefore,</strong> [[if test="is(eqtype=1)"]]\(Y = \ln(y),\ X = \ln(x)\).[[elif test="is(eqtype=2)"]]\(Y = \ln(y),\ X = x\).[[else]]\(Y = y,\ X = \ln(x)\).[[/if]]</p>]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0</penalty>
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
-      <text>2026063000</text>
+      <text>2026111800</text>
     </stackversion>
     <questionvariables>
       <text><![CDATA[eqtype : rand(3)+1;              /* 1 power, 2 exponential, 3 logarithmic */
@@ -75,6 +162,8 @@ mcopts : [
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
@@ -161,6 +250,16 @@ mcopts : [
     <deployedseed>16006</deployedseed>
     <deployedseed>16007</deployedseed>
     <deployedseed>16008</deployedseed>
+    <deployedseed>1</deployedseed>
+    <deployedseed>2</deployedseed>
+    <deployedseed>3</deployedseed>
+    <deployedseed>4</deployedseed>
+    <deployedseed>5</deployedseed>
+    <deployedseed>6</deployedseed>
+    <deployedseed>7</deployedseed>
+    <deployedseed>8</deployedseed>
+    <deployedseed>9</deployedseed>
+    <deployedseed>10</deployedseed>
     <qtest>
       <testcase>1</testcase>
       <description>Correct substitution for this variant</description>
@@ -200,7 +299,7 @@ mcopts : [
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>()</expectedanswernote>
+        <expectedanswernote>prt1-other</expectedanswernote>
       </expected>
     </qtest>
   </question>

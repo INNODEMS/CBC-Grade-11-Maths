@@ -1,0 +1,459 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Direct tangent - find the distance between the centres (INNODEMS)</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Two circles have centres \(A\) and \(B\) and radii \({@r@}\) cm and \({@R@}\) cm. A direct common tangent touches them at \(T\) and \(T'\), and its length is \(TT' = {@L@}\) cm.</p>
+<div style="text-align:center;" role="img" aria-label=\"Two circles with centres A and B, radii {#r#} cm and {#R#} cm. A direct common tangent TT' of length {#L#} cm touches both circles on the same side. The distance AB is marked with a question mark.">
+[[jsxgraph width="480px" height="300px"]]
+var r = {#r#}, R = {#R#}, d = {#ta_d#}, s = 1;
+var nx = (s > 0 ? (R - r) : -(R + r)) / d, ny = Math.sqrt(1 - nx * nx);
+var A = [0, 0], B = [d, 0];
+var T1 = [-r * nx, -r * ny], T2 = s > 0 ? [d - R * nx, -R * ny] : [d + R * nx, R * ny];
+var p = 0.12 * d + 0.4;
+var board = JXG.JSXGraph.initBoard(divid, {boundingbox: [-r - p, Math.max(r, R) + p, d + R + p, -Math.max(r, R) - p],
+    keepaspectratio: true, axis: false, showCopyright: false, showNavigation: false});
+function lbl(x, y, txt) {
+    board.create('text', [x, y, txt], {anchorX: 'middle', anchorY: 'middle', fontSize: 13, fixed: true, highlight: false,
+        cssStyle: 'color:#333;background-color:#fff;padding:0 2px;border-radius:3px;white-space:nowrap;'});
+}
+function pt(c, name, ox, oy) {
+    return board.create('point', c, {name: name, size: 2, fixed: true, fillColor: '#333', strokeColor: '#333',
+        label: {offset: [ox, oy], anchorX: 'middle', anchorY: 'middle'}});
+}
+board.create('circle', [A, r], {strokeColor: '#178a8a', strokeWidth: 1.5, fixed: true});
+board.create('circle', [B, R], {strokeColor: '#178a8a', strokeWidth: 1.5, fixed: true});
+board.create('segment', [T1, T2], {strokeColor: '#c0392b', strokeWidth: 2, fixed: true});
+board.create('segment', [A, T1], {strokeColor: '#555', strokeWidth: 1, fixed: true});
+board.create('segment', [B, T2], {strokeColor: '#555', strokeWidth: 1, fixed: true});
+board.create('segment', [A, B], {strokeColor: '#555', strokeWidth: 1, dash: 2, fixed: true});
+pt(A, 'A', -10, 8); pt(B, 'B', 10, 8); pt(T1, 'T', -10, -10); pt(T2, "T'", 12, s > 0 ? -10 : 10);
+lbl(d / 2, 0.06 * d + 0.3, 'd = ?');
+lbl((T1[0] + T2[0]) / 2, (T1[1] + T2[1]) / 2 - (s > 0 ? 0.06 * d + 0.3 : 0), '{#L#} cm');
+lbl(T1[0] / 2 - 0.05 * d - 0.3, T1[1] / 2, '{#r#} cm');
+lbl(d + (T2[0] - d) / 2 + 0.05 * d + 0.3, T2[1] / 2, '{#R#} cm');
+[[/jsxgraph]]
+</div>
+<p>(a) Find the distance \(d\) between the centres.</p>
+<div>\( d = \) [[input:ans1]]\(\text{ cm}\) [[validation:ans1]] [[feedback:prt1]]</div>
+<p>(b) To construct this tangent with compasses, you first draw an auxiliary circle centred at \(B\). What is its radius?</p>
+<div>Radius \( = \) [[input:ans2]]\(\text{ cm}\) [[validation:ans2]] [[feedback:prt2]]</div>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>Draw \(AM\) parallel to the tangent \(TT'\), meeting the radius \(BT'\) at \(M\). Then \(ATT'M\) is a rectangle, so \(AM = TT' = {@L@}\) cm and \(BM = R - r = {@R@} - {@r@} = {@k@}\) cm. Triangle \(AMB\) is right-angled at \(M\), with hypotenuse \(AB = d\).</p>
+<p>(a) By Pythagoras' theorem,</p>
+\[ d^2 = TT'^2 + (R - r)^2 = {@L@}^2 + {@k@}^2 = {@L^2 + k^2@}, \quad\text{so}\quad d = \sqrt{{@L^2 + k^2@}} = {@ta_d@}\text{ cm}. \]
+<p>(b) For a direct common tangent, the auxiliary circle has radius equal to the <em>difference</em> of the radii, \(R - r = {@ta_aux@}\) cm.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>2</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+    <stackversion>
+      <text>2026063000</text>
+    </stackversion>
+    <questionvariables>
+      <text>/* Pythagorean triples [L, R - r, d], so the distance d is a whole number. */
+data : [[12,5,13],[8,6,10],[15,8,17],[24,7,25],[4,3,5],[12,9,15]];
+sel : rand(data);
+L : sel[1];
+k : sel[2];
+r : rand_with_step(1, 4, 1);
+R : r + k;
+ta_d : sel[3];                     /* d = sqrt(L^2 + (R - r)^2) */
+ta_aux : R - r;                    /* auxiliary circle radius in the construction */
+wrong_trans : float(sqrt(L^2 + (R + r)^2));   /* used R + r, the transverse formula */
+wrong_nosqrt : L^2 + k^2;                     /* forgot the square root */
+wrong_add : L + k;                            /* added the lengths */</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text/>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>\( r={@r@},\ R={@R@},\ TT'={@L@};\ d={@ta_d@} \)</text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Daniel Murunga</p><p id="concept"></p><p id="reviewer"></p><p id="reviewer"></p><p id="description">Given the radii of two circles and the length of a direct common tangent, the student uses Pythagoras' theorem to find the distance between the centres and states the radius of the auxiliary circle used in the construction.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[[[commonstring key="symbolicprtcorrectfeedback"/]] [[commonstring key="defaultprtcorrectfeedback"/]]]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[[[commonstring key="symbolicprtpartiallycorrectfeedback"/]] [[commonstring key="defaultprtpartiallycorrectfeedback"/]]]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[[[commonstring key="symbolicprtincorrectfeedback"/]] [[commonstring key="defaultprtincorrectfeedback"/]]]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
+    <variantsselectionseed/>
+    <input>
+      <name>ans1</name>
+      <type>numerical</type>
+      <tans>ta_d</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>numerical</type>
+      <tans>ta_aux</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct d.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>ta_d</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-correct</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Used R + r, the transverse formula.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>wrong_trans</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-transverse</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You used \(R + r\). That belongs to a <em>transverse</em> tangent, which crosses between the circles. For a direct tangent the leg of the right-angled triangle is \(R - r\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Forgot the square root.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>wrong_nosqrt</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-nosqrt</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You have found \(d^2\). Take the square root to find \(d\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>Added L and R - r.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>wrong_add</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-added</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Lengths in a right-angled triangle do not simply add. Use Pythagoras' theorem: \(d^2 = TT'^2 + (R - r)^2\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-incorrect</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Draw a line from \(A\) parallel to the tangent. It makes a right-angled triangle with hypotenuse \(d\), one leg \(TT'\) and the other leg \(R - r\).</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct auxiliary radius R - r.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>ta_aux</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-correct</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Gave R + r.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>R+r</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-sum</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>\(R + r\) is the auxiliary radius for a <em>transverse</em> tangent. For a direct tangent use the difference of the radii.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-incorrect</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>For a direct common tangent, the auxiliary circle centred at \(B\) has radius \(R - r\).</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1</deployedseed>
+    <deployedseed>2</deployedseed>
+    <deployedseed>3</deployedseed>
+    <deployedseed>4</deployedseed>
+    <deployedseed>5</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Both correct</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta_d</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_aux</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Used R + r in both parts</description>
+      <testinput>
+        <name>ans1</name>
+        <value>wrong_trans</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>R+r</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-transverse</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt2-0-F | prt2-sum</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Forgot the square root</description>
+      <testinput>
+        <name>ans1</name>
+        <value>wrong_nosqrt</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_aux</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-nosqrt</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description>Added the lengths, other wrong radius</description>
+      <testinput>
+        <name>ans1</name>
+        <value>wrong_add</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>R</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-2-F | prt1-added</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt2-0-F | prt2-incorrect</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>5</testcase>
+      <description>Other wrong d</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta_d+1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_aux</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-2-F | prt1-incorrect</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>6</testcase>
+      <description>A letter in the number box (invalid)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>d</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_aux</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

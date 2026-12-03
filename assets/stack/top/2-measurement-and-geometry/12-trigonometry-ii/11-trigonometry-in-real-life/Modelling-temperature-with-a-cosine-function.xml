@@ -5,217 +5,92 @@
       <text>Modelling temperature with a cosine function</text>
     </name>
     <questiontext format="moodle_auto_format">
-      <text><![CDATA[<p>
-The temperature in a coastal town can be modelled by the function:
-</p>
-
-<p>
-\(T(t)={@D@}+{@A@}\cos\left(\dfrac{2\pi}{24}(t-{@C@})\right)\)
-</p>
-
-<p>
-where \(T(t)\) is the temperature in degrees Celsius and \(t\) is the number of hours after midnight.
-</p>
-
-
-<p>The graph below represents the temperature throughout a 24-hour period.</p>
-
-<p>Using the model and the graph, determine the following:</p>
-[[jsxgraph height='400px' width='600px']]
-
-/* Retrieve values from STACK */
-var amplitude = {#A#};
-var midline = {#D#};
-var period = {#P#};
-var maximumTime = {#C#};
-
-/* Set the vertical graph limits */
-var ymin = midline - amplitude - 2;
-var ymax = midline + amplitude + 2;
-
-/* Initialise the board */
-var board = JXG.JSXGraph.initBoard(divid, {
-    boundingbox: [0, ymax, period, ymin],
-    axis: true,
-    showCopyright: false,
-    showNavigation: false,
-    keepaspectratio: false
-});
-
-/* Define the temperature function directly in JavaScript */
-var temperature = function(t) {
-    return midline + amplitude *
-        Math.cos((2 * Math.PI / period) * (t - maximumTime));
-};
-
-/* Draw the temperature graph */
-board.create('functiongraph', [temperature, 0, period], {
-    strokeColor: 'blue',
-    strokeWidth: 3
-});
-
-/* Add graph labels */
-board.create('text', [18, ymin + 0.5, 'Time (hours)'], {
-    fixed: true,
-    fontSize: 14
-});
-
-board.create('text', [0.5, ymax - 0.5, 'Temperature (°C)'], {
-    fixed: true,
-    fontSize: 14
-});
-
-board.update();
-
+      <text><![CDATA[<p>The temperature in a coastal town during one day can be modelled by</p>
+\[ T(t) = {@D@} + {@A@}\cos\left(\dfrac{2\pi}{24}(t - {@C@})\right) \]
+<p>where \(T\) is the temperature in degrees Celsius and \(t\) is the number of hours after midnight (\(0 \le t \le 24\)). The graph shows the model; the dashed line is the midline.</p>
+<div style="text-align:center;" role="img" aria-label="Graph of temperature against time over 24 hours: a cosine curve with one maximum in the afternoon and one minimum early in the morning.">
+[[jsxgraph width="620px" height="380px"]]
+(function() {
+  var D = {#D#}, A = {#A#}, C = {#C#}, t0 = {#t0#};
+  var T = function(t) { return D + A*Math.cos(2*Math.PI/24*(t - C)); }, T0 = T(t0);
+  var lo = Math.floor(D - A - 2), hi = Math.ceil(D + A + 2);
+  var b = JXG.JSXGraph.initBoard(divid, {boundingbox:[-2.6, hi + 0.8, 25.5, lo - 1.6], axis:false, grid:false,
+      keepaspectratio:false, showNavigation:false, showCopyright:false});
+  for (var h = 0; h <= 24; h += 2) {
+    b.create('segment', [[h, lo], [h, hi]], {strokeColor: h % 6 === 0 ? '#cfd8dc' : '#eceff1', strokeWidth:1, fixed:true, highlight:false});
+    b.create('text', [h, lo - 0.25, '' + h], {fixed:true, anchorX:'middle', anchorY:'top', fontSize:11});
+  }
+  for (var y = lo; y <= hi; y++) {
+    b.create('segment', [[0, y], [24, y]], {strokeColor: y % 2 === 0 ? '#cfd8dc' : '#f3f5f6', strokeWidth:1, fixed:true, highlight:false});
+    if (y % 2 === 0) { b.create('text', [-0.4, y, '' + y], {fixed:true, anchorX:'right', anchorY:'middle', fontSize:11}); }
+  }
+  b.create('segment', [[0, lo], [24.6, lo]], {strokeColor:'#444', strokeWidth:1.5, fixed:true, lastArrow:true});
+  b.create('segment', [[0, lo], [0, hi + 0.5]], {strokeColor:'#444', strokeWidth:1.5, fixed:true, lastArrow:true});
+  b.create('text', [12, lo - 1.1, 'Time t (hours after midnight)'], {fixed:true, anchorX:'middle', fontSize:12});
+  b.create('text', [0.3, hi + 0.55, 'Temperature T (°C)'], {fixed:true, anchorX:'left', fontSize:12});
+  b.create('segment', [[0, D], [24, D]], {strokeColor:'#6a1b9a', strokeWidth:1.5, dash:2, fixed:true});
+  b.create('functiongraph', [T, 0, 24], {strokeColor:'#e65100', strokeWidth:3, fixed:true});
+})();
 [[/jsxgraph]]
-
-<p><strong>(a)</strong> Identify the amplitude of the temperature variation.</p>
-<p>[[input:ans1]]</p>
-<p>[[validation:ans1]]</p>
-
-<p><strong>(b)</strong> Identify the midline temperature.</p>
-<p>[[input:ans2]]</p>
-<p>[[validation:ans2]]</p>
-
-<p><strong>(c)</strong> Determine the period of the temperature cycle, in hours.</p>
-<p>[[input:ans3]]</p>
-<p>[[validation:ans3]]</p>
-
-<p><strong>(d)</strong> Determine the time at which the daily maximum temperature occurs. Give your answer as the number of hours after midnight.</p>
-<p>[[input:ans4]]</p>
-<p>[[validation:ans4]][[feedback:prt1]]</p>
-
-<p><strong>Instructions:</strong> Give numerical answers. Include the appropriate units where requested.</p>]]></text>
+</div>
+<p><i>Use the model and the graph to answer the following.</i> </p>
+<p><strong>(a)</strong> State the amplitude of the temperature variation. </p>
+<div>Amplitude \(= \) [[input:ans1]] \(^\circ\)C [[validation:ans1]] [[feedback:prt1]]</div>
+<p><strong>(b)</strong> State the midline (average) temperature. </p>
+<div>Midline \(= \) [[input:ans2]] \(^\circ\)C [[validation:ans2]] [[feedback:prt2]]</div>
+<p><strong>(c)</strong> State the period of the temperature cycle. </p>
+<div>Period \(= \) [[input:ans3]] hours [[validation:ans3]] [[feedback:prt3]]</div>
+<p><strong>(d)</strong> At what time of day is the temperature highest? Give the number of hours after midnight. </p>
+<div>\(t = \) [[input:ans4]] hours after midnight [[validation:ans4]] [[feedback:prt4]]</div>
+<p><strong>(e)</strong> Use the model to predict the temperature at \({@t0@}{:}00\) in the morning (\(t = {@t0@}\)). <i>Give your answer correct to 1 decimal place.</i> </p>
+<div>\(T({@t0@}) = \) [[input:ans5]] \(^\circ\)C [[validation:ans5]] [[feedback:prt5]]</div>]]></text>
     </questiontext>
     <generalfeedback format="moodle_auto_format">
-      <text><![CDATA[<h3>Woked solution</h3>
-
-<p>We are given the temperature model:</p>
-
-<p>
-\(T(t)={@D@}+{@A@}\cos\left(\dfrac{2\pi}{24}(t-{@C@})\right)\)
-</p>
-
-<p>
-where \(T(t)\) is the temperature in degrees Celsius and \(t\) is the number of hours after midnight.
-</p>
-
-<p><strong>(a) Finding the amplitude</strong></p>
-
-<p>
-A cosine function in the form
-\(T(t)=D+A\cos(B(t-C))\)
-has an amplitude equal to the absolute value of the coefficient of the cosine function.
-</p>
-
-<p>
-\(\text{Amplitude}=|A|={@A@}\)
-</p>
-
-<p>
-Therefore, the amplitude is:
-\(\boxed{{@ta1@}^\circ\text{C}}\)
-</p>
-
-<p><strong>(b) Finding the midline temperature</strong></p>
-
-<p>
-The midline is determined by the constant term outside the cosine function.
-</p>
-
-<p>
-\(\text{Midline}: T=D\)
-</p>
-
-<p>
-Substituting the given value:
-\(T={@D@}\)
-</p>
-
-<p>
-Therefore, the midline temperature is:
-\(\boxed{{@ta2@}^\circ\text{C}}\)
-</p>
-
-<p><strong>(c) Finding the period</strong></p>
-
-<p>
-The period of a cosine function of the form
-\(T(t)=D+A\cos(B(t-C))\)
-is given by:
-</p>
-
-<p>
-\(\text{Period}=\dfrac{2\pi}{|B|}\)
-</p>
-
-<p>
-In this question:
-\(B=\dfrac{2\pi}{24}\)
-</p>
-
-<p>Hence:</p>
-
-<p>
-\(\text{Period}=\dfrac{2\pi}{2\pi/24}\)
-</p>
-
-<p>
-\(\text{Period}=24\)
-</p>
-
-<p>
-Therefore, the temperature cycle has a period of:
-\(\boxed{{@ta3@}\text{ hours}}\)
-</p>
-
-<p><strong>(d) Finding the time of maximum temperature</strong></p>
-
-<p>
-The maximum value of the cosine function is \(1\). Therefore, the temperature reaches its maximum when:
-</p>
-
-<p>
-\(\cos\left(\dfrac{2\pi}{24}(t-{@C@})\right)=1\)
-</p>
-
-<p>
-For the maximum in the daily cycle, the angle inside the cosine function is zero:
-</p>
-
-<p>
-\(\dfrac{2\pi}{24}(t-{@C@})=0\)
-</p>
-
-<p>
-Multiplying both sides by \(\dfrac{24}{2\pi}\):
-</p>
-
-<p>
-\(t-{@C@}=0\)
-</p>
-
-<p>
-Therefore:
-</p>
-
-<p>
-\(t={@C@}\)
-</p>
-
-<p>
-Since \(t\) represents the number of hours after midnight, the maximum temperature occurs at:
-</p>
-
-<p>
-\(\boxed{{@ta4@}\text{ hours after midnight}}\)
-</p>
-
-<p>
-This corresponds to \({@ta4@}:00\) on a 24-hour clock.
-</p>]]></text>
+      <text><![CDATA[<h3>Worked solution</h3>
+<p>The model has the form \(T(t) = D + A\cos\big(B(t - C)\big)\) with \(D = {@D@}\), \(A = {@A@}\), \(B = \dfrac{2\pi}{24}\) and \(C = {@C@}\).</p>
+<div style="text-align:center;" role="img" aria-label="Graph of temperature against time over 24 hours: a cosine curve with one maximum in the afternoon and one minimum early in the morning.">
+[[jsxgraph width="620px" height="380px"]]
+(function() {
+  var D = {#D#}, A = {#A#}, C = {#C#}, t0 = {#t0#};
+  var T = function(t) { return D + A*Math.cos(2*Math.PI/24*(t - C)); }, T0 = T(t0);
+  var lo = Math.floor(D - A - 2), hi = Math.ceil(D + A + 2);
+  var b = JXG.JSXGraph.initBoard(divid, {boundingbox:[-2.6, hi + 0.8, 25.5, lo - 1.6], axis:false, grid:false,
+      keepaspectratio:false, showNavigation:false, showCopyright:false});
+  for (var h = 0; h <= 24; h += 2) {
+    b.create('segment', [[h, lo], [h, hi]], {strokeColor: h % 6 === 0 ? '#cfd8dc' : '#eceff1', strokeWidth:1, fixed:true, highlight:false});
+    b.create('text', [h, lo - 0.25, '' + h], {fixed:true, anchorX:'middle', anchorY:'top', fontSize:11});
+  }
+  for (var y = lo; y <= hi; y++) {
+    b.create('segment', [[0, y], [24, y]], {strokeColor: y % 2 === 0 ? '#cfd8dc' : '#f3f5f6', strokeWidth:1, fixed:true, highlight:false});
+    if (y % 2 === 0) { b.create('text', [-0.4, y, '' + y], {fixed:true, anchorX:'right', anchorY:'middle', fontSize:11}); }
+  }
+  b.create('segment', [[0, lo], [24.6, lo]], {strokeColor:'#444', strokeWidth:1.5, fixed:true, lastArrow:true});
+  b.create('segment', [[0, lo], [0, hi + 0.5]], {strokeColor:'#444', strokeWidth:1.5, fixed:true, lastArrow:true});
+  b.create('text', [12, lo - 1.1, 'Time t (hours after midnight)'], {fixed:true, anchorX:'middle', fontSize:12});
+  b.create('text', [0.3, hi + 0.55, 'Temperature T (°C)'], {fixed:true, anchorX:'left', fontSize:12});
+  b.create('segment', [[0, D], [24, D]], {strokeColor:'#6a1b9a', strokeWidth:1.5, dash:2, fixed:true});
+  b.create('functiongraph', [T, 0, 24], {strokeColor:'#e65100', strokeWidth:3, fixed:true});
+  b.create('point', [C, D + A], {name:'max ' + (D + A) + '°C at t = ' + C, size:4, color:'#c62828', fixed:true, label:{offset:[6, 10], color:'#c62828', fontSize:12}});
+  b.create('point', [C - 12, D - A], {name:'min ' + (D - A) + '°C at t = ' + (C - 12), size:4, color:'#1565c0', fixed:true, label:{offset:[6, -14], color:'#1565c0', fontSize:12}});
+  b.create('point', [t0, T0], {name:'t = ' + t0 + ': ' + T0.toFixed(1) + '°C', size:4, color:'#2e7d32', fixed:true, label:{offset:[-10, 14], color:'#2e7d32', fontSize:12, anchorX:'right'}});
+  b.create('segment', [[t0, lo], [t0, T0]], {strokeColor:'#2e7d32', dash:1, fixed:true});
+})();
+[[/jsxgraph]]
+</div>
+<h4>(a) Amplitude</h4>
+<p><strong>Step 1.</strong> The cosine part varies between \(-1\) and \(1\), so the temperature goes \({@A@}\) degrees above and below the midline. The amplitude is \(|A| = {@A@}^\circ\)C. On the graph, the curve goes from \({@Tmin@}^\circ\)C up to \({@Tmax@}^\circ\)C, and half of that range is \(\dfrac{ {@Tmax@} - {@Tmin@} }{2} = {@A@}\).</p>
+<h4>(b) Midline</h4>
+<p><strong>Step 2.</strong> The constant added outside the cosine is the midline: \(T = {@D@}^\circ\)C, the dashed line. It is halfway between the maximum and minimum: \(\dfrac{ {@Tmax@} + {@Tmin@} }{2} = {@D@}\).</p>
+<h4>(c) Period</h4>
+<p><strong>Step 3.</strong> The period is \(\dfrac{2\pi}{B} = \dfrac{2\pi}{2\pi/24} = 24\) hours: the pattern repeats every day, as you would expect for daily temperatures.</p>
+<h4>(d) Time of the maximum</h4>
+<p><strong>Step 4.</strong> \(\cos\) is largest (equal to \(1\)) when its angle is \(0\), so \(\dfrac{2\pi}{24}(t - {@C@}) = 0\), which gives \(t = {@C@}\). The hottest time is \({@C@}{:}00\), in the afternoon, with \(T = {@D@} + {@A@} = {@Tmax@}^\circ\)C. Half a period earlier, at \(t = {@tmin@}\) (\({@tmin@}{:}00\) in the early morning), it is coldest: \({@Tmin@}^\circ\)C.</p>
+<h4>(e) Predicting the temperature at \(t = {@t0@}\)</h4>
+<p><strong>Step 5: substitute, with the calculator in radian mode.</strong></p>
+\[ T({@t0@}) = {@D@} + {@A@}\cos\left(\frac{2\pi}{24}({@t0@} - {@C@})\right) = {@D@} + {@A@}\cos\left({@dispdp(float(2*%pi/24*(t0-C)),4)@}\right) = {@dispdp(Tt0,3)@} \approx {@dispdp(ta5,1)@}^\circ\text{C}. \]
+<p>This agrees with the green point on the graph: at \({@t0@}{:}00\) the town is still warming up from its early-morning low towards the afternoon maximum.</p>]]></text>
     </generalfeedback>
-    <defaultgrade>1</defaultgrade>
+    <defaultgrade>6</defaultgrade>
     <penalty>0.1</penalty>
     <hidden>0</hidden>
     <idnumber/>
@@ -223,41 +98,37 @@ This corresponds to \({@ta4@}:00\) on a 24-hour clock.
       <text>2026063000</text>
     </stackversion>
     <questionvariables>
-      <text>/* Randomized midline temperature */
-D: 16+rand(7);
-
-/* Randomized amplitude */
-A: 3+rand(5);
-
-/* Period of the daily cycle */
-P: 24;
-
-/* Time of maximum temperature */
-C: 12+rand(5);
-
-/* Temperature model */
-T: D+A*cos((2*%pi/P)*(t-C));
-
-/* JSXGraph expression */
-fx: D+A*cos((2*%pi/P)*(x-C));
-
-/* Model answers */
-ta1: A;
-ta2: D;
-ta3: P;
-ta4: C;</text>
+      <text>/* T(t) = D + A cos(2*pi/24 * (t - C)), t in hours after midnight.
+   D = 16..22 degC (midline), A = 3..7 degC (amplitude), C = 12..16 h (hottest in the afternoon),
+   t0 = 6, 8, 9 or 10 h (a morning time for part (e)).  630 combinations. */
+D : 16 + rand(7);
+A : 3 + rand(5);
+P : 24;
+C : 12 + rand(5);
+t0 : rand(delete(C/2, [6, 8, 9, 10]));        /* t0 = C/2 left out: there cos(2*pi*t0/24) = cos(2*pi*(t0 - C)/24), so leaving out C would still give the right answer */
+ta1 : A;
+ta2 : D;
+ta3 : P;
+ta4 : C;
+Tt0 : float(D + A*cos(2*%pi/24*(t0 - C)));
+ta5 : float(round(10*Tt0)/10);
+Tmax : D + A;
+Tmin : D - A;
+tmin : C - 12;
+/* common slips */
+w_B : 2*%pi/24;                                    /* gave B instead of the period */
+w_deg : float(D + A*cos(float(2*%pi/24*(t0 - C))*%pi/180));   /* calculator in degree mode */
+w_noC : float(D + A*cos(2*%pi/24*t0));             /* left out the shift C */
+w_noD : float(A*cos(2*%pi/24*(t0 - C)));           /* left out the midline D */</text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
     <questionnote format="html">
-      <text>{@ta1@}
-{@ta2@}
-{@ta3@}
-{@ta4@}</text>
+      <text>\(D = {@D@}, A = {@A@}, C = {@C@}\); \(T({@t0@}) = {@dispdp(ta5,1)@}\)</text>
     </questionnote>
     <questiondescription format="html">
-      <text/>
+      <text><![CDATA[<p>Objective: appreciate the use of trigonometry in real-life situations by interpreting and using a cosine model of daily temperature.</p>]]></text>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
@@ -280,6 +151,8 @@ ta4: C;</text>
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
@@ -290,7 +163,7 @@ ta4: C;</text>
       <insertstars>0</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
-      <forbidwords/>
+      <forbidwords>sin,cos,tan,asin,acos,atan,arcsin,arccos,arctan</forbidwords>
       <allowwords/>
       <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
@@ -308,7 +181,7 @@ ta4: C;</text>
       <insertstars>0</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
-      <forbidwords/>
+      <forbidwords>sin,cos,tan,asin,acos,atan,arcsin,arccos,arctan</forbidwords>
       <allowwords/>
       <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
@@ -326,7 +199,7 @@ ta4: C;</text>
       <insertstars>0</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
-      <forbidwords/>
+      <forbidwords>sin,cos,tan,asin,acos,atan,arcsin,arccos,arctan</forbidwords>
       <allowwords/>
       <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
@@ -344,7 +217,25 @@ ta4: C;</text>
       <insertstars>0</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
-      <forbidwords/>
+      <forbidwords>sin,cos,tan,asin,acos,atan,arcsin,arccos,arctan</forbidwords>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>ans5</name>
+      <type>algebraic</type>
+      <tans>ta5</tans>
+      <boxsize>7</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords>sin,cos,tan,asin,acos,atan,arcsin,arccos,arctan</forbidwords>
       <allowwords/>
       <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
@@ -380,54 +271,382 @@ ta4: C;</text>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
+        <falsenextnode>1</falsenextnode>
         <falseanswernote>prt1-1-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
       </node>
+      <node>
+        <name>1</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>Tmax</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>That is the maximum temperature. The amplitude is how far the temperature rises <em>above the midline</em>.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>The amplitude is the number multiplying the cosine: the distance from the midline to the highest point.</p>]]></text>
+        </falsefeedback>
+      </node>
     </prt>
-    <deployedseed>1085678898</deployedseed>
-    <deployedseed>355643370</deployedseed>
-    <deployedseed>1133458913</deployedseed>
-    <deployedseed>1233660696</deployedseed>
-    <deployedseed>1957556858</deployedseed>
-    <deployedseed>133851695</deployedseed>
-    <deployedseed>451804933</deployedseed>
-    <deployedseed>261319127</deployedseed>
-    <deployedseed>1398417652</deployedseed>
-    <deployedseed>1004597593</deployedseed>
-    <deployedseed>1298345128</deployedseed>
-    <deployedseed>1704010044</deployedseed>
-    <deployedseed>378369124</deployedseed>
-    <deployedseed>165802372</deployedseed>
-    <deployedseed>1918174175</deployedseed>
-    <deployedseed>1601131516</deployedseed>
-    <deployedseed>447578833</deployedseed>
-    <deployedseed>511454347</deployedseed>
-    <deployedseed>734948116</deployedseed>
-    <deployedseed>935424547</deployedseed>
-    <deployedseed>2120706271</deployedseed>
-    <deployedseed>1891610312</deployedseed>
-    <deployedseed>1584524340</deployedseed>
-    <deployedseed>1919620349</deployedseed>
-    <deployedseed>103609866</deployedseed>
-    <deployedseed>1546914299</deployedseed>
-    <deployedseed>1039999107</deployedseed>
-    <deployedseed>2091931226</deployedseed>
-    <deployedseed>189812829</deployedseed>
-    <deployedseed>911772427</deployedseed>
-    <deployedseed>708588629</deployedseed>
-    <deployedseed>846203447</deployedseed>
-    <deployedseed>17594868</deployedseed>
-    <deployedseed>1532471373</deployedseed>
-    <deployedseed>1481102808</deployedseed>
-    <deployedseed>1050099103</deployedseed>
-    <deployedseed>614662505</deployedseed>
-    <deployedseed>1274985940</deployedseed>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta2</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>ta1</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>That is the amplitude. The midline is the constant term added outside the cosine, the dashed line on the graph.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>The midline is halfway between the highest and lowest temperatures.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta3</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>w_B</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>That is the number \(B\) multiplying \((t - C)\). The period is \(\dfrac{2\pi}{B}\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>The period is the time for one complete cycle. Use \(\dfrac{2\pi}{B}\), or read it from the graph.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt4</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>ta4</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>tmin</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>That is the time of the <em>lowest</em> temperature. The highest temperature is when the cosine equals \(1\), that is when its angle is \(0\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>The cosine is largest when its angle, \(\dfrac{2\pi}{24}(t - C)\), is zero. Solve for \(t\), or find the peak on the graph.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt5</name>
+      <value>2.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text><![CDATA[v5 : float(ans5);
+ok5 : is(abs(v5 - Tt0) <= 0.06);
+deg5 : is(abs(v5 - w_deg) <= 0.06);
+noC5 : is(abs(v5 - w_noC) <= 0.06);
+noD5 : is(abs(v5 - w_noD) <= 0.06);]]></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ok5</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt5-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>deg5</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your calculator seems to be in degree mode. The angle \(\dfrac{2\pi}{24}(t - C)\) is in radians, so switch to radian mode.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt5-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>noC5</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Substitute into the whole bracket: the angle uses \(t - {@C@}\), not just \(t\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt5-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>noD5</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You have left out the midline. Add \({@D@}\) to the cosine part.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt5-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Substitute \(t = {@t0@}\) into the model, work out the angle first, then the cosine (in radian mode), then multiply by \({@A@}\) and add \({@D@}\).</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>2201</deployedseed>
+    <deployedseed>2202</deployedseed>
+    <deployedseed>2203</deployedseed>
+    <deployedseed>2204</deployedseed>
+    <deployedseed>2205</deployedseed>
+    <deployedseed>2206</deployedseed>
+    <deployedseed>2207</deployedseed>
+    <deployedseed>2208</deployedseed>
+    <deployedseed>2209</deployedseed>
+    <deployedseed>2210</deployedseed>
+    <deployedseed>2211</deployedseed>
+    <deployedseed>2212</deployedseed>
+    <deployedseed>2213</deployedseed>
+    <deployedseed>2214</deployedseed>
+    <deployedseed>2215</deployedseed>
+    <deployedseed>2216</deployedseed>
+    <deployedseed>2217</deployedseed>
+    <deployedseed>2218</deployedseed>
+    <deployedseed>2219</deployedseed>
+    <deployedseed>2220</deployedseed>
+    <deployedseed>2221</deployedseed>
+    <deployedseed>2222</deployedseed>
+    <deployedseed>2223</deployedseed>
+    <deployedseed>2224</deployedseed>
+    <deployedseed>2225</deployedseed>
+    <deployedseed>2226</deployedseed>
+    <deployedseed>2227</deployedseed>
+    <deployedseed>2228</deployedseed>
+    <deployedseed>2229</deployedseed>
+    <deployedseed>2230</deployedseed>
+    <deployedseed>2231</deployedseed>
+    <deployedseed>2232</deployedseed>
+    <deployedseed>2233</deployedseed>
+    <deployedseed>2234</deployedseed>
+    <deployedseed>2235</deployedseed>
+    <deployedseed>2236</deployedseed>
+    <deployedseed>2237</deployedseed>
+    <deployedseed>2238</deployedseed>
+    <deployedseed>2239</deployedseed>
+    <deployedseed>2240</deployedseed>
+    <deployedseed>20</deployedseed>
+    <deployedseed>21</deployedseed>
+    <deployedseed>22</deployedseed>
+    <deployedseed>23</deployedseed>
+    <deployedseed>24</deployedseed>
+    <deployedseed>25</deployedseed>
+    <deployedseed>26</deployedseed>
+    <deployedseed>27</deployedseed>
+    <deployedseed>28</deployedseed>
+    <deployedseed>29</deployedseed>
+    <deployedseed>30</deployedseed>
     <qtest>
       <testcase>1</testcase>
-      <description/>
+      <description>All parts correct</description>
       <testinput>
         <name>ans1</name>
         <value>ta1</value>
@@ -444,11 +663,309 @@ ta4: C;</text>
         <name>ans4</name>
         <value>ta4</value>
       </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>ta5</value>
+      </testinput>
       <expected>
         <name>prt1</name>
         <expectedscore>1.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>[ prt1-1-T ]</expectedanswernote>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt5</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt5-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Maximum as amplitude; amplitude as midline; B as period; time of minimum; degree mode</description>
+      <testinput>
+        <name>ans1</name>
+        <value>Tmax</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>w_B</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>tmin</value>
+      </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>w_deg</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt2-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt3-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt4-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt5</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt5-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Other wrong answers; shift C left out in (e)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1+50</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2+50</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3+50</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta4+50</value>
+      </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>w_noC</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-2-F</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt2-2-F</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt3-2-F</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt4-2-F</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt5</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt5-3-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description>Midline left out in (e)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta4</value>
+      </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>w_noD</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt5</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt5-4-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>5</testcase>
+      <description>Other wrong answer in (e)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta4</value>
+      </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>ta5+100</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt5</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt5-4-F</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>6</testcase>
+      <description>Invalid: cos typed in (e)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>ta4</value>
+      </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>D+A*cos(1)</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt5</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
       </expected>
     </qtest>
   </question>
