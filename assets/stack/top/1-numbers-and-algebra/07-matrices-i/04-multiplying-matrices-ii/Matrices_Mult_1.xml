@@ -2,43 +2,81 @@
 <quiz>
   <question type="stack">
     <name>
-      <text>Matrices_Mult_1</text>
+      <text>Computing the product of a 2x2 matrix and a 2x3 matrix</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Let \({\bf A}\) and \({\bf B}\) be the following matrices: \[{\bf A} = {@matrixa@}\] <br />\[{\bf B} = {@matrixb@}\] Find the matrix product \({\bf A} \bullet {\bf B}\): [[input:ans1]] [[validation:ans1]]</p>]]></text>
+      <text><![CDATA[<p>Let \({\bf A}\) and \({\bf B}\) be the following matrices:</p>
+\[{\bf A} = {@matrixa@}, \qquad {\bf B} = {@matrixb@}\]
+<p>Find the matrix product \({\bf A} \bullet {\bf B}\):</p>
+<div style="padding: 0.5em;">\({\bf A} \bullet {\bf B} = \) [[input:ans1]] [[validation:ans1]] [[feedback:Result]]</div>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>\[{\bf A} = {@matrixa@}\] <br /> \[{\bf B} = {@matrixb@}\]<br />\[\begin{array}{rccc} {\bf A} \bullet {\bf B} &amp; =&amp; {@C@} \\ &amp; = &amp;{@D@}.\end{array}\]</p>]]></text>
+      <text><![CDATA[<p><b>Worked Solution:</b></p>
+<p>Matrix \({\bf A}\) has size \(2 \times 2\) and matrix \({\bf B}\) has size \(2 \times 3\). Since the number of columns of \({\bf A}\) (\(2\)) equals the number of rows of \({\bf B}\) (\(2\)), the product \({\bf A} \bullet {\bf B}\) is defined and has size \(2 \times 3\).</p>
+<p>Multiply each row of \({\bf A}\) by each column of \({\bf B}\) and sum the products:</p>
+\[
+\begin{aligned}
+{\bf A} \bullet {\bf B} &= {@matrixa@}{@matrixb@} \\[6pt]
+   &= {@AB_steps_tex@} \\[6pt]
+   &= \boxed{{@correctanswer@}}
+\end{aligned}
+\]]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
-    <penalty>0</penalty>
+    <penalty>0.1</penalty>
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
-      <text/>
+      <text>2026010500</text>
     </stackversion>
     <questionvariables>
-      <text><![CDATA[matrixa:matrix([rand_with_step(-5,5,1),rand_with_step(-5,5,1)],[rand_with_step(-5,5,1),rand_with_step(-5,5,1)]);
-matrixa:ev(matrixa,simp);
- matrixb:matrix([rand_with_step(-5,5,1),rand_with_step(-5,5,1),rand_with_step(-5,5,1)],[rand_with_step(-5,5,1),rand_with_step(-5,5,1),rand_with_step(-5,5,1)]);
-matrixb:ev(matrixb,simp);
-correctanswer:ev(matrixa . matrixb,simp);
-A:matrixa;
-BT:transpose(matrixb);
-C:zeromatrix (first(matrix_size(A)), first(matrix_size(BT)));
-S:for a:1 thru first(matrix_size(A)) do for b:1 thru first(matrix_size(BT)) do C[ev(a,simp),ev(b,simp)]:apply("+",zip_with("*",A[ev(a,simp)],BT[ev(b,simp)]));
-D:ev(C,simp);]]></text>
+      <text><![CDATA[nz : [-5, -4, -3, -2, -1, 1, 2, 3, 4, 5];
+
+/* Ensure A, A^T, and rowswap(A) are pairwise distinct (a12 # a21 and a11 # a21) */
+a11 : rand(nz);
+a12 : rand(nz);
+a21 : rand(delete(a12, delete(a11, nz)));
+a22 : rand(nz);
+
+/* Ensure B has rank 2 (b11*b22 - b12*b21 # 0) so distinct left-factors yield distinct products */
+b11 : rand(nz);
+b12 : rand(nz);
+b13 : rand(nz);
+b21 : rand(nz);
+b22 : rand(sublist(nz, lambda([x], not is(b11*x = b12*b21))));
+b23 : rand(nz);
+
+matrixa : matrix([a11, a12], [a21, a22]);
+matrixb : matrix([b11, b12, b13], [b21, b22, b23]);
+
+correctanswer : matrixa . matrixb;
+
+/* Pre-evaluated 2x3 distractors for PRT nodes and qtests */
+w_colA : transpose(matrixa) . matrixb;
+w_rowswap : matrix([a21, a22], [a11, a12]) . matrixb;
+w_err : correctanswer + matrix([1, 0, 0], [0, 0, 0]);
+
+/* Bracket-style intermediate step string for Worked Solution */
+fmt_pair(x, y) := if is(x < 0) then sconcat("(", x, ")(", y, ")") else sconcat(x, "(", y, ")");
+mul_cell(M1, M2, i, j) := sconcat(fmt_pair(M1[i,1], M2[1,j]), " + ", fmt_pair(M1[i,2], M2[2,j]));
+AB_steps_tex : sconcat(
+  "\\begin{bmatrix} ",
+  mul_cell(matrixa, matrixb, 1, 1), " & ", mul_cell(matrixa, matrixb, 1, 2), " & ", mul_cell(matrixa, matrixb, 1, 3), " \\\\ ",
+  mul_cell(matrixa, matrixb, 2, 1), " & ", mul_cell(matrixa, matrixb, 2, 2), " & ", mul_cell(matrixa, matrixb, 2, 3),
+  " \\end{bmatrix}"
+);]]></text>
     </questionvariables>
     <specificfeedback format="html">
-      <text><![CDATA[<p>[[feedback:Result]]</p>]]></text>
-    </specificfeedback>
-    <questionnote format="moodle_auto_format">
-      <text>\({\bf A} = {@matrixa@}, {\bf B} = {@matrixb@}, {\bf A} \bullet {\bf B} ={@correctanswer@}\)</text>
-    </questionnote>
-    <questiondescription format="moodle_auto_format">
       <text/>
+    </specificfeedback>
+    <questionnote format="html">
+      <text>\({\bf A} = {@matrixa@},\ {\bf B} = {@matrixb@},\ {\bf A} \bullet {\bf B} = {@correctanswer@}\)</text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="concept">Multiplying Matrices II (Computing a 2x2 by 2x3 Matrix Product)</p>
+<p id="description">Grade 11 CBE: Computing the product of a 2x2 matrix and a 2x3 matrix using row-by-column dot products.</p>]]></text>
     </questiondescription>
-    <questionsimplify>0</questionsimplify>
+    <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
     <assumereal>0</assumereal>
     <prtcorrect format="html">
@@ -59,12 +97,14 @@ D:ev(C,simp);]]></text>
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
       <type>matrix</type>
       <tans>correctanswer</tans>
-      <boxsize>20</boxsize>
+      <boxsize>4</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -75,7 +115,7 @@ D:ev(C,simp);]]></text>
       <requirelowestterms>1</requirelowestterms>
       <checkanswertype>1</checkanswertype>
       <mustverify>1</mustverify>
-      <showvalidation>1</showvalidation>
+      <showvalidation>3</showvalidation>
       <options/>
     </input>
     <prt>
@@ -88,27 +128,77 @@ D:ev(C,simp);]]></text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
+        <description>Exact match with A . B</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans1</sans>
         <tans>correctanswer</tans>
         <testoptions/>
         <quiet>1</quiet>
         <truescoremode>=</truescoremode>
-        <truescore>1.0000000</truescore>
+        <truescore>1</truescore>
         <truepenalty>0</truepenalty>
         <truenextnode>-1</truenextnode>
-        <trueanswernote>Result-0-T </trueanswernote>
+        <trueanswernote>Result-0-T</trueanswernote>
         <truefeedback format="html">
           <text/>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
-        <falsescore>0.0000000</falsescore>
+        <falsescore>0</falsescore>
         <falsepenalty>0</falsepenalty>
-        <falsenextnode>-1</falsenextnode>
-        <falseanswernote>Result-0-F </falseanswernote>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>Result-0-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Check if student multiplied down columns of A instead of across rows</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>w_colA</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty>0.1</truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>Result-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>It looks like you multiplied down the columns of \({\bf A}\) instead of across the rows of \({\bf A}\). Multiply each <strong>row</strong> of \({\bf A}\) by each <strong>column</strong> of \({\bf B}\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty>0</falsepenalty>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>Result-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Check if student swapped the two rows of the product</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>w_rowswap</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty>0.1</truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>Result-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>The rows of your product are swapped. Row 1 of \({\bf A} \bullet {\bf B}\) comes from row 1 of \({\bf A}\), and row 2 comes from row 2 of \({\bf A}\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty>0.1</falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>Result-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Check your row-by-column dot products. Each entry in row \(i\) and column \(j\) of \({\bf A} \bullet {\bf B}\) is found by multiplying row \(i\) of \({\bf A}\) by column \(j\) of \({\bf B}\) and summing the products.</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -137,9 +227,52 @@ D:ev(C,simp);]]></text>
     <deployedseed>1151981246</deployedseed>
     <deployedseed>1713872486</deployedseed>
     <deployedseed>218122352</deployedseed>
+    <deployedseed>1248766970</deployedseed>
+    <deployedseed>1804770293</deployedseed>
+    <deployedseed>860255836</deployedseed>
+    <deployedseed>399284841</deployedseed>
+    <deployedseed>1288273100</deployedseed>
+    <deployedseed>824929432</deployedseed>
+    <deployedseed>254738594</deployedseed>
+    <deployedseed>1626916413</deployedseed>
+    <deployedseed>2099618690</deployedseed>
+    <deployedseed>1234259085</deployedseed>
+    <deployedseed>2090798849</deployedseed>
+    <deployedseed>597259516</deployedseed>
+    <deployedseed>1581446612</deployedseed>
+    <deployedseed>1698995660</deployedseed>
+    <deployedseed>837297615</deployedseed>
+    <deployedseed>1172003212</deployedseed>
+    <deployedseed>1484031088</deployedseed>
+    <deployedseed>12104104</deployedseed>
+    <deployedseed>381778554</deployedseed>
+    <deployedseed>479322440</deployedseed>
+    <deployedseed>1572964591</deployedseed>
+    <deployedseed>157911767</deployedseed>
+    <deployedseed>1353336399</deployedseed>
+    <deployedseed>1423228475</deployedseed>
+    <deployedseed>667767132</deployedseed>
+    <deployedseed>764009604</deployedseed>
+    <deployedseed>407622707</deployedseed>
+    <deployedseed>193350781</deployedseed>
+    <deployedseed>2122765035</deployedseed>
+    <deployedseed>1165036706</deployedseed>
+    <deployedseed>1431238096</deployedseed>
+    <deployedseed>2032229322</deployedseed>
+    <deployedseed>762683808</deployedseed>
+    <deployedseed>169988680</deployedseed>
+    <deployedseed>1166625221</deployedseed>
+    <deployedseed>793083227</deployedseed>
+    <deployedseed>1159749341</deployedseed>
+    <deployedseed>1607591426</deployedseed>
+    <deployedseed>30589509</deployedseed>
+    <deployedseed>400906394</deployedseed>
+    <deployedseed>558326706</deployedseed>
+    <deployedseed>629923992</deployedseed>
+    <deployedseed>597588584</deployedseed>
     <qtest>
       <testcase>1</testcase>
-      <description/>
+      <description>Correct 2x3 product A . B</description>
       <testinput>
         <name>ans1</name>
         <value>correctanswer</value>
@@ -153,16 +286,44 @@ D:ev(C,simp);]]></text>
     </qtest>
     <qtest>
       <testcase>2</testcase>
-      <description/>
+      <description>Multiplied columns of A instead of rows (A^T . B)</description>
       <testinput>
         <name>ans1</name>
-        <value>ev(matrixb+1,simp)</value>
+        <value>w_colA</value>
       </testinput>
       <expected>
         <name>Result</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>Result-0-F</expectedanswernote>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>Result-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Swapped rows of the product</description>
+      <testinput>
+        <name>ans1</name>
+        <value>w_rowswap</value>
+      </testinput>
+      <expected>
+        <name>Result</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>Result-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description>Arithmetic error in 2x3 entry</description>
+      <testinput>
+        <name>ans1</name>
+        <value>w_err</value>
+      </testinput>
+      <expected>
+        <name>Result</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>Result-2-F</expectedanswernote>
       </expected>
     </qtest>
   </question>

@@ -12,6 +12,7 @@ and the angle at \(A\) is \(\widehat{A} = {@ang@}^\circ\) (marked in orange).</p
 <p>Find the radius of the <em>inscribed</em> circle (centre \(I\), in blue), in centimetres.
 Work through the steps below, giving each answer <strong>to 3 decimal places</strong>.</p>
 
+<div role="img" aria-label="Triangle ABC with side BC labelled a = {#opp#}, side CA labelled b = {#p#} and side AB labelled c = {#q#}. The angle at A is shaded orange and marked {#ang#} degrees. A blue circle with centre I sits inside the triangle, touching all three sides.">
 [[jsxgraph width='450px' height='430px']]
 var Ax=0, Ay=0, Bx={#q#}, By=0, Cx={#Cxv#}, Cy={#Cyv#};   // angle given at A
 var la=Math.hypot(Bx-Cx,By-Cy), lb=Math.hypot(Ax-Cx,Ay-Cy), lc=Math.hypot(Ax-Bx,Ay-By);
@@ -38,6 +39,7 @@ board.create('text',[(Bx+Cx)/2+dx,(By+Cy)/2+dy,'a = '+{#opp#}],sl);
 board.create('text',[(Cx+Ax)/2-dx,(Cy+Ay)/2,'b = '+{#p#}],sl);
 board.create('text',[(Ax+Bx)/2,(Ay+By)/2-dy,'c = '+{#q#}],sl);
 [[/jsxgraph]]
+</div>
 
 <div><strong>Step 1.</strong> The semi-perimeter is \(s = \) [[input:ans1]] [[validation:ans1]] cm (to 3 d.p.) [[feedback:prt1]]</div>
 
@@ -46,24 +48,26 @@ board.create('text',[(Ax+Bx)/2,(Ay+By)/2-dy,'c = '+{#q#}],sl);
 <div><strong>Step 3.</strong> The inradius \(r = \) [[input:ans3]] [[validation:ans3]] cm (to 3 d.p.) [[feedback:prt3]]</div>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>Work step by step.</p>
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>The inscribed circle touches all three sides, so its centre \(I\) (where the angle bisectors meet) is the same distance \(r\) from each side. Joining \(I\) to \(A\), \(B\) and \(C\) splits the triangle into three triangles of height \(r\) on bases \(a\), \(b\) and \(c\), so \(\Delta=\tfrac12 r(a+b+c)=r\,s\). Hence the inradius is the area divided by the <em>semi</em>-perimeter, \(r=\Delta/s\), and the steps are: semi-perimeter, then area by Heron's formula, then divide.</p>
 \[ s = \frac{a+b+c}{2} = \frac{{@opp@}+{@p@}+{@q@}}{2} = {@ssemiexact@} \approx {@dispdp(ssemi,3)@}, \]
-\[ \Delta = \sqrt{s(s-a)(s-b)(s-c)} = {@areaexact@} \approx {@dispdp(area,3)@}, \]
+\[ \Delta = \sqrt{s(s-a)(s-b)(s-c)} = \sqrt{ {@ssemiexact@}\times{@ssemiexact-opp@}\times{@ssemiexact-p@}\times{@ssemiexact-q@} } = {@areak@}\sqrt{3} \approx {@dispdp(area,3)@}, \]
 \[ r = \frac{\Delta}{s} = {@rinexact@} \approx {@dispdp(rin,3)@}\text{ cm}. \]
 <p>So, to 3 decimal places, \(s \approx {@dispdp(ssemi,3)@}\) cm,
 \(\Delta \approx {@dispdp(area,3)@}\) cm\(^2\) and
-\(r \approx {@dispdp(rin,3)@}\) cm.</p>]]></text>
+\(r \approx {@dispdp(rin,3)@}\) cm.</p>
+<p>Because the angle at \(A\) is given, the area can also be found as \(\Delta=\tfrac12 bc\sin A=\tfrac12\times{@p@}\times{@q@}\times\sin {@ang@}^\circ\approx {@dispdp(area,3)@}\) cm\(^2\), the same value.</p>]]></text>
     </generalfeedback>
     <defaultgrade>3</defaultgrade>
     <penalty>0</penalty>
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
-      <text>2025010100</text>
+      <text>2026063000</text>
     </stackversion>
     <questionvariables>
-      <text>data : [[5,8,7,60],[3,8,7,60],[8,15,13,60],[7,15,13,60],[3,5,7,120],[7,8,13,120]];
-    row  : data[rand(6)+1];
+      <text>data : [[5,8,7,60],[3,8,7,60],[8,15,13,60],[7,15,13,60],[5,21,19,60],[16,21,19,60],[3,5,7,120],[7,8,13,120],[5,16,19,120],[11,24,31,120]];
+    row  : data[rand(length(data))+1];
     p    : row[1];            /* b = CA, opposite B */
     q    : row[2];            /* c = AB, opposite C */
     opp  : row[3];            /* a = BC, opposite A (the given-angle vertex) */
@@ -72,10 +76,12 @@ board.create('text',[(Ax+Bx)/2,(Ay+By)/2-dy,'c = '+{#q#}],sl);
     ssemiexact: (p + q + opp)/2;                              /* semi-perimeter s */
     areaexact : sqrt(ssemiexact*(ssemiexact-opp)*(ssemiexact-p)*(ssemiexact-q));  /* Heron's formula (an exact surd) */
     rinexact  : areaexact/ssemiexact;        /* inradius = area / s */
+    areak     : p*q/4;                       /* the area is areak*sqrt(3), from (1/2)bc sin A with sin 60 = sin 120 = sqrt(3)/2; shown in the worked solution */
     ssemi : decimalplaces(float(ssemiexact), 3);
     area  : decimalplaces(float(areaexact), 3);
     rin   : decimalplaces(float(rinexact), 3);
     dia  : 2*rinexact;             /* twice the radius: missing 1/2, or the diameter */
+    rhalf: rinexact/2;             /* area divided by the full perimeter, not s */
     Cxv  : float(p*cos(th));  /* vertex C for the figure */
     Cyv  : float(p*sin(th));
     ta1  : ssemi;             /* model answer, step 1 */
@@ -88,8 +94,8 @@ board.create('text',[(Ax+Bx)/2,(Ay+By)/2-dy,'c = '+{#q#}],sl);
     <questionnote format="moodle_auto_format">
       <text>\(a={@opp@}, b={@p@}, c={@q@}, A={@ang@}^\circ\); \(s={@dispdp(ssemi,3)@}\), \(\Delta={@dispdp(area,3)@}\), \(r={@dispdp(rin,3)@}\)</text>
     </questionnote>
-    <questiondescription format="moodle_auto_format">
-      <text/>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Daniel Murunga</p><p id="concept"></p><p id="reviewer"></p><p id="reviewer"></p><p id="description">Given the three sides and one angle of a non-right triangle, the student finds the semi-perimeter, the area by Heron's formula and the inradius r = area / semi-perimeter, each to 3 decimal places.</p>]]></text>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
@@ -112,6 +118,8 @@ board.create('text',[(Ax+Bx)/2,(Ay+By)/2-dy,'c = '+{#q#}],sl);
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
@@ -279,6 +287,31 @@ cfarea : if cfa>0 then float(sqrt(cfa)) else -1;]]></text>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Diagnose: Heron's formula without the square root, s(s-a)(s-b)(s-c), with the student's own s; else generic</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>cfa</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-nosqrt</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You have found the product \(s(s-a)(s-b)(s-c)\), which is \(\Delta^2\), not the area. Heron's formula takes the square root of it as the last step: \(\Delta=\sqrt{s(s-a)(s-b)(s-c)}\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt2-wrong</falseanswernote>
         <falsefeedback format="html">
@@ -388,19 +421,48 @@ cfarea : if cfa>0 then float(sqrt(cfa)) else -1;]]></text>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
+        <falsenextnode>4</falsenextnode>
+        <falseanswernote>prt3-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description>Diagnose: divided the area by the full perimeter; else generic</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans3</sans>
+        <tans>rhalf</tans>
+        <testoptions>0.001</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-perimeter</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>That is about half the inradius: it looks as if you divided the area by the whole perimeter \(a+b+c\). The three small triangles from \(I\) give \(\Delta=\tfrac12 r(a+b+c)\), so divide by the <em>semi</em>-perimeter: \(r=\dfrac{\Delta}{s}\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt3-wrong</falseanswernote>
         <falsefeedback format="html">
-          <text><![CDATA[<p>Not correct. The inradius is \(r=\dfrac{\Delta}{s}\) (round to 3 d.p.).</p>]]></text>
+          <text><![CDATA[<p>Not correct. The inradius is the area divided by the semi-perimeter, \(r=\dfrac{\Delta}{s}\), using your values from Steps 1 and 2 (round to 3 d.p.).</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
-    <deployedseed>1001</deployedseed>
-    <deployedseed>2002</deployedseed>
-    <deployedseed>3003</deployedseed>
-    <deployedseed>4004</deployedseed>
-    <deployedseed>5005</deployedseed>
-    <deployedseed>6006</deployedseed>
+    <deployedseed>1</deployedseed>
+    <deployedseed>2</deployedseed>
+    <deployedseed>3</deployedseed>
+    <deployedseed>4</deployedseed>
+    <deployedseed>5</deployedseed>
+    <deployedseed>8</deployedseed>
+    <deployedseed>10</deployedseed>
+    <deployedseed>15</deployedseed>
+    <deployedseed>17</deployedseed>
+    <deployedseed>24</deployedseed>
     <qtest>
       <testcase>1</testcase>
       <description>All three steps correct</description>
@@ -437,7 +499,7 @@ cfarea : if cfa>0 then float(sqrt(cfa)) else -1;]]></text>
     </qtest>
     <qtest>
       <testcase>2</testcase>
-      <description>Wrong s, but Heron and r carried forward correctly (half + full ECF)</description>
+      <description>Wrong s, but Heron and r carried forward correctly (both carried forward)</description>
       <testinput>
         <name>ans1</name>
         <value>ev(ssemi+1,simp)</value>
@@ -454,19 +516,19 @@ cfarea : if cfa>0 then float(sqrt(cfa)) else -1;]]></text>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-wrong</expectedanswernote>
+        <expectedanswernote>prt1-0-F | prt1-wrong</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
         <expectedscore>1.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt2-cf</expectedanswernote>
+        <expectedanswernote>prt2-0-F | prt2-cf</expectedanswernote>
       </expected>
       <expected>
         <name>prt3</name>
         <expectedscore>1.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt3-cf</expectedanswernote>
+        <expectedanswernote>prt3-0-F | prt3-cf</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
@@ -488,7 +550,7 @@ cfarea : if cfa>0 then float(sqrt(cfa)) else -1;]]></text>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-perim</expectedanswernote>
+        <expectedanswernote>prt1-0-F | prt1-perim</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
@@ -534,7 +596,7 @@ cfarea : if cfa>0 then float(sqrt(cfa)) else -1;]]></text>
         <name>prt3</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt3-twice</expectedanswernote>
+        <expectedanswernote>prt3-0-F | prt3-1-F | prt3-twice</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
@@ -568,7 +630,7 @@ cfarea : if cfa>0 then float(sqrt(cfa)) else -1;]]></text>
         <name>prt3</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt3-area</expectedanswernote>
+        <expectedanswernote>prt3-0-F | prt3-1-F | prt3-2-F | prt3-area</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
@@ -596,13 +658,115 @@ cfarea : if cfa>0 then float(sqrt(cfa)) else -1;]]></text>
         <name>prt2</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt2-wrong</expectedanswernote>
+        <expectedanswernote>prt2-0-F | prt2-1-F | prt2-wrong</expectedanswernote>
       </expected>
       <expected>
         <name>prt3</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt3-wrong</expectedanswernote>
+        <expectedanswernote>prt3-0-F | prt3-1-F | prt3-2-F | prt3-3-F | prt3-wrong</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>7</testcase>
+      <description>s and area correct; divided the area by the full perimeter for r</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ssemi</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>area</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ev(round(float(rhalf)*1000)/1000,simp)</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-0-F | prt3-1-F | prt3-2-F | prt3-3-F | prt3-perimeter</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>8</testcase>
+      <description>s correct; Heron without the square root for the area; r correct</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ssemi</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>float(ssemiexact*(ssemiexact-opp)*(ssemiexact-p)*(ssemiexact-q))</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>rin</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-0-F | prt2-1-F | prt2-nosqrt</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-correct</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>9</testcase>
+      <description>Invalid input: a letter in the Step 3 box; Steps 1 and 2 correct</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ssemi</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>area</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>x</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
       </expected>
     </qtest>
   </question>

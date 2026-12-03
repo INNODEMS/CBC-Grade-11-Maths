@@ -5,37 +5,86 @@
       <text>Find a and b from the linear-form line</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>The hyperbolic equation \[ y = \frac{a}{x} + b \] can be written in the linear form \(Y = mX + c\), with:</p>
-<p> \(Y = \) [[input:ans3]] [[validation:ans3]] [[feedback:prt3]] and \(X = \) [[input:ans4]] [[validation:ans4]] [[feedback:prt4]].</p>
-<p>The straight-line graph of \(Y\) against \(X\) is shown below.</p>
-[[jsxgraph width="500px" height="500px"]]
-var M={#mm#}, C={#cc#};
-var XMIN={#float(xminv)#}, XMAX={#float(xmaxv)#}, YMAX={#float(ymaxv)#}, YMIN={#float(yminv)#};
-var brd = JXG.JSXGraph.initBoard(divid, {boundingbox:[XMIN, YMAX, XMAX, YMIN], axis:true, showCopyright:false, showNavigation:false, grid:true, keepaspectratio:false});
-brd.create('text',[XMAX-0.1, -0.5, 'X'],{anchorX:'right',fixed:true,fontSize:14,cssStyle:'font-weight:bold;color:#333'});
-brd.create('text',[-0.2, YMAX-0.3, 'Y'],{anchorX:'left',fixed:true,fontSize:14,cssStyle:'font-weight:bold;color:#333'});
-brd.create('functiongraph',[function(x){ return M*x + C; }, -2, 2],{strokeColor:'#1f4fd8', strokeWidth:2.5, highlight:false});
-brd.create('point',[0,C],{name:'',fixed:true,color:'#cc0000',size:4});
-
-brd.create('segment',[[0,C],[1,C]],{dash:2,strokeColor:'#2ca02c',strokeWidth:2});
-brd.create('segment',[[1,C],[1,C+M]],{dash:2,strokeColor:'#2ca02c',strokeWidth:2});
-
-
+      <text><![CDATA[<p>The equation</p>
+\[ y = \frac{a}{x} + b, \]
+<p>where \(a\) and \(b\) are constants, can be written in the straight-line form \(Y = mX + c\).</p>
+<p><strong>(a)</strong> What should be plotted on each axis? </p>
+<div>\(Y = \) [[input:ans3]] [[validation:ans3]] [[feedback:prt3]]</div>
+<div>\(X = \) [[input:ans4]] [[validation:ans4]] [[feedback:prt4]]</div>
+<p><strong>(b)</strong> The graph below shows the straight line of \(Y\) against \(X\). The red point is where the line meets the \(Y\)-axis, and the green dashed lines mark a step of \(1\) unit along the \(X\)-axis.</p>
+<div style="text-align:center;" role="img" aria-label="A straight line of Y against X, with its Y-intercept marked and a step of 1 unit to the right.">
+[[jsxgraph width="420px" height="420px"]]
+(function() {
+  var M = {#mm#}, C = {#cc#};
+  var x0 = {#float(xminv)#}, x1 = {#float(xmaxv)#}, y0 = {#float(yminv)#}, y1 = {#float(ymaxv)#};
+  var u = (y1 - y0)/100;
+  var b = JXG.JSXGraph.initBoard(divid, {boundingbox:[x0, y1, x1, y0], axis:true, grid:true, keepaspectratio:false,
+      showCopyright:false, showNavigation:false, pan:{enabled:false}, zoom:{enabled:false},
+      defaultAxes:{x:{ticks:{ticksDistance:1, minorTicks:0, insertTicks:false}}, y:{ticks:{ticksDistance:2, minorTicks:1, insertTicks:false}}}});
+  b.create('text', [x1 - 0.1, 1.5*u, 'X'], {anchorX:'right', anchorY:'bottom', fixed:true, fontSize:14, highlight:false, cssStyle:'font-weight:bold;color:#333'});
+  b.create('text', [0.1, y1 - 1.5*u, 'Y'], {anchorX:'left', anchorY:'top', fixed:true, fontSize:14, highlight:false, cssStyle:'font-weight:bold;color:#333'});
+  b.create('functiongraph', [function(x) { return M*x + C; }, -2, 2], {strokeColor:'#1f4fd8', strokeWidth:2.5, highlight:false});
+  b.create('point', [0, C], {name:'', fixed:true, color:'#cc0000', size:4, highlight:false, showInfobox:false});
+  b.create('segment', [ [0, C], [1, C] ], {dash:2, strokeColor:'#2ca02c', strokeWidth:2, fixed:true, highlight:false});
+  b.create('segment', [ [1, C], [1, C + M] ], {dash:2, strokeColor:'#2ca02c', strokeWidth:2, fixed:true, highlight:false});
+  b.create('point', [1, C + M], {name:'', fixed:true, color:'#2ca02c', size:3, highlight:false, showInfobox:false});
+  b.create('text', [0.5, C, '1'], {anchorX:'middle', anchorY:(M > 0) ? 'top' : 'bottom', fixed:true, fontSize:13, color:'#2ca02c', highlight:false});
+})();
 [[/jsxgraph]]
-<p>Determine the original constants:</p>
-<div>\( a = \) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</div>
-<div>\( b = \) [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</div>]]></text>
+</div>
+<p>Use the graph to find the values of \(a\) and \(b\). </p>
+<div>\(a = \) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</div>
+<div>\(b = \) [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</div>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>Write the equation as \[ y = a\cdot\frac{1}{x} + b. \] Plotting \(Y=y\) against \(X=\dfrac{1}{x}\) gives \[ Y = a\,X + b. \] Comparing with \(Y=mX+c\): the slope is \(a=m\) and the intercept is \(b=c\).</p>
-<p>Since \(m={@mm@}\) and \(c={@cc@}\), the constants are \(a={@mm@}\) and \(b={@cc@}\).</p>]]></text>
+      <text><![CDATA[<h3>Worked solution</h3>
+<h4>(a) Choosing \(Y\) and \(X\)</h4>
+<p><strong>Step 1: rewrite the equation.</strong> Dividing by \(x\) is the same as multiplying by \(\frac{1}{x}\), so</p>
+\[ y = \frac{a}{x} + b = a\cdot\frac{1}{x} + b. \]
+<p><strong>Step 2: match it with \(Y = mX + c\).</strong></p>
+\[ \underbrace{y}_{Y} = \underbrace{a}_{m}\cdot\underbrace{\frac{1}{x}}_{X} + \underbrace{b}_{c}. \]
+<p>So plot \(Y = y\) on the vertical axis against \(X = \dfrac{1}{x}\) on the horizontal axis. On this graph the gradient is \(m = a\) and the \(Y\)-intercept is \(c = b\). Plotting \(y\) against \(x\) itself would give a curve, because \(y\) depends on \(\frac{1}{x}\), not on \(x\).</p>
+
+<h4>(b) Reading the gradient and intercept from the graph</h4>
+<div style="text-align:center;" role="img" aria-label="The same line, with the intercept c, the run of 1 and the rise labelled.">
+[[jsxgraph width="420px" height="420px"]]
+(function() {
+  var M = {#mm#}, C = {#cc#};
+  var x0 = {#float(xminv)#}, x1 = {#float(xmaxv)#}, y0 = {#float(yminv)#}, y1 = {#float(ymaxv)#};
+  var u = (y1 - y0)/100;
+  var b = JXG.JSXGraph.initBoard(divid, {boundingbox:[x0, y1, x1, y0], axis:true, grid:true, keepaspectratio:false,
+      showCopyright:false, showNavigation:false, pan:{enabled:false}, zoom:{enabled:false},
+      defaultAxes:{x:{ticks:{ticksDistance:1, minorTicks:0, insertTicks:false}}, y:{ticks:{ticksDistance:2, minorTicks:1, insertTicks:false}}}});
+  b.create('text', [x1 - 0.1, 1.5*u, 'X'], {anchorX:'right', anchorY:'bottom', fixed:true, fontSize:14, highlight:false, cssStyle:'font-weight:bold;color:#333'});
+  b.create('text', [0.1, y1 - 1.5*u, 'Y'], {anchorX:'left', anchorY:'top', fixed:true, fontSize:14, highlight:false, cssStyle:'font-weight:bold;color:#333'});
+  b.create('functiongraph', [function(x) { return M*x + C; }, -2, 2], {strokeColor:'#1f4fd8', strokeWidth:2.5, highlight:false});
+  b.create('point', [0, C], {name:'', fixed:true, color:'#cc0000', size:4, highlight:false, showInfobox:false});
+  b.create('segment', [ [0, C], [1, C] ], {dash:2, strokeColor:'#2ca02c', strokeWidth:2, fixed:true, highlight:false});
+  b.create('segment', [ [1, C], [1, C + M] ], {dash:2, strokeColor:'#2ca02c', strokeWidth:2, fixed:true, highlight:false});
+  b.create('point', [1, C + M], {name:'', fixed:true, color:'#2ca02c', size:3, highlight:false, showInfobox:false});
+  b.create('text', [0.5, C, 'run = 1'], {anchorX:'middle', anchorY:(M > 0) ? 'top' : 'bottom', fixed:true, fontSize:12, color:'#2ca02c', highlight:false});
+  b.create('text', [1.08, C + M/2, 'rise = ' + M], {anchorX:'left', anchorY:'middle', fixed:true, fontSize:12, color:'#2ca02c', highlight:false});
+  b.create('text', [-0.1, C, 'c = ' + C], {anchorX:'right', anchorY:'middle', fixed:true, fontSize:12, color:'#cc0000', highlight:false});
+})();
+[[/jsxgraph]]
+</div>
+<p><strong>Step 3: the \(Y\)-intercept.</strong> The line meets the \(Y\)-axis (where \(X = 0\)) at the red point \((0,\ {@cc@})\), so \(c = {@cc@}\).</p>
+<p><strong>Step 4: the gradient.</strong> From the red point, move \(1\) unit to the right to \(X = 1\). The line is then at \(Y = {@cc+mm@}\), the green point. So</p>
+\[ m = \frac{\text{rise}}{\text{run}} = \frac{({@cc+mm@}) - ({@cc@})}{1 - 0} = \frac{ {@mm@} }{1} = {@mm@}. \]
+<p>[[if test="is(mm > 0)"]]The line rises from left to right, so the gradient is positive.[[/if]][[if test="is(mm < 0)"]]The line falls from left to right, so the gradient is negative.[[/if]]</p>
+
+<h4>Finding \(a\) and \(b\)</h4>
+<p><strong>Step 5: use the matching from Step 2.</strong> The gradient is \(a\) and the intercept is \(b\):</p>
+\[ a = m = {@mm@}, \qquad b = c = {@cc@}. \]
+<p>So the original equation is \(y = {@mm/x + cc@}\).</p>
+<p><strong>Check.</strong> Take \(X = 2\) on the line: \(Y = {@mm@} \times 2 + ({@cc@}) = {@2*mm+cc@}\). Since \(X = \frac{1}{x}\), this point is \(x = \frac{1}{2}\), and the original equation gives \(y = \dfrac{ {@mm@} }{1/2} + ({@cc@}) = {@2*mm+cc@}\). </p>]]></text>
     </generalfeedback>
-    <defaultgrade>2</defaultgrade>
+    <defaultgrade>4</defaultgrade>
     <penalty>0</penalty>
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
-      <text>2026063000</text>
+      <text>2026111800</text>
     </stackversion>
     <questionvariables>
       <text>mm : rand_with_prohib(-6,6,[0]);        /* slope = a (nonzero) */
@@ -73,13 +122,15 @@ ta2: 1/x;</text>
     </prtincorrect>
     <decimals>.</decimals>
     <scientificnotation>*10</scientificnotation>
-    <multiplicationsign>dot</multiplicationsign>
+    <multiplicationsign>none</multiplicationsign>
     <sqrtsign>1</sqrtsign>
     <complexno>i</complexno>
     <inversetrig>cos-1</inversetrig>
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
@@ -200,7 +251,7 @@ ta2: 1/x;</text>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-swap</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>That is the \(y\)-intercept. Remember \(a\) is the <em>slope</em> of the line (the coefficient of \(\frac{1}{x}\)).</p>]]></text>
+          <text><![CDATA[<p>That is the \(Y\)-intercept. Remember \(a\) is the <em>slope</em> of the line (the coefficient of \(\frac{1}{x}\)).</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
@@ -208,7 +259,7 @@ ta2: 1/x;</text>
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt1-other</falseanswernote>
         <falsefeedback format="html">
-          <text><![CDATA[<p>Compare \(y=a\cdot\frac{1}{x}+b\) with \(Y=mX+c\): \(a\) is the slope of the line.</p>]]></text>
+          <text><![CDATA[<p>Compare \(y=a\cdot\frac{1}{x}+b\) with \(Y=mX+c\): \(a\) is the gradient (slope) of the line.</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -259,7 +310,7 @@ ta2: 1/x;</text>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt2-swap</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>That is the slope. Remember \(b\) is the <em>\(y\)-intercept</em> (the constant term).</p>]]></text>
+          <text><![CDATA[<p>That is the slope. Remember \(b\) is the <em>\(Y\)-intercept</em> (the constant term).</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
@@ -267,7 +318,7 @@ ta2: 1/x;</text>
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt2-other</falseanswernote>
         <falsefeedback format="html">
-          <text><![CDATA[<p>Compare \(y=a\cdot\frac{1}{x}+b\) with \(Y=mX+c\): \(b\) is the \(y\)-intercept.</p>]]></text>
+          <text><![CDATA[<p>Compare \(y=a\cdot\frac{1}{x}+b\) with \(Y=mX+c\): \(b\) is the \(Y\)-intercept.</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -298,10 +349,35 @@ ta2: 1/x;</text>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
+        <falsenextnode>1</falsenextnode>
         <falseanswernote>prt3-1-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>ta2</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You have swapped the axes. \(Y\) is the variable on the left-hand side of the equation; \(X\) is the part that \(a\) multiplies.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Write the equation as \(y = a\cdot\frac{1}{x} + b\) and compare it with \(Y = mX + c\). \(Y\) is the quantity on the left-hand side.</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -332,22 +408,96 @@ ta2: 1/x;</text>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
+        <falsenextnode>1</falsenextnode>
         <falseanswernote>prt4-1-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
       </node>
+      <node>
+        <name>1</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>x</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Plotting against \(x\) would give a curve, because \(y\) depends on \(\frac{a}{x}\), not on \(x\). Think of \(\frac{a}{x}\) as \(a\) multiplied by something.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt4-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans4</sans>
+        <tans>ta1</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You have swapped the axes. \(X\) is the part of the right-hand side that \(a\) multiplies.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Write the equation as \(y = a\cdot\frac{1}{x} + b\) and compare it with \(Y = mX + c\). \(X\) is the part that \(a\) multiplies.</p>]]></text>
+        </falsefeedback>
+      </node>
     </prt>
-    <deployedseed>17001</deployedseed>
-    <deployedseed>17002</deployedseed>
-    <deployedseed>17003</deployedseed>
-    <deployedseed>17004</deployedseed>
-    <deployedseed>17005</deployedseed>
-    <deployedseed>17006</deployedseed>
+    <deployedseed>936848327</deployedseed>
+    <deployedseed>285109726</deployedseed>
+    <deployedseed>345635913</deployedseed>
+    <deployedseed>332917833</deployedseed>
+    <deployedseed>225179832</deployedseed>
+    <deployedseed>149254645</deployedseed>
+    <deployedseed>676602067</deployedseed>
+    <deployedseed>339455071</deployedseed>
+    <deployedseed>748059452</deployedseed>
+    <deployedseed>256304468</deployedseed>
+    <deployedseed>664036704</deployedseed>
+    <deployedseed>402530915</deployedseed>
+    <deployedseed>687316297</deployedseed>
+    <deployedseed>582053471</deployedseed>
+    <deployedseed>576806102</deployedseed>
+    <deployedseed>802247386</deployedseed>
+    <deployedseed>800622888</deployedseed>
+    <deployedseed>487724910</deployedseed>
+    <deployedseed>298195555</deployedseed>
+    <deployedseed>478380171</deployedseed>
+    <deployedseed>605672031</deployedseed>
+    <deployedseed>935568099</deployedseed>
+    <deployedseed>553162394</deployedseed>
+    <deployedseed>125546927</deployedseed>
+    <deployedseed>860454617</deployedseed>
+    <deployedseed>624286884</deployedseed>
+    <deployedseed>952640580</deployedseed>
+    <deployedseed>936470706</deployedseed>
+    <deployedseed>586710419</deployedseed>
+    <deployedseed>953650877</deployedseed>
     <qtest>
       <testcase>1</testcase>
-      <description>Both correct</description>
+      <description>All correct</description>
       <testinput>
         <name>ans1</name>
         <value>mm</value>
@@ -355,6 +505,14 @@ ta2: 1/x;</text>
       <testinput>
         <name>ans2</name>
         <value>cc</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>y</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>1/x</value>
       </testinput>
       <expected>
         <name>prt1</name>
@@ -368,10 +526,22 @@ ta2: 1/x;</text>
         <expectedpenalty>0.0000000</expectedpenalty>
         <expectedanswernote>prt2-correct</expectedanswernote>
       </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
     </qtest>
     <qtest>
       <testcase>2</testcase>
-      <description>Swapped: a = intercept, b = slope</description>
+      <description>Axes swapped and a, b swapped</description>
       <testinput>
         <name>ans1</name>
         <value>cc</value>
@@ -379,6 +549,14 @@ ta2: 1/x;</text>
       <testinput>
         <name>ans2</name>
         <value>mm</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>1/x</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>y</value>
       </testinput>
       <expected>
         <name>prt1</name>
@@ -392,23 +570,119 @@ ta2: 1/x;</text>
         <expectedpenalty>0.0000000</expectedpenalty>
         <expectedanswernote>prt2-swap</expectedanswernote>
       </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-3-T</expectedanswernote>
+      </expected>
     </qtest>
     <qtest>
       <testcase>3</testcase>
-      <description>a generic wrong value</description>
+      <description>X = x instead of 1/x; other wrong a and b</description>
       <testinput>
         <name>ans1</name>
         <value>mm+1/2</value>
       </testinput>
       <testinput>
         <name>ans2</name>
-        <value>cc</value>
+        <value>cc+1/2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>y</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>x</value>
       </testinput>
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
         <expectedanswernote>prt1-other</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-other</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description>Equivalent form x^(-1) accepted for X; other wrong Y and X answers</description>
+      <testinput>
+        <name>ans1</name>
+        <value>mm</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>cc</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>x</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>x^(-1)</value>
+      </testinput>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-2-F</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>5</testcase>
+      <description>Other wrong X</description>
+      <testinput>
+        <name>ans1</name>
+        <value>mm</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>cc</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>y</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>x^2</value>
+      </testinput>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt4-3-F</expectedanswernote>
       </expected>
     </qtest>
   </question>

@@ -38,18 +38,20 @@ n : rand(2) + 2;                         /* cols of A: 2 or 3 */
 defcase : rand([true, true, false]);     /* ~2/3 of variants are defined */
 p : if defcase then n else 5 - n;        /* p = n (defined) or the other of 2/3 */
 
-MM  : genmatrix(lambda([i,j], rand(13) - 6), m, n);   /* entries -6..6 */
+MM  : genmatrix(lambda([i,j], if is(i = 1 and j = 1) then rand_with_prohib(-6, 6, [0]) else rand(13) - 6), m, n);
 vv0 : genmatrix(lambda([i,j], rand_with_prohib(-6, 6, [0])), p, 1);
 
-/* Guard: if a defined product would be the zero vector, nudge x so 'defined' is non-zero */
-vv : if defcase then (if zeromatrixp(MM . vv0) then vv0 + genmatrix(lambda([i,j], 1), p, 1) else vv0) else vv0;
+/* Guard: if a defined product would be the zero vector, nudge x[1,1] by +1 so A.x != 0 */
+need_nudge : if defcase then zeromatrixp(MM . vv0) else false;
+vv : if need_nudge then genmatrix(lambda([i,j], if is(i = 1) then vv0[1,1] + 1 else vv0[i,1]), p, 1) else vv0;
 
 ta   : if defcase then MM . vv else zeromatrix(m, 1);   /* model answer */
 ddef : if defcase then 1 else 0;                        /* numeric flag for PRT/feedback */
 
-/* Diagnostic helper guaranteed distinct from ta on every variant */
+/* Diagnostic helpers guaranteed distinct from ta and zero vector on every variant */
 onescol   : genmatrix(lambda([i,j], 1), m, 1);
-wrongprod : ta + onescol;
+wrongprod : if is(ta + onescol = zeromatrix(m, 1)) then ta + 2*onescol else ta + onescol;
+wrongzero : if defcase then zeromatrix(m, 1) else (if is(ta + 2*onescol = zeromatrix(m, 1)) then ta + 3*onescol else ta + 2*onescol);
 
 /* Build clean LaTeX dot-product expansion inside the result vector */
 join_plus(L) := apply(sconcat, rest(apply(append, makelist([" + ", x], x, L))));
@@ -89,6 +91,8 @@ prod_tex     : if defcase then sconcat("\\begin{bmatrix} ", join_nl(makelist(row
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
@@ -160,8 +164,8 @@ prod_tex     : if defcase then sconcat("\\begin{bmatrix} ", join_nl(makelist(row
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
-        <falseanswernote>prt1-undefined</falseanswernote>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
         <falsefeedback format="html">
           <text><![CDATA[<p>This product is <strong>not defined</strong>: \(A\) has \({@n@}\) columns, whereas \(\mathbf{x}\) has \({@p@}\) entries. The product \(A\mathbf{x}\) exists only when these numbers are equal. Enter the zero vector to indicate that it is not defined.</p>]]></text>
         </falsefeedback>
@@ -177,18 +181,43 @@ prod_tex     : if defcase then sconcat("\\begin{bmatrix} ", join_nl(makelist(row
         <truescoremode>=</truescoremode>
         <truescore>0</truescore>
         <truepenalty/>
-        <truenextnode>-1</truenextnode>
-        <trueanswernote>prt1-claimedundef</trueanswernote>
+        <truenextnode>3</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
         <truefeedback format="html">
           <text><![CDATA[<p>This product <strong>is</strong> defined: \(A\) has \({@n@}\) columns and \(\mathbf{x}\) has \({@n@}\) entries, and these match. Work out \(A\mathbf{x}\) rather than entering the zero vector.</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
-        <falseanswernote>prt1-arith</falseanswernote>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
         <falsefeedback format="html">
           <text><![CDATA[<p>Not quite. Multiply each row of \(A\) by \(\mathbf{x}\): multiply entries in matching positions and add. Check your arithmetic against the worked solution.</p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>Converge all false branches to a single terminal answer note</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>1</sans>
+        <tans>1</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-wrong</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
         </falsefeedback>
       </node>
     </prt>
@@ -217,6 +246,49 @@ prod_tex     : if defcase then sconcat("\\begin{bmatrix} ", join_nl(makelist(row
     <deployedseed>2323</deployedseed>
     <deployedseed>2424</deployedseed>
     <deployedseed>2525</deployedseed>
+    <deployedseed>1309616241</deployedseed>
+    <deployedseed>1358434430</deployedseed>
+    <deployedseed>791679922</deployedseed>
+    <deployedseed>1955421494</deployedseed>
+    <deployedseed>1971003777</deployedseed>
+    <deployedseed>631061470</deployedseed>
+    <deployedseed>1694440417</deployedseed>
+    <deployedseed>1103347200</deployedseed>
+    <deployedseed>863290852</deployedseed>
+    <deployedseed>2085226334</deployedseed>
+    <deployedseed>1068720656</deployedseed>
+    <deployedseed>22463885</deployedseed>
+    <deployedseed>1979587358</deployedseed>
+    <deployedseed>1915410944</deployedseed>
+    <deployedseed>914278876</deployedseed>
+    <deployedseed>1080974868</deployedseed>
+    <deployedseed>1338066509</deployedseed>
+    <deployedseed>1612882146</deployedseed>
+    <deployedseed>469965767</deployedseed>
+    <deployedseed>203893131</deployedseed>
+    <deployedseed>1040384528</deployedseed>
+    <deployedseed>1019024212</deployedseed>
+    <deployedseed>909978837</deployedseed>
+    <deployedseed>1206359045</deployedseed>
+    <deployedseed>582666150</deployedseed>
+    <deployedseed>1337777030</deployedseed>
+    <deployedseed>736326023</deployedseed>
+    <deployedseed>1326685138</deployedseed>
+    <deployedseed>1698754658</deployedseed>
+    <deployedseed>1624792795</deployedseed>
+    <deployedseed>1566741060</deployedseed>
+    <deployedseed>1428344170</deployedseed>
+    <deployedseed>887239451</deployedseed>
+    <deployedseed>585645597</deployedseed>
+    <deployedseed>173078804</deployedseed>
+    <deployedseed>714834007</deployedseed>
+    <deployedseed>2094057728</deployedseed>
+    <deployedseed>829556649</deployedseed>
+    <deployedseed>666774147</deployedseed>
+    <deployedseed>1936755952</deployedseed>
+    <deployedseed>628186430</deployedseed>
+    <deployedseed>885129435</deployedseed>
+    <deployedseed>1481354955</deployedseed>
     <qtest>
       <testcase>1</testcase>
       <description>Correct answer on every variant</description>
@@ -233,7 +305,7 @@ prod_tex     : if defcase then sconcat("\\begin{bmatrix} ", join_nl(makelist(row
     </qtest>
     <qtest>
       <testcase>2</testcase>
-      <description>Incorrect answer on every variant</description>
+      <description>Incorrect answer: arithmetic slip or non-zero on undefined</description>
       <testinput>
         <name>ans1</name>
         <value>wrongprod</value>
@@ -242,7 +314,21 @@ prod_tex     : if defcase then sconcat("\\begin{bmatrix} ", join_nl(makelist(row
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.3333333</expectedpenalty>
-        <expectedanswernote>prt1-0-F</expectedanswernote>
+        <expectedanswernote>prt1-wrong</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Incorrect answer: zero vector on defined or non-zero on undefined</description>
+      <testinput>
+        <name>ans1</name>
+        <value>wrongzero</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-wrong</expectedanswernote>
       </expected>
     </qtest>
   </question>

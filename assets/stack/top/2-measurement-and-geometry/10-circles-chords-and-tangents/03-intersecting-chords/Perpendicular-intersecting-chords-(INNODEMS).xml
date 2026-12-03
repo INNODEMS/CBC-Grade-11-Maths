@@ -7,6 +7,7 @@
     <questiontext format="html">
       <text><![CDATA[<p>Two chords \(AB\) and \(CD\) of a circle intersect at right angles at a point \(P\) inside the circle. Given that \( AP = {@AP@} \) cm and \( PB = {@PB@} \) cm, and that \(P\) is the midpoint of \(CD\) (so \(CP = PD = y\) cm):</p>
 
+<div role="img" aria-label="A circle with a horizontal chord AB and a vertical chord CD crossing at right angles at P. AP is {#AP#} cm, PB is {#PB#} cm, and CP and PD are each marked y cm.">
 [[jsxgraph width="470px" height="470px"]]
 var AP = {#AP#}, PB = {#PB#}, y = {#y#};
 
@@ -30,7 +31,7 @@ var P = board.create('point', [0, 0],   {name: 'P', size: 2, fixed: true, fillCo
 board.create('segment', [A, B], {strokeColor: '#1565c0', strokeWidth: 2.5, fixed: true});
 board.create('segment', [C, D], {strokeColor: '#d32f2f', strokeWidth: 2.5, fixed: true});
 
-board.create('angle', [B, P, C], {type: 'square', radius: 0.6, fillColor: '#bbb', fillOpacity: 0.6, strokeColor: '#666', fixed: true, label: {visible: false}});
+board.create('angle', [B, P, C], {type: 'square', radius: Math.max(0.6, r / 12), fillColor: '#bbb', fillOpacity: 0.6, strokeColor: '#666', fixed: true, label: {visible: false}});
 
 function lbl(x, yy, txt, ax, ay) {
     board.create('text', [x, yy, txt], {anchorX: ax, anchorY: ay, fontSize: 13, fixed: true, cssStyle: 'color:#333'});
@@ -40,14 +41,16 @@ lbl(PB / 2, 0.35, PB + ' cm', 'middle', 'bottom');
 lbl(0.4, y / 2, 'y cm', 'left', 'middle');
 lbl(0.4, -y / 2, 'y cm', 'left', 'middle');
 [[/jsxgraph]]
+</div>
 
 <div>(a) Find \( CP = \) [[input:ans1]]\(\text{ cm}\) [[validation:ans1]] [[feedback:prt1]]</div>
 <div>(b) Find the length of \( CD = \) [[input:ans2]]\(\text{ cm}\) [[validation:ans2]] [[feedback:prt2]]</div>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>When two chords intersect inside a circle, \( AP\cdot PB = CP\cdot PD \). Here \(P\) is the midpoint of \(CD\), so \(CP = PD\), giving</p>
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>By the Intersecting Chords Theorem, when two chords cross inside a circle the product of the two parts of one chord equals the product of the two parts of the other: \( AP\cdot PB = CP\cdot PD \). Here \(P\) is the midpoint of \(CD\), so \(CP = PD\) and the right-hand side is a perfect square, giving</p>
 \[ CP^2 = AP\cdot PB = {@AP@}\times{@PB@} = {@AP*PB@}. \]
-<p>Hence</p>
+<p>Take the positive square root, since \(CP\) is a length:</p>
 \[ CP = \sqrt{{@AP*PB@}} = {@ta_cp@}\text{ cm}. \]
 <p>Since \(P\) bisects \(CD\),</p>
 \[ CD = 2\,CP = {@ta_cd@}\text{ cm}. \]]]></text>
@@ -57,7 +60,7 @@ lbl(0.4, -y / 2, 'y cm', 'left', 'middle');
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
-      <text>2026010500</text>
+      <text>2026063000</text>
     </stackversion>
     <questionvariables>
       <text><![CDATA[/* Generate admissible (AP, PB): AP < PB, product a perfect square, CP in range.
@@ -76,7 +79,8 @@ PB : sel[2];
 y  : sqrt(AP*PB);
 ta_cp : y;            /* CP = PD = y */
 ta_cd : 2*y;          /* CD */
-wrong_nosqrt : AP*PB; /* found CP^2 but forgot to take the square root */]]></text>
+wrong_nosqrt : AP*PB; /* found CP^2 but forgot to take the square root */
+wrong_add : (AP+PB)/2; /* additive slip AP + PB = CP + PD = 2*CP; always > CP since AP # PB */]]></text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
@@ -84,20 +88,20 @@ wrong_nosqrt : AP*PB; /* found CP^2 but forgot to take the square root */]]></te
     <questionnote format="moodle_auto_format">
       <text>\( AP={@AP@},\ PB={@PB@};\ CP={@ta_cp@},\ CD={@ta_cd@} \) cm</text>
     </questionnote>
-    <questiondescription format="moodle_auto_format">
-      <text/>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Daniel Murunga</p><p id="concept"></p><p id="reviewer"></p><p id="reviewer"></p><p id="description">Given two chords of a circle that cross at right angles at P, with P the midpoint of CD and AP and PB known, the student uses the Intersecting Chords Theorem to find CP and then the length of the chord CD.</p>]]></text>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
     <assumereal>0</assumereal>
     <prtcorrect format="html">
-      <text>Correct answer, well done.</text>
+      <text><![CDATA[[[commonstring key="symbolicprtcorrectfeedback"/]] [[commonstring key="defaultprtcorrectfeedback"/]]]]></text>
     </prtcorrect>
     <prtpartiallycorrect format="html">
-      <text>Your answer is partially correct.</text>
+      <text><![CDATA[[[commonstring key="symbolicprtpartiallycorrectfeedback"/]] [[commonstring key="defaultprtpartiallycorrectfeedback"/]]]]></text>
     </prtpartiallycorrect>
     <prtincorrect format="html">
-      <text>Incorrect answer.</text>
+      <text><![CDATA[[[commonstring key="symbolicprtincorrectfeedback"/]] [[commonstring key="defaultprtincorrectfeedback"/]]]]></text>
     </prtincorrect>
     <decimals>.</decimals>
     <scientificnotation>*10</scientificnotation>
@@ -108,6 +112,8 @@ wrong_nosqrt : AP*PB; /* found CP^2 but forgot to take the square root */]]></te
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
@@ -123,8 +129,8 @@ wrong_nosqrt : AP*PB; /* found CP^2 but forgot to take the square root */]]></te
       <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
-      <mustverify>1</mustverify>
-      <showvalidation>3</showvalidation>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
       <options/>
     </input>
     <input>
@@ -141,8 +147,8 @@ wrong_nosqrt : AP*PB; /* found CP^2 but forgot to take the square root */]]></te
       <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
-      <mustverify>1</mustverify>
-      <showvalidation>3</showvalidation>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
       <options/>
     </input>
     <prt>
@@ -197,10 +203,35 @@ wrong_nosqrt : AP*PB; /* found CP^2 but forgot to take the square root */]]></te
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Additive slip: AP + PB = CP + PD = 2*CP.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>wrong_add</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-additive</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>It looks like you set the <em>sums</em> of the parts equal, \(AP + PB = CP + PD\), and halved. For two chords crossing inside a circle it is the <em>products</em> of the parts that are equal, \(AP\cdot PB = CP\cdot PD\). With \(CP = PD\), that equation gives \(CP^2\). Try again.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt1-incorrect</falseanswernote>
         <falsefeedback format="html">
-          <text><![CDATA[<p>Since \(P\) is the midpoint of \(CD\), \(CP = PD\), so the chord rule gives \(AP\cdot PB = CP^2\). Use this to find \(CP\). Have another go.</p>]]></text>
+          <text><![CDATA[<p>Since \(P\) is the midpoint of \(CD\), \(CP = PD\), so the Intersecting Chords Theorem gives \(AP\cdot PB = CP^2\). Use this to find \(CP\). Have another go.</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -298,14 +329,14 @@ wrong_nosqrt : AP*PB; /* found CP^2 but forgot to take the square root */]]></te
     <deployedseed>8008</deployedseed>
     <qtest>
       <testcase>1</testcase>
-      <description>Both correct</description>
+      <description>Both correct, from the theorem CP = sqrt(AP*PB)</description>
       <testinput>
         <name>ans1</name>
-        <value>ta_cp</value>
+        <value>sqrt(AP*PB)</value>
       </testinput>
       <testinput>
         <name>ans2</name>
-        <value>ta_cd</value>
+        <value>2*sqrt(AP*PB)</value>
       </testinput>
       <expected>
         <name>prt1</name>
@@ -335,7 +366,7 @@ wrong_nosqrt : AP*PB; /* found CP^2 but forgot to take the square root */]]></te
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-nosqrt</expectedanswernote>
+        <expectedanswernote>prt1-0-F | prt1-nosqrt</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
@@ -365,31 +396,31 @@ wrong_nosqrt : AP*PB; /* found CP^2 but forgot to take the square root */]]></te
         <name>prt2</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt2-gavecp</expectedanswernote>
+        <expectedanswernote>prt2-0-F | prt2-1-F | prt2-gavecp</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
       <testcase>4</testcase>
-      <description>Wrong CP; CD follows through (doubled)</description>
+      <description>Wrong CP; CD follows through (doubled), full credit for (b)</description>
       <testinput>
         <name>ans1</name>
-        <value>ev(ta_cp+1,simp)</value>
+        <value>ev(ta_cp-1,simp)</value>
       </testinput>
       <testinput>
         <name>ans2</name>
-        <value>ev(2*(ta_cp+1),simp)</value>
+        <value>ev(2*(ta_cp-1),simp)</value>
       </testinput>
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-incorrect</expectedanswernote>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-incorrect</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
-        <expectedscore>0.0000000</expectedscore>
+        <expectedscore>1.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt2-followthrough</expectedanswernote>
+        <expectedanswernote>prt2-0-F | prt2-followthrough</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
@@ -397,7 +428,7 @@ wrong_nosqrt : AP*PB; /* found CP^2 but forgot to take the square root */]]></te
       <description>Both wrong (generic)</description>
       <testinput>
         <name>ans1</name>
-        <value>ev(ta_cp+3,simp)</value>
+        <value>ev(ta_cp-2,simp)</value>
       </testinput>
       <testinput>
         <name>ans2</name>
@@ -407,13 +438,61 @@ wrong_nosqrt : AP*PB; /* found CP^2 but forgot to take the square root */]]></te
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-incorrect</expectedanswernote>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-incorrect</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt2-incorrect</expectedanswernote>
+        <expectedanswernote>prt2-0-F | prt2-1-F | prt2-incorrect</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>6</testcase>
+      <description>Additive slip in (a); (b) correct</description>
+      <testinput>
+        <name>ans1</name>
+        <value>wrong_add</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_cd</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-additive</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>7</testcase>
+      <description>Invalid (a): a letter in the number box; (b) needs (a) for follow-through, so neither PRT fires</description>
+      <testinput>
+        <name>ans1</name>
+        <value>w</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_cd</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
       </expected>
     </qtest>
   </question>

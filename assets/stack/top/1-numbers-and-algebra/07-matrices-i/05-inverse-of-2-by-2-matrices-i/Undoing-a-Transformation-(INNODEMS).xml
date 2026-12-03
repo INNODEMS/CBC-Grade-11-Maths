@@ -2,97 +2,106 @@
 <quiz>
   <question type="stack">
     <name>
-      <text>Undoing a Transformation (INNODEMS)</text>
+      <text>Undoing a Transformation</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Let
-\[ A = {@A@} \qquad\text{and}\qquad A^{-1} = {@Ai@}, \]
-and take the vector
-\[ \mathbf{x} = {@xx@}. \]</p>
-<p>Compute \( \mathbf{y} = A\mathbf{x} \):</p>
-<table style="border-collapse: collapse;">
-  <tr>
-    <td style="white-space: nowrap; vertical-align: middle;">
-      \( \mathbf{y} = \)
-    </td>
-    <td style="white-space: nowrap; vertical-align: middle;">
-      [[input:ans1]]
-    </td>
-<td style="white-space: nowrap; vertical-align: middle;">
-      [[validation:ans1]]
-    </td>
-    <td style="white-space: nowrap; vertical-align: middle;">
-      [[feedback:prt1]]
-    </td>
-  </tr>
-</table>
-<p>Now use the inverse to recover \( \mathbf{x} \), i.e. compute \( A^{-1}\mathbf{y} \):</p>
-<table style="border-collapse: collapse;">
-  <tr>
-    <td style="white-space: nowrap; vertical-align: middle;">
-      \( A^{-1}\mathbf{y} = \)
-    </td>
-    <td style="white-space: nowrap; vertical-align: middle;">
-      [[input:ans2]]
-    </td>
-<td style="white-space: nowrap; vertical-align: middle;">
-      [[validation:ans2]]
-    </td>
-    <td style="white-space: nowrap; vertical-align: middle;">
-      [[feedback:prt2]]
-    </td>
-  </tr>
-</table>]]></text>
+      <text><![CDATA[<p>Let \[A = {@A@} \qquad \text{and} \qquad A^{-1} = {@Ai@},\] and take the vector \[\mathbf{x} = {@xx@}.\]</p>
+<p>Compute \(\mathbf{y} = A\mathbf{x}\):</p>
+<div style="margin-bottom: 0.8em;">\(\mathbf{y} = \) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</div>
+<p>Now use the inverse to recover \(\mathbf{x}\), i.e. compute \(A^{-1}\mathbf{y}\):</p>
+<div>\(A^{-1}\mathbf{y} = \) [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</div>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>Multiply \(A\) by \(\mathbf{x}\), taking each row of \(A\) against the column \(\mathbf{x}\):</p>
-\[ \mathbf{y} = A\mathbf{x} = {@A@}{@xx@} = {@ta1@}. \]
-<p>Applying the inverse undoes the transformation, returning the original vector:</p>
-\[ A^{-1}\mathbf{y} = {@Ai@}{@ta1@} = {@ta2@} = \mathbf{x}. \]
-<p>This is why \(A^{-1}A = I\): the inverse exactly reverses what \(A\) does.</p>]]></text>
+      <text><![CDATA[<p><b>Worked Solution:</b></p>
+<p>1. Multiply \(A\) by \(\mathbf{x}\), taking the dot product of each row of \(A\) with the column vector \(\mathbf{x}\):</p>
+\[
+\begin{aligned}
+\mathbf{y} = A\mathbf{x} &= {@A@}{@xx@} \\[6pt]
+   &= {@Ax_steps_tex@} \\[6pt]
+   &= \boxed{{@ta1@}}
+\end{aligned}
+\]
+<p>2. Multiply \(A^{-1}\) by \(\mathbf{y}\) to undo the transformation and recover the original vector \(\mathbf{x}\):</p>
+\[
+\begin{aligned}
+A^{-1}\mathbf{y} &= {@Ai@}{@ta1@} \\[6pt]
+   &= {@Aiy_steps_tex@} \\[6pt]
+   &= \boxed{{@ta2@}} = \mathbf{x}
+\end{aligned}
+\]
+<p>This illustrates the defining property of the inverse matrix: \(A^{-1}A = I\), so applying \(A^{-1}\) after \(A\) returns the original vector \(\mathbf{x}\).</p>]]></text>
     </generalfeedback>
     <defaultgrade>2</defaultgrade>
-    <penalty>0.3333333</penalty>
+    <penalty>0.1</penalty>
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
       <text>2026010500</text>
     </stackversion>
     <questionvariables>
-      <text>s1 : rand_with_prohib(-3,3,[0]);
-s2 : rand_with_prohib(-3,3,[0]);
-t  : rand_with_prohib(-2,2,[0]);
-r  : rand_with_prohib(-2,2,[t]);
-A  : matrix([s1+r*t*s2, r*s2],[t*s2, s2]);
+      <text><![CDATA[nz_s : [-4, -3, -2, -1, 1, 2, 3, 4];
+nz_rt : [-3, -2, -1, 1, 2, 3];
+nz_x : [-5, -4, -3, -2, -1, 1, 2, 3, 4, 5];
+
+/* Construct invertible 2x2 matrix A with det(A) = s1*s2 # 0 and r # t (non-symmetric) */
+s1 : rand(nz_s);
+s2 : rand(nz_s);
+t  : rand(nz_rt);
+r  : rand(delete(t, nz_rt));
+
+A  : matrix([s1 + r*t*s2, r*s2], [t*s2, s2]);
 Ai : invert(A);
-x1 : rand_with_prohib(-4,4,[0]);
-x2 : rand_with_prohib(-4,4,[0]);
-xx : matrix([x1],[x2]);
-ta1 : ev(A . xx, simp);
-ta2 : ev(Ai . ta1, simp);
-wrongy : ev(transpose(A) . xx, simp);
-wrongx : ev(A . ta1, simp);</text>
+
+/* Ensure x1 # x2 (so A^T . x # A . x) and A^2 . x # x (so applying A twice never equals x) */
+x1 : rand(nz_x);
+x2 : rand(sublist(delete(x1, nz_x), lambda([x],
+  not is(A . (A . matrix([x1], [x])) = matrix([x1], [x]))
+)));
+xx : matrix([x1], [x2]);
+
+ta1 : A . xx;
+ta2 : Ai . ta1;
+
+/* Pre-evaluated distractors for PRT nodes and qtests */
+wrongy : transpose(A) . xx;
+wrongx : A . ta1;
+w1_err : ta1 + matrix([1], [0]);
+w2_err : ta2 + matrix([0], [1]);
+
+/* Term-by-term multiplication and addition step strings for Worked Solution */
+fmt_left(m) := if integerp(m) then (if is(m < 0) then sconcat("(", tex1(m), ")") else tex1(m)) else sconcat("\\left(", tex1(m), "\\right)");
+fmt_right(v) := if integerp(v) then sconcat("(", tex1(v), ")") else sconcat("\\left(", tex1(v), "\\right)");
+mv_step_tex(M, V) := sconcat(
+  "\\begin{bmatrix} ",
+  fmt_left(M[1,1]), fmt_right(V[1,1]), " + ", fmt_left(M[1,2]), fmt_right(V[2,1]), " \\\\ ",
+  fmt_left(M[2,1]), fmt_right(V[1,1]), " + ", fmt_left(M[2,2]), fmt_right(V[2,1]),
+  " \\end{bmatrix}"
+);
+
+Ax_steps_tex  : mv_step_tex(A, xx);
+Aiy_steps_tex : mv_step_tex(Ai, ta1);]]></text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
-    <questionnote format="moodle_auto_format">
-      <text>\( A={@A@},\ \mathbf{x}={@xx@},\ \mathbf{y}={@ta1@} \)</text>
+    <questionnote format="html">
+      <text>\(A = {@A@},\ \mathbf{x} = {@xx@},\ \mathbf{y} = {@ta1@}\)</text>
     </questionnote>
-    <questiondescription format="moodle_auto_format">
-      <text/>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="concept">Inverse of 2 by 2 Matrices I (Undoing a Linear Transformation)</p>
+<p id="description">Grade 11 CBE: Applying a 2x2 matrix A to a column vector x and using the inverse matrix A^{-1} to recover x.</p>]]></text>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
     <assumereal>0</assumereal>
     <prtcorrect format="html">
-      <text>Correct answer, well done.</text>
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
     </prtcorrect>
     <prtpartiallycorrect format="html">
-      <text>Your answer is partially correct.</text>
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
     </prtpartiallycorrect>
     <prtincorrect format="html">
-      <text>Incorrect answer.</text>
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
     </prtincorrect>
     <decimals>.</decimals>
     <scientificnotation>*10</scientificnotation>
@@ -103,22 +112,24 @@ wrongx : ev(A . ta1, simp);</text>
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
       <type>matrix</type>
       <tans>ta1</tans>
-      <boxsize>2</boxsize>
+      <boxsize>4</boxsize>
       <strictsyntax>1</strictsyntax>
-      <insertstars>1</insertstars>
+      <insertstars>0</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
-      <forbidwords/>
+      <forbidwords>determinant</forbidwords>
       <allowwords/>
       <forbidfloat>1</forbidfloat>
-      <requirelowestterms>0</requirelowestterms>
+      <requirelowestterms>1</requirelowestterms>
       <checkanswertype>1</checkanswertype>
-      <mustverify>0</mustverify>
+      <mustverify>1</mustverify>
       <showvalidation>3</showvalidation>
       <options/>
     </input>
@@ -126,17 +137,17 @@ wrongx : ev(A . ta1, simp);</text>
       <name>ans2</name>
       <type>matrix</type>
       <tans>ta2</tans>
-      <boxsize>2</boxsize>
+      <boxsize>4</boxsize>
       <strictsyntax>1</strictsyntax>
-      <insertstars>1</insertstars>
+      <insertstars>0</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
-      <forbidwords/>
+      <forbidwords>determinant</forbidwords>
       <allowwords/>
       <forbidfloat>1</forbidfloat>
-      <requirelowestterms>0</requirelowestterms>
+      <requirelowestterms>1</requirelowestterms>
       <checkanswertype>1</checkanswertype>
-      <mustverify>0</mustverify>
+      <mustverify>1</mustverify>
       <showvalidation>3</showvalidation>
       <options/>
     </input>
@@ -150,15 +161,15 @@ wrongx : ev(A . ta1, simp);</text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
+        <description>Exact match with y = A x</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans1</sans>
         <tans>ta1</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
-        <truepenalty/>
+        <truepenalty>0</truepenalty>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-correct</trueanswernote>
         <truefeedback format="html">
@@ -166,7 +177,7 @@ wrongx : ev(A . ta1, simp);</text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
-        <falsepenalty/>
+        <falsepenalty>0</falsepenalty>
         <falsenextnode>1</falsenextnode>
         <falseanswernote>prt1-0-F</falseanswernote>
         <falsefeedback format="html">
@@ -175,7 +186,7 @@ wrongx : ev(A . ta1, simp);</text>
       </node>
       <node>
         <name>1</name>
-        <description/>
+        <description>Check if student multiplied down columns of A instead of across rows</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans1</sans>
         <tans>wrongy</tans>
@@ -183,15 +194,15 @@ wrongx : ev(A . ta1, simp);</text>
         <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>0</truescore>
-        <truepenalty/>
+        <truepenalty>0.1</truepenalty>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-transpose</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>It looks like you multiplied using the columns of \(A\) instead of its rows (equivalently, you used \(A^{\mathsf{T}}\)). For \(A\mathbf{x}\), take each <em>row</em> of \(A\) against the column \(\mathbf{x}\).</p>]]></text>
+          <text><![CDATA[<p>It looks like you multiplied using the columns of \(A\) instead of its rows (equivalently, you computed \(A^{\mathsf{T}}\mathbf{x}\)). For \(A\mathbf{x}\), take each <em>row</em> of \(A\) against the column \(\mathbf{x}\).</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
-        <falsepenalty/>
+        <falsepenalty>0.1</falsepenalty>
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt1-wrongvalue</falseanswernote>
         <falsefeedback format="html">
@@ -209,15 +220,15 @@ wrongx : ev(A . ta1, simp);</text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
+        <description>Exact match with x = A^{-1} y</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans2</sans>
         <tans>ta2</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
-        <truepenalty/>
+        <truepenalty>0</truepenalty>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt2-correct</trueanswernote>
         <truefeedback format="html">
@@ -225,7 +236,7 @@ wrongx : ev(A . ta1, simp);</text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
-        <falsepenalty/>
+        <falsepenalty>0</falsepenalty>
         <falsenextnode>1</falsenextnode>
         <falseanswernote>prt2-0-F</falseanswernote>
         <falsefeedback format="html">
@@ -234,7 +245,7 @@ wrongx : ev(A . ta1, simp);</text>
       </node>
       <node>
         <name>1</name>
-        <description/>
+        <description>Check if student applied A again instead of A^{-1}</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans2</sans>
         <tans>wrongx</tans>
@@ -242,7 +253,7 @@ wrongx : ev(A . ta1, simp);</text>
         <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>0</truescore>
-        <truepenalty/>
+        <truepenalty>0.1</truepenalty>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt2-applieda</trueanswernote>
         <truefeedback format="html">
@@ -250,11 +261,11 @@ wrongx : ev(A . ta1, simp);</text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
-        <falsepenalty/>
+        <falsepenalty>0.1</falsepenalty>
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt2-wrongvalue</falseanswernote>
         <falsefeedback format="html">
-          <text><![CDATA[<p>Not equal to \(A^{-1}\mathbf{y}\). Since \(A^{-1}\) undoes \(A\), the result should be your original \(\mathbf{x}\).</p>]]></text>
+          <text><![CDATA[<p>Not equal to \(A^{-1}\mathbf{y}\). Since \(A^{-1}\) undoes \(A\), the result should recover your original vector \(\mathbf{x}\).</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -263,9 +274,72 @@ wrongx : ev(A . ta1, simp);</text>
     <deployedseed>3003</deployedseed>
     <deployedseed>4004</deployedseed>
     <deployedseed>5005</deployedseed>
+    <deployedseed>6006</deployedseed>
+    <deployedseed>7007</deployedseed>
+    <deployedseed>8008</deployedseed>
+    <deployedseed>9009</deployedseed>
+    <deployedseed>10010</deployedseed>
+    <deployedseed>11011</deployedseed>
+    <deployedseed>12012</deployedseed>
+    <deployedseed>13013</deployedseed>
+    <deployedseed>14014</deployedseed>
+    <deployedseed>15015</deployedseed>
+    <deployedseed>16016</deployedseed>
+    <deployedseed>17017</deployedseed>
+    <deployedseed>18018</deployedseed>
+    <deployedseed>19019</deployedseed>
+    <deployedseed>20020</deployedseed>
+    <deployedseed>21021</deployedseed>
+    <deployedseed>22022</deployedseed>
+    <deployedseed>23023</deployedseed>
+    <deployedseed>24024</deployedseed>
+    <deployedseed>25025</deployedseed>
+    <deployedseed>2046753149</deployedseed>
+    <deployedseed>1763416319</deployedseed>
+    <deployedseed>347636030</deployedseed>
+    <deployedseed>830429686</deployedseed>
+    <deployedseed>1745817523</deployedseed>
+    <deployedseed>1049738506</deployedseed>
+    <deployedseed>789073514</deployedseed>
+    <deployedseed>36286266</deployedseed>
+    <deployedseed>806229905</deployedseed>
+    <deployedseed>903814832</deployedseed>
+    <deployedseed>1517054183</deployedseed>
+    <deployedseed>2135212494</deployedseed>
+    <deployedseed>47786271</deployedseed>
+    <deployedseed>1044236373</deployedseed>
+    <deployedseed>1430096052</deployedseed>
+    <deployedseed>98913531</deployedseed>
+    <deployedseed>848315587</deployedseed>
+    <deployedseed>1788499155</deployedseed>
+    <deployedseed>1989186958</deployedseed>
+    <deployedseed>341891359</deployedseed>
+    <deployedseed>797344000</deployedseed>
+    <deployedseed>1991782038</deployedseed>
+    <deployedseed>278054520</deployedseed>
+    <deployedseed>1564343680</deployedseed>
+    <deployedseed>628887344</deployedseed>
+    <deployedseed>553592102</deployedseed>
+    <deployedseed>2086410555</deployedseed>
+    <deployedseed>1442892484</deployedseed>
+    <deployedseed>944046865</deployedseed>
+    <deployedseed>468050532</deployedseed>
+    <deployedseed>1887006712</deployedseed>
+    <deployedseed>783015960</deployedseed>
+    <deployedseed>1509023817</deployedseed>
+    <deployedseed>1891849116</deployedseed>
+    <deployedseed>2043410357</deployedseed>
+    <deployedseed>2015186791</deployedseed>
+    <deployedseed>1136901519</deployedseed>
+    <deployedseed>742108493</deployedseed>
+    <deployedseed>946150469</deployedseed>
+    <deployedseed>126383242</deployedseed>
+    <deployedseed>28003942</deployedseed>
+    <deployedseed>1036423114</deployedseed>
+    <deployedseed>1917389983</deployedseed>
     <qtest>
       <testcase>1</testcase>
-      <description>Both correct</description>
+      <description>Both parts correct</description>
       <testinput>
         <name>ans1</name>
         <value>ta1</value>
@@ -301,7 +375,7 @@ wrongx : ev(A . ta1, simp);</text>
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedpenalty>0.1000000</expectedpenalty>
         <expectedanswernote>prt1-transpose</expectedanswernote>
       </expected>
       <expected>
@@ -313,14 +387,14 @@ wrongx : ev(A . ta1, simp);</text>
     </qtest>
     <qtest>
       <testcase>3</testcase>
-      <description>Applied A instead of inverse</description>
+      <description>Applied A instead of inverse on second step</description>
       <testinput>
         <name>ans1</name>
         <value>ta1</value>
       </testinput>
       <testinput>
         <name>ans2</name>
-        <value>if is(wrongx=ta2) then ev(ta2+matrix([1],[1]),simp) else wrongx</value>
+        <value>wrongx</value>
       </testinput>
       <expected>
         <name>prt1</name>
@@ -331,31 +405,31 @@ wrongx : ev(A . ta1, simp);</text>
       <expected>
         <name>prt2</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.3333333</expectedpenalty>
-        <expectedanswernote>()</expectedanswernote>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt2-applieda</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
       <testcase>4</testcase>
-      <description>Generic wrong values both boxes</description>
+      <description>Generic wrong values in both boxes</description>
       <testinput>
         <name>ans1</name>
-        <value>ev(ta1+matrix([1],[0]),simp)</value>
+        <value>w1_err</value>
       </testinput>
       <testinput>
         <name>ans2</name>
-        <value>ev(ta2+matrix([0],[1]),simp)</value>
+        <value>w2_err</value>
       </testinput>
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedpenalty>0.1000000</expectedpenalty>
         <expectedanswernote>prt1-wrongvalue</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedpenalty>0.1000000</expectedpenalty>
         <expectedanswernote>prt2-wrongvalue</expectedanswernote>
       </expected>
     </qtest>

@@ -2,44 +2,134 @@
 <quiz>
   <question type="stack">
     <name>
-      <text>Matrices_Solve_Equation_1</text>
+      <text>Solving a 2x2 matrix equation AX = B using the inverse matrix</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>If \[{\bf A}={@matrixa@},  {\bf B} = {@matrixb@},\]</p>
-<p>find a 2 by 2 matrix \({\bf X}\) such that</p>
-<p> \[{\bf A}\cdot{\bf X} = {\bf B}.\]</p>
-<p> [[input:ans1]] [[validation:ans1]]</p>]]></text>
+      <text><![CDATA[<p>Given the \(2 \times 2\) matrices \[\mathbf{A} = {@matrixa@}, \qquad \mathbf{B} = {@matrixb@},\] find the \(2 \times 2\) matrix \(\mathbf{X}\) such that \[\mathbf{A}\mathbf{X} = \mathbf{B}.\]</p>
+<div style="padding: 0.5em;">\(\mathbf{X} = \) [[input:ans1]] [[validation:ans1]] [[feedback:Result]]</div>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>For matrix \[{\bf A} = {@matrixa@}\]</p>
-<p> find the inverse \[{\bf A^{-1}} = {@inva@}\]</p>
-<p>Then \[{\bf X} = {\bf A^{-1}}\cdot{\bf B} ={@inva@} \cdot {@matrixb@}={@correctanswer@}\]</p>]]></text>
+      <text><![CDATA[<p><b>Worked Solution:</b></p>
+<p>To solve \(\mathbf{A}\mathbf{X} = \mathbf{B}\), left-multiply both sides by \(\mathbf{A}^{-1}\) to isolate \(\mathbf{X}\):</p>
+\[\mathbf{A}^{-1}\mathbf{A}\mathbf{X} = \mathbf{A}^{-1}\mathbf{B} \implies \mathbf{X} = \mathbf{A}^{-1}\mathbf{B}.\]
+
+<p><b>Step 1: Find the inverse matrix \(\mathbf{A}^{-1}\)</b></p>
+<p>For a \(2 \times 2\) matrix \(M = {@matrixabcd@}\), \(\det(M) = (a)(d) - (b)(c)\) and \(M^{-1} = \frac{1}{\det(M)}{@matrixdbca@}\). For \(\mathbf{A} = {@matrixa@}\):</p>
+\[
+\begin{aligned}
+\det(\mathbf{A}) &= {@detA_step1@} = {@detA_step2@} = {@detA@} \\[6pt]
+\mathbf{A}^{-1} &= \frac{1}{{@detA@}}{@adjA@} = {@unsimpA_tex@} = {@inva@}
+\end{aligned}
+\]
+
+<p><b>Step 2: Compute \(\mathbf{X} = \mathbf{A}^{-1}\mathbf{B}\)</b></p>
+\[
+\begin{aligned}
+\mathbf{X} &= {@inva@}{@matrixb@} \\[6pt]
+           &= {@mult_step1_tex@} \\[6pt]
+           &= {@mult_step2_tex@} \\[6pt]
+           &= \boxed{{@correctanswer@}}
+\end{aligned}
+\]]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
-    <penalty>0</penalty>
+    <penalty>0.1</penalty>
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
-      <text/>
+      <text>2026010500</text>
     </stackversion>
     <questionvariables>
-      <text>matrixa:matrix([1,rand(6)+1],[0,1]);
- n1:rand(4)+2;
- matrixx:matrix([n1,-n1*(rand(9)+1)],[0,n1]);
- matrixb:matrixa . matrixx;
- correctanswer:matrixx;
- wronganswer1:matrixb.matrixa;
- inva:invert(matrixa);
- matrixx:inva.matrixb;</text>
+      <text><![CDATA[a_diag_pool : [-3, -2, -1, 1, 2, 3];
+a_off_pool  : [-4, -3, -2, -1, 1, 2, 3, 4];
+a21_pool    : [-3, -2, -1, 0, 1, 2, 3];
+x_diag_pool : [-4, -3, -2, -1, 1, 2, 3, 4];
+x12_pool    : [-5, -4, -3, -2, -1, 1, 2, 3, 4, 5];
+x21_pool    : [-3, -2, -1, 0, 1, 2, 3];
+
+/* Construct invertible 2x2 matrix A with det(A) not in {0, 1} and |det(A)| <= 12 */
+a11 : rand(a_diag_pool);
+a12 : rand(a_off_pool);
+a21 : rand(a21_pool);
+a22 : rand(sublist(a_diag_pool, lambda([x],
+  not is(a11*x - a12*a21 = 0) and
+  not is(a11*x - a12*a21 = 1) and
+  is(abs(a11*x - a12*a21) <= 12)
+)));
+matrixa : matrix([a11, a12], [a21, a22]);
+detA    : a11*a22 - a12*a21;
+adjA    : matrix([a22, -a12], [-a21, a11]);
+inva    : matrix([a22/detA, -a12/detA], [-a21/detA, a11/detA]);
+
+/* Construct integer solution matrix X so B = A*X is integer and all distractors are distinct */
+x11 : rand(x_diag_pool);
+x12 : rand(x12_pool);
+x21 : rand(x21_pool);
+J1  : matrix([1, 1], [1, 1]);
+x22 : rand(sublist(x_diag_pool, lambda([x],
+  block([Xcand : matrix([x11, x12], [x21, x])],
+    not is(matrixa . Xcand = Xcand) and
+    not is(matrixa . (Xcand . matrixa) = Xcand) and
+    not is(matrixa . (Xcand . matrixa) = matrixa . Xcand) and
+    not is(matrixa . Xcand = Xcand + J1) and
+    not is(matrixa . (Xcand . matrixa) = Xcand + J1)
+  )
+)));
+
+correctanswer : matrix([x11, x12], [x21, x22]);
+matrixb       : matrixa . correctanswer;
+
+/* Pre-evaluated distractors for PRT nodes and qtests */
+wronganswer1 : matrixb . matrixa;
+wronganswer2 : matrixa . matrixb;
+wronganswer3 : adjA . matrixb;
+wronganswer4 : correctanswer + J1;
+
+/* Bracket-notation determinant and inverse LaTeX strings */
+detA_step1  : sconcat("(", a11, ")(", a22, ") - (", a12, ")(", a21, ")");
+detA_step2  : sconcat("(", a11*a22, ") - (", a12*a21, ")");
+unsimpA_tex : sconcat(
+  "\\begin{bmatrix} ",
+  "\\frac{", a22, "}{", detA, "} & \\frac{", -a12, "}{", detA, "} \\\\ ",
+  "\\frac{", -a21, "}{", detA, "} & \\frac{", a11, "}{", detA, "}",
+  " \\end{bmatrix}"
+);
+
+/* Explicit term-by-term multiplication and addition step strings for A^{-1} B */
+fmt_left(m)  := if integerp(m) then (if is(m < 0) then sconcat("(", tex1(m), ")") else tex1(m)) else sconcat("\\left(", tex1(m), "\\right)");
+fmt_right(v) := sconcat("(", tex1(v), ")");
+fmt_sum(t1, t2) := sconcat(tex1(t1), if is(t2 < 0) then sconcat(" - ", tex1(-t2)) else sconcat(" + ", tex1(t2)));
+
+mult_step1_tex : sconcat(
+  "\\begin{bmatrix} ",
+  fmt_left(inva[1,1]), fmt_right(matrixb[1,1]), " + ", fmt_left(inva[1,2]), fmt_right(matrixb[2,1]), " & ",
+  fmt_left(inva[1,1]), fmt_right(matrixb[1,2]), " + ", fmt_left(inva[1,2]), fmt_right(matrixb[2,2]), " \\\\ ",
+  fmt_left(inva[2,1]), fmt_right(matrixb[1,1]), " + ", fmt_left(inva[2,2]), fmt_right(matrixb[2,1]), " & ",
+  fmt_left(inva[2,1]), fmt_right(matrixb[1,2]), " + ", fmt_left(inva[2,2]), fmt_right(matrixb[2,2]),
+  " \\end{bmatrix}"
+);
+
+mult_step2_tex : sconcat(
+  "\\begin{bmatrix} ",
+  fmt_sum(inva[1,1]*matrixb[1,1], inva[1,2]*matrixb[2,1]), " & ",
+  fmt_sum(inva[1,1]*matrixb[1,2], inva[1,2]*matrixb[2,2]), " \\\\ ",
+  fmt_sum(inva[2,1]*matrixb[1,1], inva[2,2]*matrixb[2,1]), " & ",
+  fmt_sum(inva[2,1]*matrixb[1,2], inva[2,2]*matrixb[2,2]),
+  " \\end{bmatrix}"
+);
+
+matrixabcd : matrix([a, b], [c, d]);
+matrixdbca : matrix([d, -b], [-c, a]);]]></text>
     </questionvariables>
     <specificfeedback format="html">
-      <text><![CDATA[<p>[[feedback:Result]]</p>]]></text>
-    </specificfeedback>
-    <questionnote format="moodle_auto_format">
-      <text>\({\bf A} = {@matrixa@}, {\bf A} \cdot {\bf X} = {\bf B} = {@matrixb@}, {\bf X} ={@correctanswer@}\)</text>
-    </questionnote>
-    <questiondescription format="moodle_auto_format">
       <text/>
+    </specificfeedback>
+    <questionnote format="html">
+      <text>\(\mathbf{A} = {@matrixa@},\ \mathbf{B} = {@matrixb@},\ \mathbf{X} = {@correctanswer@}\)</text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="concept">Inverse of 2 by 2 Matrices II (Solving Matrix Equations AX = B)</p>
+<p id="description">Grade 11 CBE: Solving the 2x2 matrix equation AX = B by computing the inverse matrix A^{-1} and multiplying X = A^{-1}B.</p>]]></text>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
@@ -62,23 +152,25 @@
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
       <type>matrix</type>
       <tans>correctanswer</tans>
-      <boxsize>20</boxsize>
+      <boxsize>5</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
-      <forbidwords>determinant,invert</forbidwords>
+      <forbidwords>determinant,invert,adjoint</forbidwords>
       <allowwords/>
       <forbidfloat>1</forbidfloat>
       <requirelowestterms>1</requirelowestterms>
       <checkanswertype>1</checkanswertype>
       <mustverify>1</mustverify>
-      <showvalidation>1</showvalidation>
+      <showvalidation>3</showvalidation>
       <options/>
     </input>
     <prt>
@@ -91,7 +183,7 @@
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
+        <description>Exact match with X = A^{-1}B</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans1</sans>
         <tans>correctanswer</tans>
@@ -101,22 +193,22 @@
         <truescore>1.0000000</truescore>
         <truepenalty>0</truepenalty>
         <truenextnode>-1</truenextnode>
-        <trueanswernote>Result-0-T </trueanswernote>
+        <trueanswernote>Result-0-T</trueanswernote>
         <truefeedback format="html">
           <text/>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0.0000000</falsescore>
-        <falsepenalty/>
+        <falsepenalty>0</falsepenalty>
         <falsenextnode>1</falsenextnode>
-        <falseanswernote>Result-0-F </falseanswernote>
+        <falseanswernote>Result-0-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
       </node>
       <node>
         <name>1</name>
-        <description/>
+        <description>Check if student computed BA instead of A^{-1}B</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans1</sans>
         <tans>wronganswer1</tans>
@@ -124,19 +216,69 @@
         <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>0.0000000</truescore>
-        <truepenalty>0</truepenalty>
+        <truepenalty>0.1</truepenalty>
         <truenextnode>-1</truenextnode>
         <trueanswernote>Result-1-T</trueanswernote>
         <truefeedback format="html">
-          <text/>
+          <text><![CDATA[<p>You computed \(\mathbf{B}\mathbf{A}\). To isolate \(\mathbf{X}\) in \(\mathbf{A}\mathbf{X} = \mathbf{B}\), find the inverse matrix \(\mathbf{A}^{-1}\) and left-multiply \(\mathbf{B}\) to obtain \(\mathbf{X} = \mathbf{A}^{-1}\mathbf{B}\).</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0.0000000</falsescore>
-        <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
+        <falsepenalty>0</falsepenalty>
+        <falsenextnode>2</falsenextnode>
         <falseanswernote>Result-1-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Check if student computed AB instead of A^{-1}B</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>wronganswer2</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.0000000</truescore>
+        <truepenalty>0.1</truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>Result-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You computed \(\mathbf{A}\mathbf{B}\) instead of \(\mathbf{A}^{-1}\mathbf{B}\). First invert \(\mathbf{A}\), then multiply \(\mathbf{X} = \mathbf{A}^{-1}\mathbf{B}\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0.0000000</falsescore>
+        <falsepenalty>0</falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>Result-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>Check if student multiplied by adj(A) without dividing by det(A)</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>wronganswer3</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.0000000</truescore>
+        <truepenalty>0.1</truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>Result-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You multiplied \(\mathbf{B}\) by the adjugate matrix \(\operatorname{adj}(\mathbf{A})\), but forgot to divide by \(\det(\mathbf{A}) = {@detA@}\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0.0000000</falsescore>
+        <falsepenalty>0.1</falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>Result-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>To solve \(\mathbf{A}\mathbf{X} = \mathbf{B}\), first compute \(\mathbf{A}^{-1} = \frac{1}{\det(\mathbf{A})}{@matrixdbca@}\), then multiply \(\mathbf{X} = \mathbf{A}^{-1}\mathbf{B}\).</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -165,9 +307,61 @@
     <deployedseed>1178299975</deployedseed>
     <deployedseed>52041360</deployedseed>
     <deployedseed>972613035</deployedseed>
+    <deployedseed>1686683359</deployedseed>
+    <deployedseed>1064514733</deployedseed>
+    <deployedseed>283822453</deployedseed>
+    <deployedseed>349655417</deployedseed>
+    <deployedseed>176099766</deployedseed>
+    <deployedseed>650076371</deployedseed>
+    <deployedseed>61353194</deployedseed>
+    <deployedseed>1774544100</deployedseed>
+    <deployedseed>383660644</deployedseed>
+    <deployedseed>1684055483</deployedseed>
+    <deployedseed>715352044</deployedseed>
+    <deployedseed>11371965</deployedseed>
+    <deployedseed>695689528</deployedseed>
+    <deployedseed>1306347730</deployedseed>
+    <deployedseed>1846850369</deployedseed>
+    <deployedseed>1095657546</deployedseed>
+    <deployedseed>1242183461</deployedseed>
+    <deployedseed>1108942276</deployedseed>
+    <deployedseed>1314844810</deployedseed>
+    <deployedseed>186401218</deployedseed>
+    <deployedseed>1986528334</deployedseed>
+    <deployedseed>752673200</deployedseed>
+    <deployedseed>297007999</deployedseed>
+    <deployedseed>1450781678</deployedseed>
+    <deployedseed>1257363863</deployedseed>
+    <deployedseed>1193070319</deployedseed>
+    <deployedseed>1672609878</deployedseed>
+    <deployedseed>353346073</deployedseed>
+    <deployedseed>247053280</deployedseed>
+    <deployedseed>1814664809</deployedseed>
+    <deployedseed>199253253</deployedseed>
+    <deployedseed>2102507219</deployedseed>
+    <deployedseed>487501150</deployedseed>
+    <deployedseed>1709070529</deployedseed>
+    <deployedseed>1420815258</deployedseed>
+    <deployedseed>356859317</deployedseed>
+    <deployedseed>1159856948</deployedseed>
+    <deployedseed>959880326</deployedseed>
+    <deployedseed>212846559</deployedseed>
+    <deployedseed>141557588</deployedseed>
+    <deployedseed>1199767825</deployedseed>
+    <deployedseed>808328324</deployedseed>
+    <deployedseed>1822596989</deployedseed>
+    <deployedseed>401273528</deployedseed>
+    <deployedseed>358048166</deployedseed>
+    <deployedseed>2074023049</deployedseed>
+    <deployedseed>1685538623</deployedseed>
+    <deployedseed>1874523903</deployedseed>
+    <deployedseed>226835241</deployedseed>
+    <deployedseed>1808289828</deployedseed>
+    <deployedseed>1728081280</deployedseed>
+    <deployedseed>207404812</deployedseed>
     <qtest>
       <testcase>1</testcase>
-      <description/>
+      <description>Correct solution matrix X = A^{-1}B</description>
       <testinput>
         <name>ans1</name>
         <value>correctanswer</value>
@@ -181,7 +375,7 @@
     </qtest>
     <qtest>
       <testcase>2</testcase>
-      <description/>
+      <description>Computed BA instead of A^{-1}B</description>
       <testinput>
         <name>ans1</name>
         <value>wronganswer1</value>
@@ -189,8 +383,50 @@
       <expected>
         <name>Result</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedpenalty>0.1000000</expectedpenalty>
         <expectedanswernote>Result-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Computed AB instead of A^{-1}B</description>
+      <testinput>
+        <name>ans1</name>
+        <value>wronganswer2</value>
+      </testinput>
+      <expected>
+        <name>Result</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>Result-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description>Multiplied adj(A)B without dividing by det(A)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>wronganswer3</value>
+      </testinput>
+      <expected>
+        <name>Result</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>Result-3-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>5</testcase>
+      <description>Generic wrong matrix entry</description>
+      <testinput>
+        <name>ans1</name>
+        <value>wronganswer4</value>
+      </testinput>
+      <expected>
+        <name>Result</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>Result-3-F</expectedanswernote>
       </expected>
     </qtest>
   </question>

@@ -2,7 +2,7 @@
 <quiz>
   <question type="stack">
     <name>
-      <text>Matrix addition and subtraction in context (INNODEMS)</text>
+      <text>Matrix addition and subtraction in real-world contexts</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[[[ if test="is(ctx=1)" ]]
@@ -19,31 +19,58 @@
 <p>{@nE@} clinics record how many patients they see, in {@nC@} services ({@catStr@}). The numbers seen in {@per1@} are given by the matrix \(M\), and in {@per2@} by the matrix \(T\).</p>
 [[/ if ]]
 <p>\[ M = {@MM@} \qquad T = {@TT@} \]</p>
-<p>In each matrix the rows represent {@entStr@}, and the columns represent {@catStr@}, in that order.</p>
-<p><b>(a)</b> Find the total for {@per1@} and {@per2@} combined.</p>
-<div>\( M+T = \) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</div>
-<p><b>(b)</b> Find the change from {@per1@} to {@per2@} (that is, \(T-M\)).</p>
-<div>\( T-M = \) [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</div>]]></text>
+<p>In each matrix, the rows represent {@entStr@}, and the columns represent {@catStr@}, in that order. <em>(Enter whole numbers in each matrix grid.)</em></p>
+
+<p><b>(a)</b> Find the combined total for {@per1@} and {@per2@}:</p>
+<div>\( M + T = \) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</div>
+
+<p><b>(b)</b> Find the change from {@per1@} to {@per2@} (that is, \(T - M\)):</p>
+<div>\( T - M = \) [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</div>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>You add (or subtract) two matrices of the same size <em>entry by entry</em>: each entry of the answer comes from the entries in the same position.</p>
-<p><b>(a)</b> Add corresponding entries:</p>
-\[ M+T = {@MM@} + {@TT@} = {@sumM@}. \]
-<p><b>(b)</b> Subtract corresponding entries, keeping the order \(T-M\):</p>
-\[ T-M = {@TT@} - {@MM@} = {@diffM@}. \]
-<p>In part (b) a positive entry is an increase from {@per1@} to {@per2@}, and a negative entry is a decrease.</p>]]></text>
+      <text><![CDATA[<p><b>Worked Solution:</b></p>
+<p>Two matrices of the same dimensions are added or subtracted <em>entry by entry</em>, combining numbers in matching row and column positions.</p>
+
+<p><b>(a)</b> Add corresponding entries of \(M\) and \(T\):</p>
+\[
+\begin{aligned}
+M + T &= {@MM@} + {@TT@} \\[6pt]
+      &= \begin{bmatrix}
+           {@MM_full[1,1]@} + {@TT_full[1,1]@} & {@MM_full[1,2]@} + {@TT_full[1,2]@} [[ if test="is(ncol=3)" ]] & {@MM_full[1,3]@} + {@TT_full[1,3]@} [[/ if ]] \\
+           {@MM_full[2,1]@} + {@TT_full[2,1]@} & {@MM_full[2,2]@} + {@TT_full[2,2]@} [[ if test="is(ncol=3)" ]] & {@MM_full[2,3]@} + {@TT_full[2,3]@} [[/ if ]]
+           [[ if test="is(nrow=3)" ]] \\
+           {@MM_full[3,1]@} + {@TT_full[3,1]@} & {@MM_full[3,2]@} + {@TT_full[3,2]@} [[ if test="is(ncol=3)" ]] & {@MM_full[3,3]@} + {@TT_full[3,3]@} [[/ if ]]
+           [[/ if ]]
+         \end{bmatrix} \\[6pt]
+      &= \boxed{{@sumM@}}.
+\end{aligned}
+\]
+
+<p><b>(b)</b> Subtract each entry of \(M\) from the corresponding entry of \(T\), keeping the order \(T - M\):</p>
+\[
+\begin{aligned}
+T - M &= {@TT@} - {@MM@} \\[6pt]
+      &= \begin{bmatrix}
+           {@TT_full[1,1]@} - {@MM_full[1,1]@} & {@TT_full[1,2]@} - {@MM_full[1,2]@} [[ if test="is(ncol=3)" ]] & {@TT_full[1,3]@} - {@MM_full[1,3]@} [[/ if ]] \\
+           {@TT_full[2,1]@} - {@MM_full[2,1]@} & {@TT_full[2,2]@} - {@MM_full[2,2]@} [[ if test="is(ncol=3)" ]] & {@TT_full[2,3]@} - {@MM_full[2,3]@} [[/ if ]]
+           [[ if test="is(nrow=3)" ]] \\
+           {@TT_full[3,1]@} - {@MM_full[3,1]@} & {@TT_full[3,2]@} - {@MM_full[3,2]@} [[ if test="is(ncol=3)" ]] & {@TT_full[3,3]@} - {@MM_full[3,3]@} [[/ if ]]
+           [[/ if ]]
+         \end{bmatrix} \\[6pt]
+      &= \boxed{{@diffM@}}.
+\end{aligned}
+\]
+<p>In part (b), a positive entry indicates an increase from {@per1@} to {@per2@}, whereas a negative entry indicates a decrease.</p>]]></text>
     </generalfeedback>
     <defaultgrade>2</defaultgrade>
     <penalty>0.3333333</penalty>
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
-      <text>2025010100</text>
+      <text>2026063000</text>
     </stackversion>
     <questionvariables>
-      <text><![CDATA[/* Context bank: rows = entities, columns = categories, the two matrices = two
-   time periods, so M+T is the combined total and T-M is the change. Each list
-   holds 3 items so the question works at either 2 or 3 rows / 2 or 3 columns. */
+      <text><![CDATA[/* Kenyan context bank: rows = entities, columns = categories, M and T = two periods */
 allcats : [ ["Fiction","Science","History"],
             ["tomatoes","onions","potatoes"],
             ["bread","milk","sugar"],
@@ -62,62 +89,64 @@ allper  : [ ["Monday","Tuesday"],
             ["last season","this season"],
             ["the 2024 count","the 2025 count"],
             ["January","February"] ];
-allunit : ["books","kilograms","items","bags","animals","patients"];
 
-/* string helpers */
+/* String helpers */
 numword(k) := if is(k=2) then "two" else "three";
 capword(k) := if is(k=2) then "Two" else "Three";
 listjoin(L) := if is(length(L)=1) then L[1]
   else sconcat(simplode(rest(L,-1), ", "), " and ", last(L));
 
-/* choose the variant */
+/* Variant selection */
 ctx  : rand(6)+1;
-nrow : rand(2)+2;          /* 2 or 3 entities  */
-ncol : rand(2)+2;          /* 2 or 3 categories */
+nrow : rand(2)+2;
+ncol : rand(2)+2;
 
 cats : allcats[ctx];  catsU : makelist(cats[j], j, 1, ncol);
 ents : allents[ctx];  entsU : makelist(ents[i], i, 1, nrow);
 per  : allper[ctx];   per1 : per[1];  per2 : per[2];
-unit : allunit[ctx];
 catStr : listjoin(catsU);
 entStr : listjoin(entsU);
-nE    : capword(nrow);     /* "Two"/"Three" to start a sentence */
-nElow : numword(nrow);     /* "two"/"three" mid-sentence        */
-nC    : numword(ncol);     /* "two"/"three" categories          */
+nE    : capword(nrow);
+nElow : numword(nrow);
+nC    : numword(ncol);
 
-/* Design backwards: pick M (3..14) and a non-zero change D in {-3..4}\{0},
-   then T = M + D so every entry of T is >= 0 and D is never the zero matrix. */
-MM : genmatrix(lambda([i,j], rand(12)+3), nrow, ncol);
-DD : genmatrix(lambda([i,j], rand([-3,-2,-1,1,2,3,4])), nrow, ncol);
-TT : MM + DD;
+/* 3x3 backing matrices so all [r,c] tags in generalfeedback remain valid for 2x2, 2x3, 3x2, and 3x3 */
+MM_full : genmatrix(lambda([i,j], rand(11)+4), 3, 3);
+DD_full : genmatrix(lambda([i,j], rand([-3,-2,-1,1,2,3,4])), 3, 3);
+TT_full : MM_full + DD_full;
 
-sumM    : MM + TT;         /* (a) total            */
-diffM   : TT - MM;         /* (b) change ( = D )   */
-diffRev : MM - TT;         /* error: subtracted in the wrong order */
-onesM   : genmatrix(lambda([i,j], 1), nrow, ncol);
-wrongSum  : sumM + onesM;  /* generic wrong answers for the catch-all branches */
-wrongDiff : diffM + onesM;]]></text>
+MM : genmatrix(lambda([i,j], MM_full[i,j]), nrow, ncol);
+TT : genmatrix(lambda([i,j], TT_full[i,j]), nrow, ncol);
+
+sumM    : MM + TT;
+diffM   : TT - MM;
+diffRev : MM - TT;
+
+onesM     : genmatrix(lambda([i,j], 1), nrow, ncol);
+wrongSum  : sumM + onesM;
+wrongDiff : diffM + 2*onesM;]]></text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
-    <questionnote format="moodle_auto_format">
-      <text>\( \text{ctx}={@ctx@},\ {@nrow@}\times{@ncol@},\ M={@MM@},\ T={@TT@} \)</text>
+    <questionnote format="html">
+      <text>\(\text{ctx}={@ctx@},\ {@nrow@}\times{@ncol@},\ M={@MM@},\ T={@TT@}\)</text>
     </questionnote>
-    <questiondescription format="moodle_auto_format">
-      <text/>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="concept">Matrix Addition and Subtraction in Context</p>
+<p id="description">Grade 11 CBE: Interpreting and computing matrix sums (M + T) and differences (T - M) across localized Kenyan inventory, agriculture, health, and survey datasets.</p>]]></text>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
     <assumereal>0</assumereal>
     <prtcorrect format="html">
-      <text>Correct answer, well done.</text>
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
     </prtcorrect>
     <prtpartiallycorrect format="html">
-      <text>Your answer is partially correct.</text>
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
     </prtpartiallycorrect>
     <prtincorrect format="html">
-      <text>Incorrect answer.</text>
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
     </prtincorrect>
     <decimals>.</decimals>
     <scientificnotation>*10</scientificnotation>
@@ -128,6 +157,8 @@ wrongDiff : diffM + onesM;]]></text>
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
@@ -135,14 +166,14 @@ wrongDiff : diffM + onesM;]]></text>
       <tans>sumM</tans>
       <boxsize>5</boxsize>
       <strictsyntax>1</strictsyntax>
-      <insertstars>1</insertstars>
+      <insertstars>0</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
       <forbidfloat>1</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
-      <checkanswertype>0</checkanswertype>
+      <checkanswertype>1</checkanswertype>
       <mustverify>1</mustverify>
       <showvalidation>1</showvalidation>
       <options/>
@@ -153,14 +184,14 @@ wrongDiff : diffM + onesM;]]></text>
       <tans>diffM</tans>
       <boxsize>5</boxsize>
       <strictsyntax>1</strictsyntax>
-      <insertstars>1</insertstars>
+      <insertstars>0</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
       <forbidwords/>
       <allowwords/>
       <forbidfloat>1</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
-      <checkanswertype>0</checkanswertype>
+      <checkanswertype>1</checkanswertype>
       <mustverify>1</mustverify>
       <showvalidation>1</showvalidation>
       <options/>
@@ -180,7 +211,7 @@ wrongDiff : diffM + onesM;]]></text>
         <sans>ans1</sans>
         <tans>sumM</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
@@ -212,7 +243,7 @@ wrongDiff : diffM + onesM;]]></text>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-usedDiff</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>That is the <em>difference</em> \(T-M\). Part (a) asks for the combined total, so <strong>add</strong> matching entries: \(M+T\).</p>]]></text>
+          <text><![CDATA[<p>That is the <em>difference</em> \(T - M\). Part (a) asks for the combined total, so <strong>add</strong> matching entries: \(M + T\).</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
@@ -237,7 +268,7 @@ wrongDiff : diffM + onesM;]]></text>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-subtracted</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>It looks like you subtracted. For the <em>total</em> you add the corresponding entries of \(M\) and \(T\).</p>]]></text>
+          <text><![CDATA[<p>It looks like you subtracted \(M - T\). For the combined <em>total</em>, add the corresponding entries of \(M\) and \(T\).</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
@@ -245,7 +276,7 @@ wrongDiff : diffM + onesM;]]></text>
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt1-wrong</falseanswernote>
         <falsefeedback format="html">
-          <text><![CDATA[<p>Not correct. Add each entry of \(M\) to the entry in the same position of \(T\). See the worked solution.</p>]]></text>
+          <text><![CDATA[<p>Add each entry of \(M\) to the entry in the exact same row and column of \(T\).</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -264,7 +295,7 @@ wrongDiff : diffM + onesM;]]></text>
         <sans>ans2</sans>
         <tans>diffM</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
@@ -296,7 +327,7 @@ wrongDiff : diffM + onesM;]]></text>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt2-reversed</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>You subtracted in the wrong order. The question asks for \(T-M\) (the {@per2@} figures minus the {@per1@} figures), so each entry is (entry of \(T\)) \(-\) (entry of \(M\)).</p>]]></text>
+          <text><![CDATA[<p>You subtracted in the wrong order (\(M - T\)). Part (b) asks for \(T - M\) (the {@per2@} figures minus the {@per1@} figures), so compute \(T_{ij} - M_{ij}\) for each position.</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
@@ -321,7 +352,7 @@ wrongDiff : diffM + onesM;]]></text>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt2-added</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>That is the sum \(M+T\). Part (b) asks for the change, so <strong>subtract</strong>: \(T-M\).</p>]]></text>
+          <text><![CDATA[<p>That is the sum \(M + T\). Part (b) asks for the change from {@per1@} to {@per2@}, so <strong>subtract</strong>: \(T - M\).</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
@@ -329,7 +360,7 @@ wrongDiff : diffM + onesM;]]></text>
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt2-wrong</falseanswernote>
         <falsefeedback format="html">
-          <text><![CDATA[<p>Not correct. Subtract each entry of \(M\) from the entry in the same position of \(T\). See the worked solution.</p>]]></text>
+          <text><![CDATA[<p>Subtract each entry of \(M\) from the entry in the exact same row and column of \(T\): \(T_{ij} - M_{ij}\).</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -341,6 +372,82 @@ wrongDiff : diffM + onesM;]]></text>
     <deployedseed>6006</deployedseed>
     <deployedseed>7007</deployedseed>
     <deployedseed>8008</deployedseed>
+    <deployedseed>9009</deployedseed>
+    <deployedseed>10010</deployedseed>
+    <deployedseed>11011</deployedseed>
+    <deployedseed>12012</deployedseed>
+    <deployedseed>13013</deployedseed>
+    <deployedseed>14014</deployedseed>
+    <deployedseed>15015</deployedseed>
+    <deployedseed>16016</deployedseed>
+    <deployedseed>17017</deployedseed>
+    <deployedseed>18018</deployedseed>
+    <deployedseed>19019</deployedseed>
+    <deployedseed>20020</deployedseed>
+    <deployedseed>21021</deployedseed>
+    <deployedseed>22022</deployedseed>
+    <deployedseed>23023</deployedseed>
+    <deployedseed>24024</deployedseed>
+    <deployedseed>25025</deployedseed>
+    <deployedseed>563334045</deployedseed>
+    <deployedseed>1091768647</deployedseed>
+    <deployedseed>1604648054</deployedseed>
+    <deployedseed>1480543368</deployedseed>
+    <deployedseed>1721710550</deployedseed>
+    <deployedseed>1862404999</deployedseed>
+    <deployedseed>1388734281</deployedseed>
+    <deployedseed>244369844</deployedseed>
+    <deployedseed>1229081250</deployedseed>
+    <deployedseed>500475486</deployedseed>
+    <deployedseed>331360117</deployedseed>
+    <deployedseed>770345129</deployedseed>
+    <deployedseed>1968265441</deployedseed>
+    <deployedseed>1735232963</deployedseed>
+    <deployedseed>2036658255</deployedseed>
+    <deployedseed>1482521773</deployedseed>
+    <deployedseed>1751116803</deployedseed>
+    <deployedseed>1051424300</deployedseed>
+    <deployedseed>683492769</deployedseed>
+    <deployedseed>232371802</deployedseed>
+    <deployedseed>1756146561</deployedseed>
+    <deployedseed>1922854978</deployedseed>
+    <deployedseed>1739639657</deployedseed>
+    <deployedseed>833003311</deployedseed>
+    <deployedseed>841909671</deployedseed>
+    <deployedseed>1895980857</deployedseed>
+    <deployedseed>1831885422</deployedseed>
+    <deployedseed>2110331306</deployedseed>
+    <deployedseed>2010605798</deployedseed>
+    <deployedseed>2028977292</deployedseed>
+    <deployedseed>1703814103</deployedseed>
+    <deployedseed>1055501034</deployedseed>
+    <deployedseed>1532271227</deployedseed>
+    <deployedseed>194618335</deployedseed>
+    <deployedseed>1738811336</deployedseed>
+    <deployedseed>1001753602</deployedseed>
+    <deployedseed>618403152</deployedseed>
+    <deployedseed>1274324006</deployedseed>
+    <deployedseed>943175393</deployedseed>
+    <deployedseed>935208517</deployedseed>
+    <deployedseed>629480825</deployedseed>
+    <deployedseed>83043770</deployedseed>
+    <deployedseed>1901436538</deployedseed>
+    <deployedseed>255750931</deployedseed>
+    <deployedseed>534814451</deployedseed>
+    <deployedseed>2003378690</deployedseed>
+    <deployedseed>805636282</deployedseed>
+    <deployedseed>41816838</deployedseed>
+    <deployedseed>1004393462</deployedseed>
+    <deployedseed>1592887096</deployedseed>
+    <deployedseed>1524606855</deployedseed>
+    <deployedseed>766931898</deployedseed>
+    <deployedseed>1688725800</deployedseed>
+    <deployedseed>1535140031</deployedseed>
+    <deployedseed>163430614</deployedseed>
+    <deployedseed>1725603695</deployedseed>
+    <deployedseed>1130805833</deployedseed>
+    <deployedseed>1810724854</deployedseed>
+    <deployedseed>1128004614</deployedseed>
     <qtest>
       <testcase>1</testcase>
       <description>Both parts correct</description>
@@ -429,6 +536,30 @@ wrongDiff : diffM + onesM;]]></text>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.3333333</expectedpenalty>
         <expectedanswernote>prt1-wrong</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt2-wrong</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>5</testcase>
+      <description>Partial credit: Part (a) correct, Part (b) incorrect</description>
+      <testinput>
+        <name>ans1</name>
+        <value>sumM</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>wrongDiff</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>

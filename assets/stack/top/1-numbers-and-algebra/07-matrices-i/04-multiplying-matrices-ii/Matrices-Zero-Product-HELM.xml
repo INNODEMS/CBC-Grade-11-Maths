@@ -2,19 +2,30 @@
 <quiz>
   <question type="stack">
     <name>
-      <text>Matrices Zero Product HELM</text>
+      <text>Constructing nonzero 2x2 matrices whose product is the zero matrix</text>
     </name>
     <questiontext format="html">
       <text><![CDATA[<ol>
- <li>Give an example of matrices \(A\), \(B\) such that \(A\cdot B =\left( \begin{array}{cc} 0 &amp; 0 \\ 0 &amp; 0 \end{array} \right) \) and both \(A , \, B \neq \left( \begin{array}{cc} 0 &amp; 0 \\ 0 &amp; 0 \end{array} \right) \)
-
-<div style="padding:0.5em">\(A=\)[[input:a1A]][[validation:a1A]] , \(B=\)[[input:a1B]][[validation:a1B]][[feedback:prt1]]</div></li>
-<li>Give a different pair of nonzero matrices \(C\), \(D\) such that \(C\cdot D =\left( \begin{array}{cc} 0 &amp; 0 \\ 0 &amp; 0 \end{array} \right) \).
-<div style="padding:0.5em">\(C=\)[[input:a2A]][[validation:a2A]] , \(D=\)[[input:a2B]][[validation:a2B]][[feedback:prt2]]</div></li>
+  <li>Give an example of \(2 \times 2\) matrices \(A\) and \(B\) such that \(AB = \begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\) with \(A \neq \begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\) and \(B \neq \begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\).
+  <div style="padding:0.5em">\(A = \) [[input:a1A]] [[validation:a1A]] , \(B = \) [[input:a1B]] [[validation:a1B]] [[feedback:prt1]]</div></li>
+  <li>Give a different pair of nonzero \(2 \times 2\) matrices \(C\) and \(D\) (not reusing \(A\) or \(B\)) such that \(CD = \begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\).
+  <div style="padding:0.5em">\(C = \) [[input:a2A]] [[validation:a2A]] , \(D = \) [[input:a2B]] [[validation:a2B]] [[feedback:prt2]]</div></li>
 </ol>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text/>
+      <text><![CDATA[<p><b>Worked Solution:</b></p>
+<p>Unlike real numbers, the product of two matrices can equal the zero matrix even when neither matrix is the zero matrix. This happens whenever every row of the first matrix has a zero dot product with every column of the second matrix.</p>
+<p><b>1. Sample pair with all nonzero entries:</b></p>
+<p>Choose \(A = \boxed{{@ta1A@}}\) and \(B = \boxed{{@ta1B@}}\). Neither matrix is the zero matrix, and their product is:</p>
+\[
+AB = {@ta1A@}{@ta1B@} = {@AB_steps_tex@} = \begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}
+\]
+<p><b>2. A different sample pair using a zero column and a zero row:</b></p>
+<p>Choose \(C = \boxed{{@ta2A@}}\) and \(D = \boxed{{@ta2B@}}\). Again, neither matrix is the zero matrix, both differ from \(A\) and \(B\), and their product is:</p>
+\[
+CD = {@ta2A@}{@ta2B@} = {@CD_steps_tex@} = \begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}
+\]
+<p><em>(Note: Infinitely many valid pairs exist; any nonzero pairs satisfying \(AB = O\) and \(CD = O\) without repeating matrices from part 1 receive full credit.)</em></p>]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0.1</penalty>
@@ -24,21 +35,42 @@
       <text>2026010500</text>
     </stackversion>
     <questionvariables>
-      <text>ta1A:matrix([1,1],[2,2]);
-ta1B:matrix([2,2],[-2,-2]);
-ta2A:matrix([1,1],[-1,-1]);
-ta2B:matrix([1,1],[-1,-1]);
-zmatrix:matrix([0,0],[0,0]);
-cvec:matrix([0],[0]);</text>
+      <text><![CDATA[/* Sample pair 1: rank-1 matrices with all nonzero entries */
+p1 : rand([-3, -2, -1, 1, 2, 3]);
+q1 : rand(delete(p1, delete(-p1, [-4, -3, -2, -1, 1, 2, 3, 4])));
+k1 : rand([-3, -2, 2, 3]);
+m1 : rand([-2, -1, 1, 2]);
+
+ta1A : matrix([p1, q1], [k1*p1, k1*q1]);
+ta1B : matrix([m1*q1, -q1], [-m1*p1, p1]);
+
+/* Sample pair 2: structurally distinct nonzero matrices (zero column * zero row) */
+r2 : rand([-4, -3, -2, -1, 1, 2, 3, 4]);
+s2 : rand([-3, -2, -1, 1, 2, 3]);
+
+ta2A : matrix([r2, 0], [s2*r2, 0]);
+ta2B : matrix([0, 0], [r2, -s2]);
+
+zmatrix : matrix([0, 0], [0, 0]);
+imatrix : matrix([1, 0], [0, 1]);
+
+/* Bracket-style intermediate step strings for Worked Solution */
+fmt_pair(x, y) := if is(x < 0) then sconcat("(", x, ")(", y, ")") else sconcat(x, "(", y, ")");
+mul_cell(M1, M2, i, j) := sconcat(fmt_pair(M1[i,1], M2[1,j]), " + ", fmt_pair(M1[i,2], M2[2,j]));
+mul_tex(M1, M2) := sconcat("\\begin{bmatrix} ", mul_cell(M1, M2, 1, 1), " & ", mul_cell(M1, M2, 1, 2), " \\\\ ", mul_cell(M1, M2, 2, 1), " & ", mul_cell(M1, M2, 2, 2), " \\end{bmatrix}");
+
+AB_steps_tex : mul_tex(ta1A, ta1B);
+CD_steps_tex : mul_tex(ta2A, ta2B);]]></text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
-    <questionnote format="moodle_auto_format">
-      <text/>
+    <questionnote format="html">
+      <text>\(A = {@ta1A@},\ B = {@ta1B@};\ C = {@ta2A@},\ D = {@ta2B@}\)</text>
     </questionnote>
-    <questiondescription format="moodle_auto_format">
-      <text>This question is distributed as part of the STACK source code as an example. This is licenced as Creative Commons Attribution-ShareAlike 4.0 International License.</text>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="concept">Multiplying Matrices II (Zero Divisors in 2x2 Matrix Multiplication)</p>
+<p id="description">Grade 11 CBE: Constructing two distinct pairs of nonzero 2x2 matrices whose product equals the 2x2 zero matrix.</p>]]></text>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
@@ -61,12 +93,14 @@ cvec:matrix([0],[0]);</text>
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>a1A</name>
       <type>matrix</type>
       <tans>ta1A</tans>
-      <boxsize>1</boxsize>
+      <boxsize>2</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -84,7 +118,7 @@ cvec:matrix([0],[0]);</text>
       <name>a1B</name>
       <type>matrix</type>
       <tans>ta1B</tans>
-      <boxsize>1</boxsize>
+      <boxsize>2</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -102,7 +136,7 @@ cvec:matrix([0],[0]);</text>
       <name>a2A</name>
       <type>matrix</type>
       <tans>ta2A</tans>
-      <boxsize>1</boxsize>
+      <boxsize>2</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -120,7 +154,7 @@ cvec:matrix([0],[0]);</text>
       <name>a2B</name>
       <type>matrix</type>
       <tans>ta2B</tans>
-      <boxsize>1</boxsize>
+      <boxsize>2</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -140,19 +174,18 @@ cvec:matrix([0],[0]);</text>
       <autosimplify>1</autosimplify>
       <feedbackstyle>1</feedbackstyle>
       <feedbackvariables>
-        <text>a: a1A;
-b:a1B;
-if notequal(rank(a),0) and notequal(rank(b),0) and rank(a.b)=0 then Mark:1 elseif rank(a)=0 or rank(b)=0 or (rank(a)=0 and rank(b)=1) then Mark:-1 elseif notequal(rank(a.b),0) then Mark:0;
-/*Mark=1 when correct, Mark=0 when A multiplied by B does not give the zero matrix, Mark=-1 when A or B or both = the zero matrix.*/</text>
+        <text>a : a1A;
+b : a1B;
+Mark : if (zeromatrixp(a) or zeromatrixp(b)) then -1 else (if zeromatrixp(a . b) then 1 else 0);</text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
+        <description>Both A and B are nonzero and AB = 0</description>
         <answertest>AlgEquiv</answertest>
         <sans>Mark</sans>
         <tans>1</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
@@ -172,19 +205,19 @@ if notequal(rank(a),0) and notequal(rank(b),0) and rank(a.b)=0 then Mark:1 elsei
       </node>
       <node>
         <name>1</name>
-        <description/>
+        <description>AB does not equal the zero matrix</description>
         <answertest>AlgEquiv</answertest>
         <sans>Mark</sans>
         <tans>0</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-2-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[\(A\cdot B \neq \left( \begin{array}{cc} 0&amp;0 \\ 0&amp;0 \end{array}\right)\) in this case.]]></text>
+          <text><![CDATA[<p>\(AB \neq \begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\) for your chosen matrices.</p>]]></text>
         </truefeedback>
         <falsescoremode>-</falsescoremode>
         <falsescore>0</falsescore>
@@ -197,19 +230,19 @@ if notequal(rank(a),0) and notequal(rank(b),0) and rank(a.b)=0 then Mark:1 elsei
       </node>
       <node>
         <name>2</name>
-        <description/>
+        <description>At least one of A or B is the zero matrix</description>
         <answertest>AlgEquiv</answertest>
         <sans>Mark</sans>
         <tans>-1</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-3-T</trueanswernote>
         <truefeedback format="html">
-          <text>You gave the zero matrix as an answer, we are looking for nonzero matrices.</text>
+          <text><![CDATA[<p>You entered the zero matrix for \(A\) or \(B\); both matrices must be <strong>nonzero</strong>.</p>]]></text>
         </truefeedback>
         <falsescoremode>-</falsescoremode>
         <falsescore>0</falsescore>
@@ -227,21 +260,21 @@ if notequal(rank(a),0) and notequal(rank(b),0) and rank(a.b)=0 then Mark:1 elsei
       <autosimplify>1</autosimplify>
       <feedbackstyle>1</feedbackstyle>
       <feedbackvariables>
-        <text>a: a2A;
-b:a2B;
-c:a1A;
-d:a1B;
-if (a=d and b=c) then Mark:-2 elseif (a=c and b=d) or a=c or b=d then Mark:-2 elseif notequal(rank(a),0) and notequal(rank(b),0) and rank(a.b)=0 then Mark:1 elseif rank(a)=0 or rank(b)=0 or (rank(a)=0 and rank(b)=1) then Mark:-1 elseif notequal(rank(a.b),0) then Mark:0;
-/*Mark=1 when correct, Mark=0 when A multiplied by B does not give the zero matrix, Mark=-1 when A or B or both = the zero matrix, Mark=-2 if A and B have been given as the answer in part(a) of the question*/</text>
+        <text>a : a2A;
+b : a2B;
+c : a1A;
+d : a1B;
+reused : is(a = c or a = d or b = c or b = d);
+Mark : if reused then -2 else (if (zeromatrixp(a) or zeromatrixp(b)) then -1 else (if zeromatrixp(a . b) then 1 else 0));</text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
+        <description>Both C and D are nonzero, distinct from A and B, and CD = 0</description>
         <answertest>AlgEquiv</answertest>
         <sans>Mark</sans>
         <tans>1</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
@@ -261,19 +294,19 @@ if (a=d and b=c) then Mark:-2 elseif (a=c and b=d) or a=c or b=d then Mark:-2 el
       </node>
       <node>
         <name>1</name>
-        <description/>
+        <description>CD does not equal the zero matrix</description>
         <answertest>AlgEquiv</answertest>
         <sans>Mark</sans>
         <tans>0</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt2-2-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[\(A\cdot B \neq \left( \begin{array}{cc} 0&amp;0 \\ 0&amp;0 \end{array}\right)\) in this case.]]></text>
+          <text><![CDATA[<p>\(CD \neq \begin{bmatrix} 0 &amp; 0 \\ 0 &amp; 0 \end{bmatrix}\) for your chosen matrices.</p>]]></text>
         </truefeedback>
         <falsescoremode>-</falsescoremode>
         <falsescore>0</falsescore>
@@ -286,19 +319,19 @@ if (a=d and b=c) then Mark:-2 elseif (a=c and b=d) or a=c or b=d then Mark:-2 el
       </node>
       <node>
         <name>2</name>
-        <description/>
+        <description>At least one of C or D is the zero matrix</description>
         <answertest>AlgEquiv</answertest>
         <sans>Mark</sans>
         <tans>-1</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt2-3-T</trueanswernote>
         <truefeedback format="html">
-          <text>You gave the zero matrix as an answer, we are looking for nonzero matrices.</text>
+          <text><![CDATA[<p>You entered the zero matrix for \(C\) or \(D\); both matrices must be <strong>nonzero</strong>.</p>]]></text>
         </truefeedback>
         <falsescoremode>-</falsescoremode>
         <falsescore>0</falsescore>
@@ -311,19 +344,19 @@ if (a=d and b=c) then Mark:-2 elseif (a=c and b=d) or a=c or b=d then Mark:-2 el
       </node>
       <node>
         <name>3</name>
-        <description/>
+        <description>Reused A or B from part 1</description>
         <answertest>AlgEquiv</answertest>
         <sans>Mark</sans>
         <tans>-2</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>+</truescoremode>
         <truescore>0</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt2-4-T</trueanswernote>
         <truefeedback format="html">
-          <text>\(A\) or \(B\) or both have been given in part(a) of the question!</text>
+          <text><![CDATA[<p>\(A\) or \(B\) from part 1 was reused here; choose two new matrices \(C\) and \(D\).</p>]]></text>
         </truefeedback>
         <falsescoremode>-</falsescoremode>
         <falsescore>0</falsescore>
@@ -335,9 +368,106 @@ if (a=d and b=c) then Mark:-2 elseif (a=c and b=d) or a=c or b=d then Mark:-2 el
         </falsefeedback>
       </node>
     </prt>
+    <deployedseed>1001</deployedseed>
+    <deployedseed>2002</deployedseed>
+    <deployedseed>3003</deployedseed>
+    <deployedseed>4004</deployedseed>
+    <deployedseed>5005</deployedseed>
+    <deployedseed>6006</deployedseed>
+    <deployedseed>7007</deployedseed>
+    <deployedseed>8008</deployedseed>
+    <deployedseed>9009</deployedseed>
+    <deployedseed>1010</deployedseed>
+    <deployedseed>1111</deployedseed>
+    <deployedseed>1212</deployedseed>
+    <deployedseed>1313</deployedseed>
+    <deployedseed>1414</deployedseed>
+    <deployedseed>1515</deployedseed>
+    <deployedseed>1616</deployedseed>
+    <deployedseed>1717</deployedseed>
+    <deployedseed>1818</deployedseed>
+    <deployedseed>1919</deployedseed>
+    <deployedseed>2020</deployedseed>
+    <deployedseed>2121</deployedseed>
+    <deployedseed>2222</deployedseed>
+    <deployedseed>2323</deployedseed>
+    <deployedseed>2424</deployedseed>
+    <deployedseed>2525</deployedseed>
+    <deployedseed>228606919</deployedseed>
+    <deployedseed>1103961445</deployedseed>
+    <deployedseed>1636894562</deployedseed>
+    <deployedseed>1484344673</deployedseed>
+    <deployedseed>654869149</deployedseed>
+    <deployedseed>419612575</deployedseed>
+    <deployedseed>1787077334</deployedseed>
+    <deployedseed>428402146</deployedseed>
+    <deployedseed>75487842</deployedseed>
+    <deployedseed>1562817490</deployedseed>
+    <deployedseed>1697033875</deployedseed>
+    <deployedseed>1711304752</deployedseed>
+    <deployedseed>2104969804</deployedseed>
+    <deployedseed>1112584773</deployedseed>
+    <deployedseed>658002567</deployedseed>
+    <deployedseed>677149176</deployedseed>
+    <deployedseed>1863377865</deployedseed>
+    <deployedseed>200453838</deployedseed>
+    <deployedseed>500161448</deployedseed>
+    <deployedseed>351459</deployedseed>
+    <deployedseed>1995962410</deployedseed>
+    <deployedseed>1673864475</deployedseed>
+    <deployedseed>1508545215</deployedseed>
+    <deployedseed>1379096973</deployedseed>
+    <deployedseed>1879824240</deployedseed>
+    <deployedseed>549496324</deployedseed>
+    <deployedseed>115571094</deployedseed>
+    <deployedseed>198681405</deployedseed>
+    <deployedseed>312287722</deployedseed>
+    <deployedseed>526254959</deployedseed>
+    <deployedseed>2140402876</deployedseed>
+    <deployedseed>1918974617</deployedseed>
+    <deployedseed>888197979</deployedseed>
+    <deployedseed>679179968</deployedseed>
+    <deployedseed>100740411</deployedseed>
+    <deployedseed>161562796</deployedseed>
+    <deployedseed>1848158787</deployedseed>
+    <deployedseed>242352828</deployedseed>
+    <deployedseed>1519812127</deployedseed>
+    <deployedseed>199061998</deployedseed>
+    <deployedseed>1614878395</deployedseed>
+    <deployedseed>2012538399</deployedseed>
+    <deployedseed>1214921039</deployedseed>
+    <deployedseed>1486600141</deployedseed>
+    <deployedseed>563092865</deployedseed>
+    <deployedseed>1597974213</deployedseed>
+    <deployedseed>1986190157</deployedseed>
+    <deployedseed>34945183</deployedseed>
+    <deployedseed>395969667</deployedseed>
+    <deployedseed>567060097</deployedseed>
+    <deployedseed>4572143</deployedseed>
+    <deployedseed>1280716368</deployedseed>
+    <deployedseed>1473552705</deployedseed>
+    <deployedseed>209729882</deployedseed>
+    <deployedseed>970567111</deployedseed>
+    <deployedseed>1105430435</deployedseed>
+    <deployedseed>112940896</deployedseed>
+    <deployedseed>1313493318</deployedseed>
+    <deployedseed>639180613</deployedseed>
+    <deployedseed>832989652</deployedseed>
+    <deployedseed>1938918451</deployedseed>
+    <deployedseed>299778241</deployedseed>
+    <deployedseed>230093906</deployedseed>
+    <deployedseed>1365258092</deployedseed>
+    <deployedseed>2017002737</deployedseed>
+    <deployedseed>188028332</deployedseed>
+    <deployedseed>1571700841</deployedseed>
+    <deployedseed>822509170</deployedseed>
+    <deployedseed>1187815507</deployedseed>
+    <deployedseed>2132581625</deployedseed>
+    <deployedseed>275279787</deployedseed>
+    <deployedseed>424458081</deployedseed>
     <qtest>
       <testcase>1</testcase>
-      <description/>
+      <description>Both pairs valid and distinct</description>
       <testinput>
         <name>a1A</name>
         <value>ta1A</value>
@@ -369,7 +499,7 @@ if (a=d and b=c) then Mark:-2 elseif (a=c and b=d) or a=c or b=d then Mark:-2 el
     </qtest>
     <qtest>
       <testcase>2</testcase>
-      <description/>
+      <description>Reused A in part 2</description>
       <testinput>
         <name>a1A</name>
         <value>ta1A</value>
@@ -401,14 +531,14 @@ if (a=d and b=c) then Mark:-2 elseif (a=c and b=d) or a=c or b=d then Mark:-2 el
     </qtest>
     <qtest>
       <testcase>3</testcase>
-      <description/>
+      <description>Zero matrix in part 1 and nonzero product in part 2</description>
       <testinput>
         <name>a1A</name>
         <value>ta1A</value>
       </testinput>
       <testinput>
         <name>a1B</name>
-        <value>matrix([0,0],[0,0])</value>
+        <value>zmatrix</value>
       </testinput>
       <testinput>
         <name>a2A</name>
@@ -416,7 +546,7 @@ if (a=d and b=c) then Mark:-2 elseif (a=c and b=d) or a=c or b=d then Mark:-2 el
       </testinput>
       <testinput>
         <name>a2B</name>
-        <value>matrix([1,0],[0,1])</value>
+        <value>imatrix</value>
       </testinput>
       <expected>
         <name>prt1</name>
@@ -429,38 +559,6 @@ if (a=d and b=c) then Mark:-2 elseif (a=c and b=d) or a=c or b=d then Mark:-2 el
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.1000000</expectedpenalty>
         <expectedanswernote>prt2-2-T</expectedanswernote>
-      </expected>
-    </qtest>
-    <qtest>
-      <testcase>4</testcase>
-      <description/>
-      <testinput>
-        <name>a1A</name>
-        <value>ta1A</value>
-      </testinput>
-      <testinput>
-        <name>a1B</name>
-        <value>ta1B</value>
-      </testinput>
-      <testinput>
-        <name>a2A</name>
-        <value>ta2A</value>
-      </testinput>
-      <testinput>
-        <name>a2B</name>
-        <value>ta2B</value>
-      </testinput>
-      <expected>
-        <name>prt1</name>
-        <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-1-T</expectedanswernote>
-      </expected>
-      <expected>
-        <name>prt2</name>
-        <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt2-1-T</expectedanswernote>
       </expected>
     </qtest>
   </question>

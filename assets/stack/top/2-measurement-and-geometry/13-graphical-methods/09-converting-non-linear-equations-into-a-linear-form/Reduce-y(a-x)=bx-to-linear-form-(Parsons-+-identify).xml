@@ -18,23 +18,79 @@
 <div>intercept \( c = \) [[input:ansI]] [[validation:ansI]] [[feedback:prtI]]</div>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>Starting from \(y(a-x)=bx\), divide both sides by \(xy\):</p>
-\[
-\begin{align*}
-\frac{a-x}{x} &= \frac{b}{y}\\
-\frac{a}{x}-1 &= \frac{b}{y}\\
-\frac{1}{y} &= \frac{a}{b}\cdot\frac{1}{x}-\frac{1}{b}.
-\end{align*}
-\]
-<p>Comparing with \(Y=mX+c\): \[ X=\frac{1}{x},\quad Y=\frac{1}{y},\quad m=\frac{a}{b},\quad c=-\frac{1}{b}. \]</p>
-<p>So a graph of \(\dfrac1y\) against \(\dfrac1x\) is a straight line with gradient \(\dfrac{a}{b}\) and intercept \(-\dfrac{1}{b}\).</p>]]></text>
+      <text><![CDATA[<h3>Worked solution</h3>
+<p><strong>The aim.</strong> To write the relation as \(Y = mX + c\), we need \(Y\) and \(X\) to contain only the variables \(y\) and \(x\), and the gradient \(m\) and intercept \(c\) to contain only the constants \(a\) and \(b\). In \(y(a - x) = bx\) the two variables are tangled together, so the first job is to separate them.</p>
+
+<h4>(a) Reducing to linear form</h4>
+<p><strong>Step 1: start with the given relation.</strong></p>
+\[ y(a - x) = bx. \]
+<p><strong>Step 2: divide both sides by \(xy\).</strong> This is the key step. Dividing by \(y\) clears \(y\) from the left-hand side, and dividing by \(x\) clears \(x\) from the right-hand side, so each side now contains only one of the variables:</p>
+\[ \frac{y(a - x)}{xy} = \frac{bx}{xy} \quad\Longrightarrow\quad \frac{a - x}{x} = \frac{b}{y}. \]
+<p><strong>Step 3: split the fraction on the left.</strong> Each term on top is divided by \(x\), and \(\dfrac{x}{x} = 1\):</p>
+\[ \frac{a}{x} - \frac{x}{x} = \frac{b}{y} \quad\Longrightarrow\quad \frac{a}{x} - 1 = \frac{b}{y}. \]
+<p><strong>Step 4: divide both sides by \(b\)</strong>, so that \(\dfrac{1}{y}\) stands alone on one side:</p>
+\[ \frac{1}{y} = \frac{1}{b}\left(\frac{a}{x} - 1\right). \]
+<p><strong>Step 5: expand the bracket</strong> and write it in the order \(Y = mX + c\):</p>
+\[ \frac{1}{y} = \frac{a}{b}\cdot\frac{1}{x} - \frac{1}{b}. \]
+
+
+<h4>(b) Identifying each part</h4>
+<p><strong>Comparing \(Y = mX + c\)</strong> and matching each part we have:</p>
+\[ \underbrace{\frac{1}{y}}_{Y} = \underbrace{\frac{a}{b}}_{m}\cdot\underbrace{\frac{1}{x}}_{X} + \underbrace{\left(-\frac{1}{b}\right)}_{c}. \]
+<p>So a graph of \(\dfrac{1}{y}\) against \(\dfrac{1}{x}\) is a straight line with gradient \(\dfrac{a}{b}\) and intercept \(-\dfrac{1}{b}\).</p>
+
+<div style="text-align:center;">
+<div style="display:inline-block;vertical-align:top;margin:4px;" role="img" aria-label="Example: y plotted against x gives a curve.">
+<p style="margin:0;"><strong>Before:</strong> \(y\) against \(x\) (curved)</p>
+[[jsxgraph width="300px" height="270px"]]
+(function() {
+  var A = 4, B = 2;
+  function f(x) { return B*x/(A - x); }
+  var b = JXG.JSXGraph.initBoard(divid, {boundingbox:[-0.4, 9, 3.6, -1], axis:true, grid:false, keepaspectratio:false,
+      showCopyright:false, showNavigation:false, pan:{enabled:false}, zoom:{enabled:false}});
+  b.create('functiongraph', [f, 0, 3.25], {strokeColor:'#c62828', strokeWidth:2.5, highlight:false});
+  var xs = [0.5, 1, 1.5, 2, 2.5, 3];
+  for (var i = 0; i < xs.length; i++) {
+    b.create('point', [xs[i], f(xs[i])], {name:'', size:2, color:'#000000', fixed:true, highlight:false, showInfobox:false});
+  }
+  b.create('text', [3.5, 0, 'x'], {anchorX:'right', anchorY:'bottom', fixed:true, fontSize:13, highlight:false});
+  b.create('text', [0.06, 9, 'y'], {anchorY:'top', fixed:true, fontSize:13, highlight:false});
+})();
+[[/jsxgraph]]
+</div>
+<div style="display:inline-block;vertical-align:top;margin:4px;" role="img" aria-label="The same points with 1/y plotted against 1/x lie on a straight line with a negative intercept.">
+<p style="margin:0;"><strong>After:</strong> \(\frac{1}{y}\) against \(\frac{1}{x}\) (straight line)</p>
+[[jsxgraph width="300px" height="270px"]]
+(function() {
+  var A = 4, B = 2, m = A/B, c = -1/B;
+  var b = JXG.JSXGraph.initBoard(divid, {boundingbox:[-0.3, 4.2, 2.3, -1], axis:true, grid:false, keepaspectratio:false,
+      showCopyright:false, showNavigation:false, pan:{enabled:false}, zoom:{enabled:false}});
+  b.create('functiongraph', [function(u) { return m*u + c; }, -0.3, 2.3], {strokeColor:'#1565c0', strokeWidth:2.5, highlight:false});
+  var xs = [0.5, 1, 1.5, 2, 2.5, 3];
+  for (var i = 0; i < xs.length; i++) {
+    var y = B*xs[i]/(A - xs[i]);
+    b.create('point', [1/xs[i], 1/y], {name:'', size:2, color:'#000000', fixed:true, highlight:false, showInfobox:false});
+  }
+  b.create('point', [0, c], {name:'c = −1/b', size:3, color:'#2e7d32', fixed:true, highlight:false, showInfobox:false,
+      label:{offset:[8, -4], fontSize:11, color:'#2e7d32'}});
+  b.create('text', [2.25, 0, '1/x'], {anchorX:'right', anchorY:'bottom', fixed:true, fontSize:12, highlight:false});
+  b.create('text', [0.05, 4.2, '1/y'], {anchorY:'top', fixed:true, fontSize:12, highlight:false});
+})();
+[[/jsxgraph]]
+</div>
+<p style="font-size:0.9em;margin-top:2px;">Example values used in these graphs: \(a = 4\), \(b = 2\), so the line has gradient \(\frac{a}{b} = 2\) and intercept \(-\frac{1}{b} = -\frac{1}{2}\).</p>
+</div>
+
+<p><strong>Using the line to find \(a\) and \(b\).</strong> If you have the straight-line graph, read off \(m\) and \(c\), then work backwards: from \(c = -\dfrac{1}{b}\) you get \(b = -\dfrac{1}{c}\), and from \(m = \dfrac{a}{b}\) you get \(a = mb\). With the example above, \(c = -\frac{1}{2}\) gives \(b = 2\), and \(m = 2\) gives \(a = 2 \times 2 = 4\).</p>
+
+<p><strong>Check.</strong> Multiply the linear form back out. Multiplying \(\dfrac{1}{y} = \dfrac{a}{bx} - \dfrac{1}{b}\) by \(bxy\) gives \(bx = ay - xy = y(a - x)\), which is the original relation. </p>]]></text>
     </generalfeedback>
     <defaultgrade>5</defaultgrade>
     <penalty>0.3333333</penalty>
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
-      <text>2026063000</text>
+      <text>2026111800</text>
     </stackversion>
     <questionvariables>
       <text><![CDATA[stack_include_contrib("prooflib.mac");
@@ -44,7 +100,7 @@ proof_steps : [
  ["split",    "Split the left-hand side:  \\(\\dfrac{a}{x}-1=\\dfrac{b}{y}\\)."],
  ["divb",     "Divide both sides by \\(b\\):  \\(\\dfrac{1}{b}\\left(\\dfrac{a}{x}-1\\right)=\\dfrac{1}{y}\\)."],
  ["linear",   "Write in straight-line form:  \\(\\dfrac{1}{y}=\\dfrac{a}{b}\\cdot\\dfrac{1}{x}-\\dfrac{1}{b}\\)."],
- ["identify", "Compare with \\(Y=mX+c\\):  \\(Y=\\dfrac{1}{y},\\ X=\\dfrac{1}{x}\\), gradient \\(\\dfrac{a}{b}\\), intercept \\(-\\dfrac{1}{b}\\)."]
+ ["identify", "Compare with \\(Y=mX+c\\)."]
 ];
 proof_steps : random_permutation(proof_steps);
 ta : proof("start","divxy","split","divb","linear","identify");
@@ -84,6 +140,8 @@ Iopts : [[-1/b, true, "-1/b"], [1/b, false, "1/b"], [a/b, false, "a/b"], [-1/a, 
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
@@ -351,6 +409,16 @@ Iopts : [[-1/b, true, "-1/b"], [1/b, false, "1/b"], [a/b, false, "a/b"], [-1/a, 
     <deployedseed>15004</deployedseed>
     <deployedseed>15005</deployedseed>
     <deployedseed>15006</deployedseed>
+    <deployedseed>1</deployedseed>
+    <deployedseed>2</deployedseed>
+    <deployedseed>3</deployedseed>
+    <deployedseed>4</deployedseed>
+    <deployedseed>5</deployedseed>
+    <deployedseed>6</deployedseed>
+    <deployedseed>7</deployedseed>
+    <deployedseed>8</deployedseed>
+    <deployedseed>9</deployedseed>
+    <deployedseed>10</deployedseed>
     <qtest>
       <testcase>1</testcase>
       <description>All correct</description>
