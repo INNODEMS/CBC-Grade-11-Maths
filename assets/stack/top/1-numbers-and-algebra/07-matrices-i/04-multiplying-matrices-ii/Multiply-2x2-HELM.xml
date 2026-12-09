@@ -2,70 +2,88 @@
 <quiz>
   <question type="stack">
     <name>
-      <text>Multiply 2x2 HELM</text>
+      <text>Evaluating the product of two 2x2 matrices</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p class="HELM_exercise">Exercise</p>
-<p>If \(A = {@matrixa@},\) \(B = {@matrixb@}\), find \(AB\)</p>
-<div>\(AB=\) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]] </div>]]></text>
+      <text><![CDATA[<p>If \(A = {@matrixa@}\) and \(B = {@matrixb@}\), find \(AB\):</p>
+<div style="padding: 0.5em;">\(AB = \) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</div>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>
-\[A = {@AA@}, \qquad B = {@BB@}\]</p><p>Then:</p><p>\[AB = {@AB@} = {@ABs@}\]
-</p><p><br></p>]]></text>
+      <text><![CDATA[<p><b>Worked Solution:</b></p>
+<p>Both \(A\) and \(B\) are \(2 \times 2\) matrices, so the product \(AB\) is defined and has size \(2 \times 2\).</p>
+<p>Multiply each row of \(A\) by each column of \(B\) and sum the products:</p>
+\[
+\begin{aligned}
+AB &= {@matrixa@}{@matrixb@} \\[6pt]
+   &= {@AB_steps_tex@} \\[6pt]
+   &= \boxed{{@ta1@}}
+\end{aligned}
+\]]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
-    <penalty>0</penalty>
+    <penalty>0.1</penalty>
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
       <text>2026010500</text>
     </stackversion>
     <questionvariables>
-      <text><![CDATA[matrixa: matrix([rand_with_step(-5,5,1),rand_with_step(-5,5,1)],[rand_with_step(-5,5,1),rand_with_step(-5,5,1)]);
-matrixa: ev(matrixa,simp);
-matrixb: matrix([rand_with_step(-5,5,1),rand_with_step(-5,5,1)],[rand_with_step(-5,5,1),rand_with_step(-5,5,1)]);
-matrixb: ev(matrixb,simp);
-matrixc: matrix([rand_with_step(-5,5,1),rand_with_step(-5,5,1)],[rand_with_step(-5,5,1),rand_with_step(-5,5,1)]);
-matrixc: ev(matrixc,simp);
+      <text><![CDATA[nz : [-5, -4, -3, -2, -1, 1, 2, 3, 4, 5];
 
-ta1: ev(matrixa.matrixb,simp);
-ta2: ev(matrixa.matrixc,simp);
-ta3: ev((matrixa+matrixb).matrixc,simp);
-ta4: ev(matrixa.matrixc+matrixb.matrixc,simp);
-ta5: ev(2*matrixa-3*matrixc,simp);
+/* Enforce a12 # a21 so A is non-symmetric */
+a11 : rand(nz);
+a12 : rand(nz);
+a21 : rand(delete(a12, nz));
+a22 : rand(nz);
 
-/* what follows is only for general feedback */
+b11 : rand(nz);
+b12 : rand(nz);
+/* Ensure b21 # b12 and (AB)11 is distinct from (BA)11, (BA)11 - 7, and (A^T B)11 - 7 */
+b21 : rand(sublist(delete(b12, nz), lambda([x],
+  not is(a12*x = b12*a21) and
+  not is(a12*x = b12*a21 - 7) and
+  not is((a12 - a21)*x = -7)
+)));
+/* Ensure AB is non-symmetric and (AB)^T is distinct from BA and A^T B */
+b22 : rand(sublist(nz, lambda([x],
+  not is(a12*x = a21*b11 + a22*b21 - a11*b12) and
+  not is((a21 - a12)*x = a11*(b12 - b21)) and
+  not is(a12*x = a12*b11 + a22*b21 - a11*b12)
+)));
 
-AA: ev(matrixa,simp);
-BB: ev(matrixb,simp);
-CC: ev(matrixc,simp);
-AAT: ev(transpose(matrixa),simp);
-BBT: ev(transpose(matrixb),simp);
-CCT: ev(transpose(matrixc),simp);
+matrixa : matrix([a11, a12], [a21, a22]);
+matrixb : matrix([b11, b12], [b21, b22]);
 
-AB: zeromatrix (first(matrix_size(AA)), first(matrix_size(BBT)));
-SS: for a:1 thru first(matrix_size(AA)) do for b:1 thru first(matrix_size(BBT)) do AB[ev(a,simp),ev(b,simp)]:apply("+",zip_with("*",AA[ev(a,simp)],BBT[ev(b,simp)]));
-ABs: ev(AB,simp);
+ta1 : matrixa . matrixb;
 
-AC: zeromatrix(first(matrix_size(AA)), first(matrix_size(CCT)));
-SS: for a:1 thru first(matrix_size(AA)) do for c:1 thru first(matrix_size(CCT)) do AC[ev(a,simp),ev(c,simp)]:apply("+",zip_with("*",AA[ev(a,simp)],CCT[ev(c,simp)]));
-ACs: ev(AC,simp);
+/* Pre-evaluated distractors for PRT nodes and qtests */
+w_ba : matrixb . matrixa;
+w_hadamard : matrix([a11*b11, a12*b12], [a21*b21, a22*b22]);
+w_colA : transpose(matrixa) . matrixb;
+w_trans : transpose(ta1);
+w_err : ta1 + matrix([7, 0], [0, 0]);
 
-BC: zeromatrix(first(matrix_size(BB)), first(matrix_size(CCT)));
-SS: for b:1 thru first(matrix_size(BB)) do for c:1 thru first(matrix_size(CCT)) do BC[ev(b,simp),ev(c,simp)]:apply("+",zip_with("*",BB[ev(b,simp)],CCT[ev(c,simp)]));
-BCs: ev(BC,simp);]]></text>
+/* Bracket-style intermediate step string for Worked Solution */
+fmt_pair(x, y) := if is(x < 0) then sconcat("(", x, ")(", y, ")") else sconcat(x, "(", y, ")");
+mul_cell(M1, M2, i, j) := sconcat(fmt_pair(M1[i,1], M2[1,j]), " + ", fmt_pair(M1[i,2], M2[2,j]));
+AB_steps_tex : sconcat(
+  "\\begin{bmatrix} ",
+  mul_cell(matrixa, matrixb, 1, 1), " & ", mul_cell(matrixa, matrixb, 1, 2), " \\\\ ",
+  mul_cell(matrixa, matrixb, 2, 1), " & ", mul_cell(matrixa, matrixb, 2, 2),
+  " \\end{bmatrix}"
+);]]></text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
-    <questionnote format="moodle_auto_format">
-      <text>\(A = {@matrixa@}, B = {@matrixb@}\)</text>
+    <questionnote format="html">
+      <text>\(A = {@matrixa@},\ B = {@matrixb@},\ AB = {@ta1@}\)</text>
     </questionnote>
-    <questiondescription format="moodle_auto_format">
-      <text/>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="concept">Multiplying Matrices II (Product of Two 2x2 Matrices)</p>
+<p id="description">Grade 11 CBE: Computing the product AB of two 2x2 integer matrices using row-by-column dot products.</p>]]></text>
     </questiondescription>
-    <questionsimplify>0</questionsimplify>
+    <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
     <assumereal>0</assumereal>
     <prtcorrect format="html">
@@ -86,12 +104,14 @@ BCs: ev(BC,simp);]]></text>
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
       <type>matrix</type>
       <tans>ta1</tans>
-      <boxsize>1</boxsize>
+      <boxsize>4</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -107,7 +127,7 @@ BCs: ev(BC,simp);]]></text>
     </input>
     <prt>
       <name>prt1</name>
-      <value>0.2000000</value>
+      <value>1.0000000</value>
       <autosimplify>1</autosimplify>
       <feedbackstyle>1</feedbackstyle>
       <feedbackvariables>
@@ -115,27 +135,127 @@ BCs: ev(BC,simp);]]></text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
-        <answertest>CasEqual</answertest>
+        <description>Exact match with AB</description>
+        <answertest>AlgEquiv</answertest>
         <sans>ans1</sans>
         <tans>ta1</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
-        <truepenalty/>
+        <truepenalty>0</truepenalty>
         <truenextnode>-1</truenextnode>
-        <trueanswernote>prt1-1-T</trueanswernote>
+        <trueanswernote>prt1-0-T</trueanswernote>
         <truefeedback format="html">
           <text/>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
-        <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
+        <falsepenalty>0</falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Check if student computed BA instead of AB</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>w_ba</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty>0.1</truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You calculated \(BA\) instead of \(AB\). Matrix multiplication is not commutative (\(AB \neq BA\)), so multiply the rows of \(A\) by the columns of \(B\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty>0</falsepenalty>
+        <falsenextnode>2</falsenextnode>
         <falseanswernote>prt1-1-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Check if student multiplied corresponding entries directly</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>w_hadamard</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty>0.1</truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Matrix multiplication is not performed by multiplying corresponding entries directly. Find each entry in row \(i\) and column \(j\) by taking the dot product of row \(i\) of \(A\) and column \(j\) of \(B\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty>0</falsepenalty>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>Check if student multiplied down columns of A instead of across rows</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>w_colA</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty>0.1</truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>It looks like you multiplied down the columns of \(A\) instead of across the rows of \(A\). Multiply each <strong>row</strong> of \(A\) by each <strong>column</strong> of \(B\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty>0</falsepenalty>
+        <falsenextnode>4</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description>Check if student entered the transpose of AB</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>w_trans</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty>0.1</truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your matrix is the transpose of \(AB\). Place the dot product of row \(i\) of \(A\) and column \(j\) of \(B\) in row \(i\) and column \(j\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty>0.1</falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Check your row-by-column dot products. Each entry in row \(i\) and column \(j\) of \(AB\) is found by multiplying row \(i\) of \(A\) by column \(j\) of \(B\) and summing the products.</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -158,9 +278,88 @@ BCs: ev(BC,simp);]]></text>
     <deployedseed>1966106599</deployedseed>
     <deployedseed>1211628417</deployedseed>
     <deployedseed>239342529</deployedseed>
+    <deployedseed>1001</deployedseed>
+    <deployedseed>2002</deployedseed>
+    <deployedseed>3003</deployedseed>
+    <deployedseed>4004</deployedseed>
+    <deployedseed>5005</deployedseed>
+    <deployedseed>6006</deployedseed>
+    <deployedseed>1930028928</deployedseed>
+    <deployedseed>878777789</deployedseed>
+    <deployedseed>1606572180</deployedseed>
+    <deployedseed>709106173</deployedseed>
+    <deployedseed>443661212</deployedseed>
+    <deployedseed>277719303</deployedseed>
+    <deployedseed>1727484294</deployedseed>
+    <deployedseed>820819147</deployedseed>
+    <deployedseed>1915589850</deployedseed>
+    <deployedseed>626063885</deployedseed>
+    <deployedseed>525347939</deployedseed>
+    <deployedseed>763769268</deployedseed>
+    <deployedseed>1746396407</deployedseed>
+    <deployedseed>1398244300</deployedseed>
+    <deployedseed>1223824229</deployedseed>
+    <deployedseed>1615416319</deployedseed>
+    <deployedseed>1134764525</deployedseed>
+    <deployedseed>275298934</deployedseed>
+    <deployedseed>1319172638</deployedseed>
+    <deployedseed>1180954421</deployedseed>
+    <deployedseed>1013100934</deployedseed>
+    <deployedseed>1272805490</deployedseed>
+    <deployedseed>1474559888</deployedseed>
+    <deployedseed>1518355651</deployedseed>
+    <deployedseed>1462163930</deployedseed>
+    <deployedseed>462674916</deployedseed>
+    <deployedseed>2033864564</deployedseed>
+    <deployedseed>1467876535</deployedseed>
+    <deployedseed>467884012</deployedseed>
+    <deployedseed>1609978246</deployedseed>
+    <deployedseed>381175826</deployedseed>
+    <deployedseed>1003172798</deployedseed>
+    <deployedseed>771923906</deployedseed>
+    <deployedseed>973360241</deployedseed>
+    <deployedseed>1411926617</deployedseed>
+    <deployedseed>1393963612</deployedseed>
+    <deployedseed>864231868</deployedseed>
+    <deployedseed>223427880</deployedseed>
+    <deployedseed>1152817281</deployedseed>
+    <deployedseed>436962236</deployedseed>
+    <deployedseed>1755577676</deployedseed>
+    <deployedseed>535577238</deployedseed>
+    <deployedseed>1186981736</deployedseed>
+    <deployedseed>370127249</deployedseed>
+    <deployedseed>1549741308</deployedseed>
+    <deployedseed>1879093725</deployedseed>
+    <deployedseed>1800029124</deployedseed>
+    <deployedseed>1317327863</deployedseed>
+    <deployedseed>1129878826</deployedseed>
+    <deployedseed>1888270148</deployedseed>
+    <deployedseed>2081071010</deployedseed>
+    <deployedseed>170825057</deployedseed>
+    <deployedseed>454800198</deployedseed>
+    <deployedseed>282518565</deployedseed>
+    <deployedseed>574071576</deployedseed>
+    <deployedseed>1300636380</deployedseed>
+    <deployedseed>689406486</deployedseed>
+    <deployedseed>1133577527</deployedseed>
+    <deployedseed>814564255</deployedseed>
+    <deployedseed>959935355</deployedseed>
+    <deployedseed>287899774</deployedseed>
+    <deployedseed>1162682473</deployedseed>
+    <deployedseed>1349791334</deployedseed>
+    <deployedseed>212968111</deployedseed>
+    <deployedseed>193891249</deployedseed>
+    <deployedseed>833667692</deployedseed>
+    <deployedseed>15190081</deployedseed>
+    <deployedseed>1626630965</deployedseed>
+    <deployedseed>926150261</deployedseed>
+    <deployedseed>30694345</deployedseed>
+    <deployedseed>2022004393</deployedseed>
+    <deployedseed>1058333755</deployedseed>
+    <deployedseed>1436539576</deployedseed>
     <qtest>
       <testcase>1</testcase>
-      <description/>
+      <description>Correct 2x2 product AB</description>
       <testinput>
         <name>ans1</name>
         <value>ta1</value>
@@ -168,36 +367,78 @@ BCs: ev(BC,simp);]]></text>
       <expected>
         <name>prt1</name>
         <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty/>
-        <expectedanswernote>prt1-1-T</expectedanswernote>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-0-T</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
       <testcase>2</testcase>
-      <description/>
+      <description>Reversed order BA</description>
       <testinput>
         <name>ans1</name>
-        <value>ev(transpose(matrixa),simp)</value>
+        <value>w_ba</value>
       </testinput>
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-1-F</expectedanswernote>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
       <testcase>3</testcase>
-      <description/>
+      <description>Entrywise (Hadamard) multiplication</description>
       <testinput>
         <name>ans1</name>
-        <value>ev(transpose(ta1),simp)</value>
+        <value>w_hadamard</value>
       </testinput>
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-1-F</expectedanswernote>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description>Multiplied columns of A instead of rows (A^T B)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>w_colA</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-3-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>5</testcase>
+      <description>Transposed product (AB)^T</description>
+      <testinput>
+        <name>ans1</name>
+        <value>w_trans</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-4-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>6</testcase>
+      <description>Arithmetic error in entry</description>
+      <testinput>
+        <name>ans1</name>
+        <value>w_err</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-4-F</expectedanswernote>
       </expected>
     </qtest>
   </question>

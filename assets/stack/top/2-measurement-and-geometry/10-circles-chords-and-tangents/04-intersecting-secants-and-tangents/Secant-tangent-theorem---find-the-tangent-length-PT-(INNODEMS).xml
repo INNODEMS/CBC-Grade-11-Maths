@@ -7,6 +7,7 @@
     <questiontext format="html">
       <text><![CDATA[<p>From an external point \(P\), a secant and a tangent are drawn to a circle. The secant meets the circle at \(A\) and \(B\), with \( PA = {@PA@} \) cm and \( AB = {@AB@} \) cm. The tangent touches the circle at \(T\). Find the length of the tangent \(PT\).</p>
 
+<div style="text-align:center;" role="img" aria-label="A circle with an external point P on the right. A secant from P meets the circle first at A and then at B, with PA = {#PA#} cm and AB = {#AB#} cm. A tangent from P touches the circle at T; its length is marked with a question mark.">
 [[jsxgraph width="480px" height="430px"]]
 var PA = {#PA#}, PB = {#PB#}, PT = {#ta_pt#};
 
@@ -43,21 +44,32 @@ var B = board.create('point', Bp, {name: 'B', size: 2, fixed: true, fillColor: '
 var T = board.create('point', Tp, {name: 'T', size: 2, fixed: true, fillColor: '#333', strokeColor: '#333', label: {offset: [-4, -12], anchorX: 'right', anchorY: 'top'}});
 var P = board.create('point', Pp, {name: 'P', size: 2, fixed: true, fillColor: '#333', strokeColor: '#333', label: {offset: [10, 0], anchorX: 'left', anchorY: 'middle'}});
 
-function lbl(p1, p2, dy, txt) {
-    board.create('text', [(p1[0] + p2[0]) / 2, (p1[1] + p2[1]) / 2 + dy, txt],
-        {anchorX: 'middle', anchorY: 'middle', fontSize: 13, fixed: true, cssStyle: 'color:#333'});
+// Label at the midpoint of p1-p2, pushed off the line along its normal: above it when
+// side > 0, below when side < 0. The push scales with the circle, so it clears the line
+// on every variant; the white backing keeps it legible where it meets the circle.
+function lbl(p1, p2, side, txt) {
+    var dx = p2[0] - p1[0], dy = p2[1] - p1[1], L = Math.hypot(dx, dy) || 1;
+    var nx = -dy / L, ny = dx / L;
+    if (ny * side < 0) { nx = -nx; ny = -ny; }
+    var k = 0.1 * rr;
+    board.create('text', [(p1[0] + p2[0]) / 2 + k * nx, (p1[1] + p2[1]) / 2 + k * ny, txt],
+        {anchorX: 'middle', anchorY: 'middle', fontSize: 13, fixed: true, highlight: false,
+         cssStyle: 'color:#333;background-color:#fff;padding:0 2px;border-radius:3px;white-space:nowrap;'});
 }
 lbl(Pp, Ap,  0.8, PA + ' cm');
 lbl(Ap, Bp,  0.8, PB - PA + ' cm');
 lbl(Pp, Tp, -0.8, '? cm');
 [[/jsxgraph]]
+</div>
 
 <div>\( PT = \) [[input:ans1]]\(\text{ cm}\) [[validation:ans1]] [[feedback:prt1]]</div>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>First find the whole distance along the secant from \(P\):</p>
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>The <strong>Tangent-Secant Theorem</strong> says that the square of the tangent length from \(P\) equals the external segment times the <em>whole</em> secant, \(PT^2 = PA\cdot PB\). It uses \(PB\), measured from \(P\), not the chord \(AB\).</p>
+<p>First find the whole distance along the secant from \(P\):</p>
 \[ PB = PA + AB = {@PA@} + {@AB@} = {@PB@}\text{ cm}. \]
-<p>By the <strong>secant-tangent theorem</strong>, the tangent length satisfies \( PT^2 = PA\cdot PB \), so</p>
+<p>Then apply the theorem and take the square root, since the theorem gives \(PT^2\), not \(PT\):</p>
 \[ PT^2 = {@PA@}\times{@PB@} = {@PA*PB@} \quad\Rightarrow\quad PT = \sqrt{{@PA*PB@}} = {@ta_pt@}\text{ cm}. \]]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
@@ -65,7 +77,7 @@ lbl(Pp, Tp, -0.8, '? cm');
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
-      <text>2025010100</text>
+      <text>2026063000</text>
     </stackversion>
     <questionvariables>
       <text><![CDATA[/* Randomise (PA, AB); PB = PA + AB. PT = sqrt(PA*PB) is a whole number exactly
@@ -91,20 +103,20 @@ wrong_useAB_raw : PA*AB;        /* used AB and forgot the square root */]]></tex
     <questionnote format="moodle_auto_format">
       <text>\( PA={@PA@},\ AB={@AB@};\ PB={@PB@},\ PT={@ta_pt@} \) cm</text>
     </questionnote>
-    <questiondescription format="moodle_auto_format">
-      <text/>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Daniel Murunga</p><p id="concept"></p><p id="reviewer"></p><p id="reviewer"></p><p id="description">Given the external segment PA and the chord AB of a secant from an external point P, the student uses the Tangent-Secant Theorem to find the length of the tangent PT.</p>]]></text>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
     <assumereal>0</assumereal>
     <prtcorrect format="html">
-      <text>Correct answer, well done.</text>
+      <text><![CDATA[[[commonstring key="symbolicprtcorrectfeedback"/]] [[commonstring key="defaultprtcorrectfeedback"/]]]]></text>
     </prtcorrect>
     <prtpartiallycorrect format="html">
-      <text>Your answer is partially correct.</text>
+      <text><![CDATA[[[commonstring key="symbolicprtpartiallycorrectfeedback"/]] [[commonstring key="defaultprtpartiallycorrectfeedback"/]]]]></text>
     </prtpartiallycorrect>
     <prtincorrect format="html">
-      <text>Incorrect answer.</text>
+      <text><![CDATA[[[commonstring key="symbolicprtincorrectfeedback"/]] [[commonstring key="defaultprtincorrectfeedback"/]]]]></text>
     </prtincorrect>
     <decimals>.</decimals>
     <scientificnotation>*10</scientificnotation>
@@ -115,6 +127,8 @@ wrong_useAB_raw : PA*AB;        /* used AB and forgot the square root */]]></tex
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
@@ -239,18 +253,20 @@ wrong_useAB_raw : PA*AB;        /* used AB and forgot the square root */]]></tex
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt1-incorrect</falseanswernote>
         <falsefeedback format="html">
-          <text><![CDATA[<p>Use the secant-tangent theorem \(PT^2 = PA\cdot PB\), remembering that \(PB = PA + AB\). Then take the square root to find \(PT\). Have another go.</p>]]></text>
+          <text><![CDATA[<p>Use the Tangent-Secant Theorem \(PT^2 = PA\cdot PB\), remembering that \(PB = PA + AB\). Then take the square root to find \(PT\). Have another go.</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
-    <deployedseed>1001</deployedseed>
-    <deployedseed>2002</deployedseed>
-    <deployedseed>3003</deployedseed>
-    <deployedseed>4004</deployedseed>
-    <deployedseed>5005</deployedseed>
-    <deployedseed>6006</deployedseed>
-    <deployedseed>7007</deployedseed>
-    <deployedseed>8008</deployedseed>
+    <deployedseed>1</deployedseed>
+    <deployedseed>2</deployedseed>
+    <deployedseed>6</deployedseed>
+    <deployedseed>7</deployedseed>
+    <deployedseed>11</deployedseed>
+    <deployedseed>13</deployedseed>
+    <deployedseed>15</deployedseed>
+    <deployedseed>17</deployedseed>
+    <deployedseed>22</deployedseed>
+    <deployedseed>39</deployedseed>
     <qtest>
       <testcase>1</testcase>
       <description>Correct PT</description>
@@ -275,8 +291,8 @@ wrong_useAB_raw : PA*AB;        /* used AB and forgot the square root */]]></tex
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-nosqrt</expectedanswernote>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-nosqrt</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
@@ -289,8 +305,8 @@ wrong_useAB_raw : PA*AB;        /* used AB and forgot the square root */]]></tex
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-useABraw</expectedanswernote>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-useABraw</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
@@ -303,8 +319,8 @@ wrong_useAB_raw : PA*AB;        /* used AB and forgot the square root */]]></tex
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-useABsqrt</expectedanswernote>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-2-F | prt1-useABsqrt</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
@@ -317,8 +333,22 @@ wrong_useAB_raw : PA*AB;        /* used AB and forgot the square root */]]></tex
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-incorrect</expectedanswernote>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-2-F | prt1-incorrect</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>6</testcase>
+      <description>A letter typed in the number box (invalid)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>t</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
       </expected>
     </qtest>
   </question>

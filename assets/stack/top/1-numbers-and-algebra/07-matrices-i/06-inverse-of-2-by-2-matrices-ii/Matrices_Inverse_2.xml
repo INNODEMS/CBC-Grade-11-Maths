@@ -2,49 +2,75 @@
 <quiz>
   <question type="stack">
     <name>
-      <text>Matrices_Inverse_2</text>
+      <text>Identifying a non-invertible (singular) 2x2 matrix</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Let \({\bf A}\) be the matrix</p>
-<p> \[{\bf A}={@matrixa@}\]</p>
-<p>Find the inverse of \({\bf A}\), if it is invertible. If \({\bf A}\) is not invertible, return the two by two zero matrix.</p>
-<p> [[input:ans1]] [[validation:ans1]]</p>]]></text>
+      <text><![CDATA[<p>Let \(\mathbf{A}\) be the \(2 \times 2\) matrix:</p>
+\[\mathbf{A} = {@matrixa@}\]
+<p>Find the inverse \(\mathbf{A}^{-1}\), if \(\mathbf{A}\) is invertible. If \(\mathbf{A}\) is not invertible, enter the \(2 \times 2\) zero matrix.</p>
+<div style="padding: 0.5em;">\(\mathbf{A}^{-1} = \) [[input:ans1]] [[validation:ans1]] [[feedback:Result]]</div>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>The inverse of a 2 by 2 matrix \[{@matrixabcd@}\]</p>
-<p>is \[\frac{1}{ad-bc}{@matrixdbca@}\]</p>
-<p> If ad-bc = 0 the matrix cannot be inverted</p>
-<p>For matrix \({\bf A}\) = \({@matrixa@}\)</p>
-<p>\[ad-bc =({@matrixa[1,1]@}).({@matrixa[2,2]@}) -({@matrixa[1,2]@}).({@matrixa[2,1]@}) = ({@matrixa[1,1]*matrixa[2,2]@}) -({@matrixa[1,2]*matrixa[2,1]@}) = 0.\]</p>
-<p>Therefore matrix \({\bf A}\) is not invertible.</p>
-<p> </p>]]></text>
+      <text><![CDATA[<p><b>Worked Solution:</b></p>
+<p>The inverse of a \(2 \times 2\) matrix \(M = {@matrixabcd@}\) is given by:</p>
+\[M^{-1} = \frac{1}{\det(M)}{@matrixdbca@} = \frac{1}{(a)(d) - (b)(c)}{@matrixdbca@}.\]
+<p>If \(\det(M) = (a)(d) - (b)(c) = 0\), then \(\frac{1}{\det(M)}\) is undefined and the matrix is singular (not invertible).</p>
+<p>For \(\mathbf{A} = {@matrixa@}\), compute the determinant:</p>
+\[
+\begin{aligned}
+\det(\mathbf{A}) &= {@detA_step1@} \\[4pt]
+                 &= {@detA_step2@} = 0
+\end{aligned}
+\]
+<p>Since \(\det(\mathbf{A}) = 0\), matrix \(\mathbf{A}\) is <strong>not invertible</strong>. Returning the \(2 \times 2\) zero matrix gives:</p>
+\[\boxed{{@correctanswer@}}\]]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
-    <penalty>0</penalty>
+    <penalty>0.1</penalty>
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
-      <text/>
+      <text>2026010500</text>
     </stackversion>
     <questionvariables>
-      <text>matrixb:matrix([1,((-1)^rand(2))*(rand(9)+1)],[0,1]);
- matrixc:transpose(matrixb);
- matrixd:matrixc . matrixb;
- matrixa:matrix([matrixd[1,1],matrixd[1,2]],[matrixd[2,1],matrixd[2,1]*matrixd[1,2]/matrixd[1,1]]);
- correctanswer:zeromatrix(2,2);
- matrixabcd:matrix([a,b],[c,d]);
- matrixdbca:matrix([d,-b],[-c,a]);
- wronganswer1:matrixa;
- wronganswer2:matrix([matrixa[2,2],-matrixa[1,2]],[-matrixa[2,1],matrixa[1,1]]);</text>
+      <text><![CDATA[u_pool : [-5, -4, -3, -2, -1, 1, 2, 3, 4, 5];
+s_pool : [-4, -3, -2, -1, 1, 2, 3, 4];
+
+/* Construct non-trivial singular 2x2 matrix A = [[p*u, p*v], [q*u, q*v]] with det(A) = 0 */
+u : rand(u_pool);
+v : rand(delete(-u, delete(u, u_pool)));
+p : rand(s_pool);
+q : rand(delete(-p, delete(p, s_pool)));
+
+a11 : p*u;
+a12 : p*v;
+a21 : q*u;
+a22 : q*v;
+
+matrixa       : matrix([a11, a12], [a21, a22]);
+correctanswer : matrix([0, 0], [0, 0]);
+
+/* Pre-evaluated distractors for PRT nodes and qtests (strictly distinct across all seeds) */
+wronganswer1 : matrixa;
+wronganswer2 : matrix([a22, -a12], [-a21, a11]);
+wronganswer3 : matrix([1, 0], [0, 1]);
+
+/* Bracket-notation determinant LaTeX strings */
+detA_step1 : sconcat("(", a11, ")(", a22, ") - (", a12, ")(", a21, ")");
+detA_step2 : sconcat("(", a11*a22, ") - (", a12*a21, ")");
+
+matrixabcd : matrix([a, b], [c, d]);
+matrixdbca : matrix([d, -b], [-c, a]);]]></text>
     </questionvariables>
     <specificfeedback format="html">
-      <text><![CDATA[<p>[[feedback:Result]]</p>]]></text>
-    </specificfeedback>
-    <questionnote format="moodle_auto_format">
-      <text>\({\bf A}={@matrixa@}\)  is not invertible</text>
-    </questionnote>
-    <questiondescription format="moodle_auto_format">
       <text/>
+    </specificfeedback>
+    <questionnote format="html">
+      <text>\(\mathbf{A} = {@matrixa@}\) is singular (\(\det(\mathbf{A}) = 0\)), answer \(= {@correctanswer@}\)</text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="concept">Inverse of 2 by 2 Matrices II (Singular Matrices with Zero Determinant)</p>
+<p id="description">Grade 11 CBE: Determining that a 2x2 matrix A is singular (not invertible) because det(A) = ad - bc = 0 and returning the 2x2 zero matrix.</p>]]></text>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
@@ -67,23 +93,25 @@
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
       <type>matrix</type>
       <tans>correctanswer</tans>
-      <boxsize>20</boxsize>
+      <boxsize>5</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
-      <forbidwords>determinant, invert</forbidwords>
+      <forbidwords>determinant,invert,adjoint</forbidwords>
       <allowwords/>
       <forbidfloat>1</forbidfloat>
       <requirelowestterms>1</requirelowestterms>
       <checkanswertype>1</checkanswertype>
       <mustverify>1</mustverify>
-      <showvalidation>1</showvalidation>
+      <showvalidation>3</showvalidation>
       <options/>
     </input>
     <prt>
@@ -96,7 +124,7 @@
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
+        <description>Exact match with the 2x2 zero matrix</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans1</sans>
         <tans>correctanswer</tans>
@@ -106,22 +134,22 @@
         <truescore>1.0000000</truescore>
         <truepenalty>0</truepenalty>
         <truenextnode>-1</truenextnode>
-        <trueanswernote>Result-0-T </trueanswernote>
+        <trueanswernote>Result-0-T</trueanswernote>
         <truefeedback format="html">
-          <text/>
+          <text><![CDATA[<p>Correct—since \(\det(\mathbf{A}) = 0\), matrix \(\mathbf{A}\) is singular (not invertible).</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0.0000000</falsescore>
         <falsepenalty>0</falsepenalty>
         <falsenextnode>1</falsenextnode>
-        <falseanswernote>Result-0-F </falseanswernote>
+        <falseanswernote>Result-0-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
       </node>
       <node>
         <name>1</name>
-        <description/>
+        <description>Check if student re-entered A itself</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans1</sans>
         <tans>wronganswer1</tans>
@@ -129,11 +157,11 @@
         <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>0.0000000</truescore>
-        <truepenalty>0</truepenalty>
+        <truepenalty>0.1</truepenalty>
         <truenextnode>-1</truenextnode>
         <trueanswernote>Result-1-T</trueanswernote>
         <truefeedback format="html">
-          <text/>
+          <text><![CDATA[<p>You entered the original matrix \(\mathbf{A}\). First check its determinant: \(\det(\mathbf{A}) = {@detA_step1@} = 0\). Because the determinant is \(0\), \(\mathbf{A}\) has no inverse, so enter the \(2 \times 2\) zero matrix.</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0.0000000</falsescore>
@@ -146,7 +174,7 @@
       </node>
       <node>
         <name>2</name>
-        <description/>
+        <description>Check if student formed the adjugate matrix without checking det(A) = 0</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans1</sans>
         <tans>wronganswer2</tans>
@@ -154,19 +182,19 @@
         <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>0.0000000</truescore>
-        <truepenalty>0</truepenalty>
+        <truepenalty>0.1</truepenalty>
         <truenextnode>-1</truenextnode>
         <trueanswernote>Result-2-T</trueanswernote>
         <truefeedback format="html">
-          <text/>
+          <text><![CDATA[<p>You formed the adjugate matrix \({@matrixdbca@}\), but did not check \(\det(\mathbf{A}) = (a)(d) - (b)(c)\). Since \(\det(\mathbf{A}) = {@detA_step1@} = 0\), \(\mathbf{A}\) is not invertible; return the \(2 \times 2\) zero matrix.</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0.0000000</falsescore>
-        <falsepenalty>0</falsepenalty>
+        <falsepenalty>0.1</falsepenalty>
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>Result-2-F</falseanswernote>
         <falsefeedback format="html">
-          <text/>
+          <text><![CDATA[<p>Check the determinant first: \(\det(\mathbf{A}) = (a)(d) - (b)(c) = {@detA_step1@} = 0\). Whenever \(\det(\mathbf{A}) = 0\), the matrix cannot be inverted, so enter the \(2 \times 2\) zero matrix.</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -180,9 +208,75 @@
     <deployedseed>367826614</deployedseed>
     <deployedseed>1821481185</deployedseed>
     <deployedseed>1226423324</deployedseed>
+    <deployedseed>1001</deployedseed>
+    <deployedseed>2002</deployedseed>
+    <deployedseed>3003</deployedseed>
+    <deployedseed>4004</deployedseed>
+    <deployedseed>5005</deployedseed>
+    <deployedseed>6006</deployedseed>
+    <deployedseed>7007</deployedseed>
+    <deployedseed>8008</deployedseed>
+    <deployedseed>9009</deployedseed>
+    <deployedseed>10010</deployedseed>
+    <deployedseed>11011</deployedseed>
+    <deployedseed>12012</deployedseed>
+    <deployedseed>13013</deployedseed>
+    <deployedseed>14014</deployedseed>
+    <deployedseed>15015</deployedseed>
+    <deployedseed>1167994383</deployedseed>
+    <deployedseed>396190946</deployedseed>
+    <deployedseed>1426446525</deployedseed>
+    <deployedseed>1292479766</deployedseed>
+    <deployedseed>133073628</deployedseed>
+    <deployedseed>902168844</deployedseed>
+    <deployedseed>507048086</deployedseed>
+    <deployedseed>1301351479</deployedseed>
+    <deployedseed>866738694</deployedseed>
+    <deployedseed>1512541111</deployedseed>
+    <deployedseed>143025073</deployedseed>
+    <deployedseed>1233260956</deployedseed>
+    <deployedseed>644132550</deployedseed>
+    <deployedseed>1271542823</deployedseed>
+    <deployedseed>1004177612</deployedseed>
+    <deployedseed>1208013502</deployedseed>
+    <deployedseed>105532144</deployedseed>
+    <deployedseed>897408920</deployedseed>
+    <deployedseed>144113843</deployedseed>
+    <deployedseed>369221365</deployedseed>
+    <deployedseed>1926106943</deployedseed>
+    <deployedseed>778176369</deployedseed>
+    <deployedseed>1531599384</deployedseed>
+    <deployedseed>146155389</deployedseed>
+    <deployedseed>653723189</deployedseed>
+    <deployedseed>226610720</deployedseed>
+    <deployedseed>191708880</deployedseed>
+    <deployedseed>1053484902</deployedseed>
+    <deployedseed>911170395</deployedseed>
+    <deployedseed>438996675</deployedseed>
+    <deployedseed>1448116726</deployedseed>
+    <deployedseed>1170947220</deployedseed>
+    <deployedseed>1731788207</deployedseed>
+    <deployedseed>1268404925</deployedseed>
+    <deployedseed>691966016</deployedseed>
+    <deployedseed>662695791</deployedseed>
+    <deployedseed>478752076</deployedseed>
+    <deployedseed>277516550</deployedseed>
+    <deployedseed>1603554266</deployedseed>
+    <deployedseed>1544516426</deployedseed>
+    <deployedseed>1070994340</deployedseed>
+    <deployedseed>1190929502</deployedseed>
+    <deployedseed>1445726271</deployedseed>
+    <deployedseed>1673799093</deployedseed>
+    <deployedseed>839702840</deployedseed>
+    <deployedseed>1847109501</deployedseed>
+    <deployedseed>119949789</deployedseed>
+    <deployedseed>1831409373</deployedseed>
+    <deployedseed>1896129973</deployedseed>
+    <deployedseed>1673528642</deployedseed>
+    <deployedseed>2062472163</deployedseed>
     <qtest>
       <testcase>1</testcase>
-      <description/>
+      <description>Correct 2x2 zero matrix for non-invertible A</description>
       <testinput>
         <name>ans1</name>
         <value>correctanswer</value>
@@ -196,7 +290,7 @@
     </qtest>
     <qtest>
       <testcase>2</testcase>
-      <description/>
+      <description>Entered original matrix A</description>
       <testinput>
         <name>ans1</name>
         <value>wronganswer1</value>
@@ -204,13 +298,13 @@
       <expected>
         <name>Result</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedpenalty>0.1000000</expectedpenalty>
         <expectedanswernote>Result-1-T</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
       <testcase>3</testcase>
-      <description/>
+      <description>Entered adjugate matrix without checking det(A) = 0</description>
       <testinput>
         <name>ans1</name>
         <value>wronganswer2</value>
@@ -218,8 +312,22 @@
       <expected>
         <name>Result</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedpenalty>0.1000000</expectedpenalty>
         <expectedanswernote>Result-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description>Generic wrong matrix (2x2 identity matrix)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>wronganswer3</value>
+      </testinput>
+      <expected>
+        <name>Result</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>Result-2-F</expectedanswernote>
       </expected>
     </qtest>
   </question>

@@ -2,37 +2,59 @@
 <quiz>
   <question type="stack">
     <name>
-      <text>Matrices 2x2 Determinant HELM</text>
+      <text>Evaluating the determinant of an upper-triangular 2x2 matrix</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>A 2 by 2 matrix \[{\bf A} = {@amatrix@}.\] What is \(\det({\bf A})\)? <br /> [[input:ans1]] [[validation:ans1]]</p>]]></text>
+      <text><![CDATA[<p>Consider the upper-triangular \(2 \times 2\) matrix</p>
+\[M = {@amatrix@}.\]
+<p>Calculate \(\det(M)\). <em>(Enter your answer as a single integer, such as <code>135</code> or <code>-142</code>.)</em></p>
+<p>\(\det(M) =\) [[input:ans1]] [[validation:ans1]] [[feedback:Result]]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>The matrix \({\bf A}\) is \({@amatrix@}={@abcdmatrix@}\) <br /><br />The determinant is defined as \(ad-bc\). Therefore \(\det({\bf A})={@correctanswer@}\)</p>]]></text>
+      <text><![CDATA[<p><b>Worked Solution:</b></p>
+<p>For a \(2 \times 2\) matrix \(\begin{bmatrix} a & b \\ c & d \end{bmatrix}\), the determinant is \(\det\begin{bmatrix} a & b \\ c & d \end{bmatrix} = ad - bc\).</p>
+<p>For the upper-triangular matrix \(M = {@amatrix@}\), we have \(a = {@a11@}\), \(b = {@a12@}\), \(c = 0\), and \(d = {@a22@}\). Substituting these values gives:</p>
+\[
+\begin{aligned}
+\det(M) &= ({@a11@})({@a22@}) - ({@a12@})(0) \\[4pt]
+        &= {@prod1@} - 0 \\[4pt]
+        &= \boxed{{@correctanswer@}}.
+\end{aligned}
+\]]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0.1</penalty>
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
-      <text/>
+      <text>2026063000</text>
     </stackversion>
     <questionvariables>
-      <text>nia:rand(3)+2;
- nja:rand(3)+5;
- amatrix:matrix([nia-nja,nia-2*nja],[0,2*nia-2*nja]);
- abcdmatrix:matrix([a,b],[c,d]);
- correctanswer:determinant(amatrix);
- wrong1:amatrix[1,2]*amatrix[2,1]-amatrix[1,1]*amatrix[2,2];</text>
+      <text>/* 16 x 16 x 14 = 3,584 unique upper-triangular variants with strictly distinct distractors */
+nz_pool : [-8, -7, -6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 7, 8];
+
+a11 : rand(nz_pool);
+a22 : rand(nz_pool);
+a12 : rand(sublist(nz_pool, lambda([x], x # a22 and x # -a22)));
+a21 : 0;
+
+amatrix : matrix([a11, a12], [a21, a22]);
+prod1 : a11*a22;
+prod2 : a12*a21;
+correctanswer : prod1 - prod2;
+
+wrong1 : prod2 - prod1;
+wrong2 : a11*a12;</text>
     </questionvariables>
     <specificfeedback format="html">
-      <text><![CDATA[<p>[[feedback:Result]]</p>]]></text>
-    </specificfeedback>
-    <questionnote format="moodle_auto_format">
-      <text>\({\bf A} = {@amatrix@}, \det({\bf A})={@correctanswer@}\)</text>
-    </questionnote>
-    <questiondescription format="moodle_auto_format">
       <text/>
+    </specificfeedback>
+    <questionnote format="html">
+      <text>\(M = {@amatrix@},\ \det(M) = {@correctanswer@}\)</text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="concept">Determinants of Upper-Triangular 2x2 Matrices</p>
+<p id="description">Grade 11 CBE: Evaluating the determinant of an upper-triangular 2x2 matrix with randomized signed integer entries.</p>]]></text>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
@@ -55,12 +77,14 @@
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
       <type>algebraic</type>
       <tans>correctanswer</tans>
-      <boxsize>20</boxsize>
+      <boxsize>10</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -68,10 +92,10 @@
       <forbidwords>determinant</forbidwords>
       <allowwords/>
       <forbidfloat>1</forbidfloat>
-      <requirelowestterms>1</requirelowestterms>
+      <requirelowestterms>0</requirelowestterms>
       <checkanswertype>1</checkanswertype>
       <mustverify>1</mustverify>
-      <showvalidation>1</showvalidation>
+      <showvalidation>3</showvalidation>
       <options/>
     </input>
     <prt>
@@ -84,17 +108,17 @@
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
+        <description>Check exact determinant value</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans1</sans>
         <tans>correctanswer</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1.0000000</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
-        <trueanswernote>Result-0-T </trueanswernote>
+        <trueanswernote>Result-0-T</trueanswernote>
         <truefeedback format="html">
           <text/>
         </truefeedback>
@@ -102,45 +126,146 @@
         <falsescore>0.0000000</falsescore>
         <falsepenalty/>
         <falsenextnode>1</falsenextnode>
-        <falseanswernote>Result-0-F </falseanswernote>
+        <falseanswernote>Result-0-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
       </node>
       <node>
         <name>1</name>
-        <description/>
+        <description>Check reversed diagonal subtraction bc - ad</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans1</sans>
         <tans>wrong1</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>0.0000000</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
-        <trueanswernote>Result-1-T </trueanswernote>
+        <trueanswernote>Result-1-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>The determinant is \(a_{11}a_{22}-a_{12}a_{21}\). You appear to have calculated \(a_{12}a_{21}-a_{11}a_{22}\)</p>]]></text>
+          <text><![CDATA[<p>The determinant is \(ad - bc\). You subtracted in the reverse order: \(({@a12@})(0) - ({@a11@})({@a22@})\) instead of \(({@a11@})({@a22@}) - ({@a12@})(0)\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0.0000000</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>Result-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Check top-row multiplication misconception</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>wrong2</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.0000000</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>Result-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Multiply along the diagonals rather than across the top row: \(\det(M) = ({@a11@})({@a22@}) - ({@a12@})(0)\).</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0.0000000</falsescore>
         <falsepenalty/>
         <falsenextnode>-1</falsenextnode>
-        <falseanswernote>Result-1-F </falseanswernote>
+        <falseanswernote>Result-2-F</falseanswernote>
         <falsefeedback format="html">
-          <text/>
+          <text><![CDATA[<p>Use \(\det(M) = ad - bc = ({@a11@})({@a22@}) - ({@a12@})(0)\) and carefully check the signs of the main diagonal entries.</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
-    <deployedseed>1113104891</deployedseed>
-    <deployedseed>694332030</deployedseed>
-    <deployedseed>929766521</deployedseed>
-    <deployedseed>1155526316</deployedseed>
-    <deployedseed>1696158052</deployedseed>
+    <deployedseed>10203</deployedseed>
+    <deployedseed>20304</deployedseed>
+    <deployedseed>30405</deployedseed>
+    <deployedseed>40506</deployedseed>
+    <deployedseed>50607</deployedseed>
+    <deployedseed>60708</deployedseed>
+    <deployedseed>70809</deployedseed>
+    <deployedseed>80910</deployedseed>
+    <deployedseed>91011</deployedseed>
+    <deployedseed>11213</deployedseed>
+    <deployedseed>12314</deployedseed>
+    <deployedseed>13415</deployedseed>
+    <deployedseed>14516</deployedseed>
+    <deployedseed>15617</deployedseed>
+    <deployedseed>16718</deployedseed>
+    <deployedseed>17819</deployedseed>
+    <deployedseed>18920</deployedseed>
+    <deployedseed>19021</deployedseed>
+    <deployedseed>21223</deployedseed>
+    <deployedseed>22324</deployedseed>
+    <deployedseed>23425</deployedseed>
+    <deployedseed>24526</deployedseed>
+    <deployedseed>25627</deployedseed>
+    <deployedseed>26728</deployedseed>
+    <deployedseed>27829</deployedseed>
+    <deployedseed>199258406</deployedseed>
+    <deployedseed>675020843</deployedseed>
+    <deployedseed>1408649765</deployedseed>
+    <deployedseed>993481309</deployedseed>
+    <deployedseed>799228042</deployedseed>
+    <deployedseed>37213093</deployedseed>
+    <deployedseed>788522516</deployedseed>
+    <deployedseed>1621852055</deployedseed>
+    <deployedseed>579587945</deployedseed>
+    <deployedseed>825686883</deployedseed>
+    <deployedseed>310009487</deployedseed>
+    <deployedseed>200455547</deployedseed>
+    <deployedseed>164005918</deployedseed>
+    <deployedseed>880637244</deployedseed>
+    <deployedseed>1041582887</deployedseed>
+    <deployedseed>538559745</deployedseed>
+    <deployedseed>1085018255</deployedseed>
+    <deployedseed>1257924267</deployedseed>
+    <deployedseed>442440023</deployedseed>
+    <deployedseed>542208765</deployedseed>
+    <deployedseed>1338460564</deployedseed>
+    <deployedseed>827485222</deployedseed>
+    <deployedseed>1135676730</deployedseed>
+    <deployedseed>360125403</deployedseed>
+    <deployedseed>1251961633</deployedseed>
+    <deployedseed>157322860</deployedseed>
+    <deployedseed>2105643446</deployedseed>
+    <deployedseed>62305211</deployedseed>
+    <deployedseed>763859855</deployedseed>
+    <deployedseed>894132211</deployedseed>
+    <deployedseed>368436260</deployedseed>
+    <deployedseed>1154148901</deployedseed>
+    <deployedseed>2146656723</deployedseed>
+    <deployedseed>457245246</deployedseed>
+    <deployedseed>466541577</deployedseed>
+    <deployedseed>1759049773</deployedseed>
+    <deployedseed>907985633</deployedseed>
+    <deployedseed>660132360</deployedseed>
+    <deployedseed>2030844719</deployedseed>
+    <deployedseed>613845923</deployedseed>
+    <deployedseed>1665651014</deployedseed>
+    <deployedseed>1976039835</deployedseed>
+    <deployedseed>1080831816</deployedseed>
+    <deployedseed>1143286182</deployedseed>
+    <deployedseed>428932123</deployedseed>
+    <deployedseed>1520473472</deployedseed>
+    <deployedseed>329045884</deployedseed>
+    <deployedseed>744269108</deployedseed>
+    <deployedseed>1739288245</deployedseed>
+    <deployedseed>1925044964</deployedseed>
+    <deployedseed>909884772</deployedseed>
+    <deployedseed>1947098183</deployedseed>
+    <deployedseed>166617741</deployedseed>
+    <deployedseed>1213409568</deployedseed>
+    <deployedseed>1888262876</deployedseed>
+    <deployedseed>724549051</deployedseed>
     <qtest>
       <testcase>1</testcase>
-      <description/>
+      <description>Exact determinant answer</description>
       <testinput>
         <name>ans1</name>
         <value>correctanswer</value>
@@ -154,7 +279,7 @@
     </qtest>
     <qtest>
       <testcase>2</testcase>
-      <description/>
+      <description>Reversed diagonal subtraction wrong1</description>
       <testinput>
         <name>ans1</name>
         <value>wrong1</value>
@@ -163,7 +288,49 @@
         <name>Result</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.1000000</expectedpenalty>
-        <expectedanswernote>Result-1-T </expectedanswernote>
+        <expectedanswernote>Result-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Top-row multiplication wrong2</description>
+      <testinput>
+        <name>ans1</name>
+        <value>wrong2</value>
+      </testinput>
+      <expected>
+        <name>Result</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>Result-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description>Unrecognized wrong answer</description>
+      <testinput>
+        <name>ans1</name>
+        <value>correctanswer + 100</value>
+      </testinput>
+      <expected>
+        <name>Result</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>Result-2-F</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>5</testcase>
+      <description>Unsimplified determinant expression accepted</description>
+      <testinput>
+        <name>ans1</name>
+        <value>(a11)*(a22) - (a12)*(0)</value>
+      </testinput>
+      <expected>
+        <name>Result</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>Result-0-T</expectedanswernote>
       </expected>
     </qtest>
   </question>

@@ -2,49 +2,59 @@
 <quiz>
   <question type="stack">
     <name>
-      <text>Matrices_Solve_Equation_2</text>
+      <text>Finding a non-zero 2x2 matrix X satisfying AX = O</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>If \[{\bf A}={@matrixa@}\]</p>
-<p>find a non-zero 2 by 2 matrix \({\bf X}\) such that</p>
-<p> \[{\bf A}\cdot{\bf X} = {\bf O}_{2x2}\]</p>
-<p> </p>
-<p>\({\bf O}_{2x2}\) is the 2 by 2 zero matrix.</p>
-<p> [[input:ans1]] [[validation:ans1]]</p>]]></text>
+      <text><![CDATA[<p>If \[{\bf A} = {@matrixa@}\]</p>
+<p>find a non-zero \(2 \times 2\) matrix \({\bf X}\) such that</p>
+\[{\bf A}\cdot{\bf X} = {\bf O}_{2\times 2}\]
+<p>where \({\bf O}_{2\times 2}\) is the \(2 \times 2\) zero matrix.</p>
+<div style="padding: 0.5em;">\({\bf X} = \) [[input:ans1]] [[validation:ans1]] [[feedback:Result]]</div>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>Let  \({\bf X}\) = \({@matrixwxyz@}\)</p>
-<p>\[{\bf A}\cdot{\bf X} = {@matrixa@}.{@matrixwxyz@}={@allzeros@}\]</p>
-<p>Therefore<br />\[{@matrixa[1,1]*w+matrixa[1,2]*y@} = 0 \mbox{ ,            } {@matrixa[2,1]*w+matrixa[2,2]*y@} = 0\] \[{@matrixa[1,1]*x+matrixa[1,2]*z@} = 0  \mbox{ ,            }  {@matrixa[2,1]*x+matrixa[2,2]*z@} = 0\]</p>
-<p>The 2 equations in \(w\) and \(y\) are linearly dependent as are the 2 equations in \(x\) and \(z\).</p>
-<p>Therefore there is no unique solution but \[w={@-matrixa[1,2]*y/matrixa[1,1]@} \mbox{     and       } x={@-matrixa[1,2]*z/matrixa[1,1]@} \]</p>
-<p>So \({\bf X}\) could be \({@matrixx@}\)</p>]]></text>
+      <text><![CDATA[<p><b>Worked Solution:</b></p>
+<p>Let \({\bf X} = {@matrixwxyz@}\). Setting \({\bf A}\cdot{\bf X} = {\bf O}_{2\times 2}\) gives:</p>
+\[{\bf A}\cdot{\bf X} = {@matrixa@}\cdot{@matrixwxyz@} = {@allzeros@}\]
+<p>Equating corresponding entries yields two pairs of equations:</p>
+\[{@matrixa[1,1]*w + matrixa[1,2]*y@} = 0, \qquad {@matrixa[2,1]*w + matrixa[2,2]*y@} = 0\]
+\[{@matrixa[1,1]*x + matrixa[1,2]*z@} = 0, \qquad {@matrixa[2,1]*x + matrixa[2,2]*z@} = 0\]
+<p>In each pair, the second equation is \(\frac{1}{{@n3@}}\) times the first equation, so the equations are linearly dependent and there are infinitely many solutions:</p>
+\[w = {@-matrixa[1,2]*y/matrixa[1,1]@} \qquad \text{and} \qquad x = {@-matrixa[1,2]*z/matrixa[1,1]@}\]
+<p>Choosing non-zero values for \(y\) and \(z\)—for example, \(y = {@-n1@}\) and \(z = {@n1/n3@}\)—gives \(w = {@n2@}\) and \(x = {@-n2/n3@}\). Therefore, one possible non-zero matrix is:</p>
+\[{\bf X} = \boxed{{@matrixx@}}\]
+<p><em>Note:</em> There are infinitely many non-zero matrices \({\bf X}\) satisfying \({\bf A}\cdot{\bf X} = {\bf O}_{2\times 2}\), so any non-zero matrix whose columns satisfy the equations above is a valid solution.</p>]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
-    <penalty>0</penalty>
+    <penalty>0.1</penalty>
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
-      <text/>
+      <text>2026010500</text>
     </stackversion>
     <questionvariables>
-      <text>n1:-(rand(9)+1);
- n3:rand(4)+2;
- n2:-n1*n3+1;
- matrixa:matrix([n1,n2],[n1/n3,n2/n3]);
- matrixx:matrix([n2,-n2/n3],[-n1,n1/n3]);
- allzeros: zeromatrix(2,2);
- matrixwxyz:matrix([w,x],[y,z]);
- wronganswer1:matrixa;</text>
+      <text>n1 : rand([-9, -8, -7, -6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 7, 8, 9]);
+n3 : rand([2, 3, 4, 5]);
+n2 : -n1*n3 + 1;
+
+matrixa : matrix([n1, n2], [n1/n3, n2/n3]);
+matrixx : matrix([n2, -n2/n3], [-n1, n1/n3]);
+allzeros : zeromatrix(2, 2);
+matrixwxyz : matrix([w, x], [y, z]);
+
+/* Pre-evaluated distractors for PRT nodes and qtests */
+wronganswer1 : matrixa;
+wronganswer2 : matrix([1, -n3], [0, 0]);
+wronganswer3 : ident(2);</text>
     </questionvariables>
     <specificfeedback format="html">
-      <text><![CDATA[<p>[[feedback:Result]]</p>]]></text>
-    </specificfeedback>
-    <questionnote format="moodle_auto_format">
-      <text>\({\bf A} = {@matrixa@}, {\bf A}\cdot{\bf X} = {\bf O}_{2x2}, {\bf X} ={@matrixx@}\)</text>
-    </questionnote>
-    <questiondescription format="moodle_auto_format">
       <text/>
+    </specificfeedback>
+    <questionnote format="html">
+      <text>\({\bf A} = {@matrixa@},\ {\bf A}\cdot{\bf X} = {\bf O}_{2\times 2},\ {\bf X} = {@matrixx@}\)</text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="concept">Multiplying Matrices II (Non-Zero Matrix Divisors of Zero)</p>
+<p id="description">Grade 11 CBE: Finding a non-zero 2x2 matrix X such that A * X = O_{2x2} for a given singular 2x2 matrix A.</p>]]></text>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
@@ -67,12 +77,14 @@
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
       <type>matrix</type>
       <tans>matrixx</tans>
-      <boxsize>20</boxsize>
+      <boxsize>5</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -83,7 +95,7 @@
       <requirelowestterms>1</requirelowestterms>
       <checkanswertype>1</checkanswertype>
       <mustverify>1</mustverify>
-      <showvalidation>1</showvalidation>
+      <showvalidation>3</showvalidation>
       <options/>
     </input>
     <prt>
@@ -92,81 +104,131 @@
       <autosimplify>1</autosimplify>
       <feedbackstyle>1</feedbackstyle>
       <feedbackvariables>
-        <text>sanswer:matrixa.ans1;</text>
+        <text>sanswer : matrixa . ans1;</text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
+        <description>Reject the 2x2 zero matrix</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans1</sans>
         <tans>allzeros</tans>
         <testoptions/>
         <quiet>1</quiet>
         <truescoremode>=</truescoremode>
-        <truescore>0.0000000</truescore>
-        <truepenalty>0</truepenalty>
+        <truescore>0</truescore>
+        <truepenalty>0.1</truepenalty>
         <truenextnode>-1</truenextnode>
-        <trueanswernote>Result-0-T </trueanswernote>
+        <trueanswernote>Result-0-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>Your answer must be a non-zero 2 by 2 matrix.</p>]]></text>
+          <text><![CDATA[<p>Your answer must be a <strong>non-zero</strong> \(2 \times 2\) matrix, so \({\bf X} \neq {\bf O}_{2\times 2}\).</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
-        <falsescore>0.0000000</falsescore>
+        <falsescore>0</falsescore>
         <falsepenalty>0</falsepenalty>
         <falsenextnode>1</falsenextnode>
-        <falseanswernote>Result-0-F </falseanswernote>
+        <falseanswernote>Result-0-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
       </node>
       <node>
         <name>1</name>
-        <description/>
+        <description>Ensure matrix entries are numerical (no free variables)</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>listofvars(ans1)</sans>
+        <tans>[]</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty>0</truepenalty>
+        <truenextnode>2</truenextnode>
+        <trueanswernote>Result-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty>0.1</falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>Result-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Enter numerical values for the entries of \({\bf X}\) rather than algebraic variables.</p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Accept any non-zero 2x2 matrix X satisfying A . X = O</description>
         <answertest>AlgEquiv</answertest>
         <sans>sanswer</sans>
         <tans>allzeros</tans>
         <testoptions/>
         <quiet>1</quiet>
         <truescoremode>=</truescoremode>
-        <truescore>1.0000000</truescore>
+        <truescore>1</truescore>
         <truepenalty>0</truepenalty>
         <truenextnode>-1</truenextnode>
-        <trueanswernote>Result-1-T</trueanswernote>
+        <trueanswernote>Result-2-T</trueanswernote>
         <truefeedback format="html">
           <text/>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
-        <falsescore>0.0000000</falsescore>
+        <falsescore>0</falsescore>
         <falsepenalty>0</falsepenalty>
-        <falsenextnode>2</falsenextnode>
-        <falseanswernote>Result-1-F</falseanswernote>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>Result-2-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
       </node>
       <node>
-        <name>2</name>
-        <description/>
+        <name>3</name>
+        <description>Check if student entered matrix A itself</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans1</sans>
         <tans>wronganswer1</tans>
         <testoptions/>
         <quiet>1</quiet>
         <truescoremode>=</truescoremode>
-        <truescore>0.0000000</truescore>
-        <truepenalty>0</truepenalty>
+        <truescore>0</truescore>
+        <truepenalty>0.1</truepenalty>
         <truenextnode>-1</truenextnode>
-        <trueanswernote>Result-2-T</trueanswernote>
+        <trueanswernote>Result-3-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>You have entered matrix \({\bf A}\).</p>]]></text>
+          <text><![CDATA[<p>You have entered matrix \({\bf A}\) itself, and \({\bf A}\cdot{\bf A} \neq {\bf O}_{2\times 2}\).</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
-        <falsescore>0.0000000</falsescore>
+        <falsescore>0</falsescore>
         <falsepenalty>0</falsepenalty>
-        <falsenextnode>-1</falsenextnode>
-        <falseanswernote>Result-2-F</falseanswernote>
+        <falsenextnode>4</falsenextnode>
+        <falseanswernote>Result-3-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description>Check if student solved X . A = O instead of A . X = O</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1 . matrixa</sans>
+        <tans>allzeros</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty>0.1</truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>Result-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your matrix satisfies \({\bf X}\cdot{\bf A} = {\bf O}_{2\times 2}\), not \({\bf A}\cdot{\bf X} = {\bf O}_{2\times 2}\). Because matrix multiplication is not commutative, solve \({\bf A}\cdot{\bf X} = {\bf O}_{2\times 2}\) with \({\bf A}\) on the left.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty>0.1</falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>Result-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>With your matrix, \({\bf A}\cdot{\bf X} = {@sanswer@} \neq {\bf O}_{2\times 2}\). Set \({\bf X} = {@matrixwxyz@}\) and choose non-zero values satisfying \({@matrixa[1,1]*w + matrixa[1,2]*y@} = 0\) and \({@matrixa[1,1]*x + matrixa[1,2]*z@} = 0\).</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -182,23 +244,59 @@
     <deployedseed>1143641220</deployedseed>
     <deployedseed>171825923</deployedseed>
     <deployedseed>99093707</deployedseed>
+    <deployedseed>1001</deployedseed>
+    <deployedseed>2002</deployedseed>
+    <deployedseed>3003</deployedseed>
+    <deployedseed>4004</deployedseed>
+    <deployedseed>5005</deployedseed>
+    <deployedseed>6006</deployedseed>
+    <deployedseed>7007</deployedseed>
+    <deployedseed>8008</deployedseed>
+    <deployedseed>9009</deployedseed>
+    <deployedseed>10010</deployedseed>
+    <deployedseed>11011</deployedseed>
+    <deployedseed>12012</deployedseed>
+    <deployedseed>13013</deployedseed>
+    <deployedseed>1194967678</deployedseed>
+    <deployedseed>1525898445</deployedseed>
+    <deployedseed>842990383</deployedseed>
+    <deployedseed>446040932</deployedseed>
+    <deployedseed>292904599</deployedseed>
+    <deployedseed>351029478</deployedseed>
+    <deployedseed>290071976</deployedseed>
+    <deployedseed>814049425</deployedseed>
+    <deployedseed>363197311</deployedseed>
+    <deployedseed>161087490</deployedseed>
+    <deployedseed>1464670296</deployedseed>
+    <deployedseed>1118600172</deployedseed>
+    <deployedseed>49983451</deployedseed>
+    <deployedseed>998805764</deployedseed>
+    <deployedseed>1970205343</deployedseed>
+    <deployedseed>205834936</deployedseed>
+    <deployedseed>1570428908</deployedseed>
+    <deployedseed>144408170</deployedseed>
+    <deployedseed>1877318153</deployedseed>
+    <deployedseed>1465965050</deployedseed>
+    <deployedseed>704602579</deployedseed>
+    <deployedseed>2050431402</deployedseed>
+    <deployedseed>792243187</deployedseed>
+    <deployedseed>569083249</deployedseed>
+    <deployedseed>1606591030</deployedseed>
+    <deployedseed>208089020</deployedseed>
+    <deployedseed>1231242247</deployedseed>
+    <deployedseed>1101396217</deployedseed>
+    <deployedseed>1521583828</deployedseed>
+    <deployedseed>1788208831</deployedseed>
+    <deployedseed>285316083</deployedseed>
+    <deployedseed>472193902</deployedseed>
+    <deployedseed>718418713</deployedseed>
+    <deployedseed>1392954584</deployedseed>
+    <deployedseed>1557988439</deployedseed>
+    <deployedseed>483638199</deployedseed>
+    <deployedseed>1101378078</deployedseed>
     <qtest>
       <testcase>1</testcase>
-      <description/>
-      <testinput>
-        <name>ans1</name>
-        <value>allzeros</value>
-      </testinput>
-      <expected>
-        <name>Result</name>
-        <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>Result-0-T</expectedanswernote>
-      </expected>
-    </qtest>
-    <qtest>
-      <testcase>2</testcase>
-      <description/>
+      <description>Valid non-zero solution X</description>
       <testinput>
         <name>ans1</name>
         <value>matrixx</value>
@@ -207,12 +305,26 @@
         <name>Result</name>
         <expectedscore>1.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>Result-1-T</expectedanswernote>
+        <expectedanswernote>Result-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Zero matrix O_{2x2}</description>
+      <testinput>
+        <name>ans1</name>
+        <value>allzeros</value>
+      </testinput>
+      <expected>
+        <name>Result</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>Result-0-T</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
       <testcase>3</testcase>
-      <description/>
+      <description>Entered matrix A itself</description>
       <testinput>
         <name>ans1</name>
         <value>wronganswer1</value>
@@ -220,8 +332,36 @@
       <expected>
         <name>Result</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>Result-2-T</expectedanswernote>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>Result-3-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description>Solved X * A = O instead of A * X = O</description>
+      <testinput>
+        <name>ans1</name>
+        <value>wronganswer2</value>
+      </testinput>
+      <expected>
+        <name>Result</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>Result-4-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>5</testcase>
+      <description>General incorrect matrix (identity matrix)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>wronganswer3</value>
+      </testinput>
+      <expected>
+        <name>Result</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>Result-4-F</expectedanswernote>
       </expected>
     </qtest>
   </question>

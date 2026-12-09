@@ -5,12 +5,15 @@
       <text>Transverse common tangent length - interactive circles (INNODEMS)</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>Two circles are shown below: the <span style="color:#1565c0"><strong>blue</strong></span> circle has centre \(A\) and radius \(r\); the <span style="color:#d32f2f"><strong>red</strong></span> circle has centre \(B\) and radius \(R\). The two <strong>transverse common tangents</strong> (the ones that cross between the circles) are drawn, and the contact points of one of them are marked \(T\) and \(T'\). The length \(L = TT'\) is highlighted.</p>
+      <text><![CDATA[<p>In a crossed belt drive, as on some lathes in jua kali workshops, the belt crosses over itself between the two pulleys so that they turn in opposite directions. Each straight section of the belt lies along a <strong>transverse common tangent</strong>: a line that touches both circles with the circles on <em>opposite</em> sides of it, so it crosses the line of centres between them.</p>
+
+<p>The diagram below models the two pulleys. The <span style="color:#1565c0"><strong>blue</strong></span> circle has centre \(A\) and radius \(r\); the <span style="color:#d32f2f"><strong>red</strong></span> circle has centre \(B\) and radius \(R\). Both transverse common tangents are drawn, and the points of contact of one of them are marked \(T\) and \(T'\). The length \(L = TT'\) is highlighted.</p>
 
 <p><strong>Drag the circles around</strong> &mdash; move the centres \(A\) and \(B\), and drag the small open points to change the radii. The box keeps \(r\), \(R\) and \(d = AB\) up to date for whatever arrangement you choose.</p>
 
+<div style="text-align:center;" role="img" aria-label="Two separate circles: a blue circle with centre A and radius r, lower left, and a red circle with centre B and radius R, upper right. The two transverse common tangents cross between the circles; one of them has contact points T and T'. A box gives the current values of r, R and d = AB.">
 [[jsxgraph input-ref-ans1="refA" input-ref-ans2="refAh" input-ref-ans3="refB" input-ref-ans4="refBh" width="620px" height="400px"]]
-var KIND = 'transverse';
+(function () {
 var initA = {#initA#}, initAh = {#initAh#}, initB = {#initB#}, initBh = {#initBh#};
 
 var board = JXG.JSXGraph.initBoard(divid, {
@@ -26,7 +29,7 @@ var B  = board.create('point', initB,  {name: 'B', size: 4, strokeColor: RED,  f
 var Ah = board.create('point', initAh, {name: '', size: 3, strokeColor: BLUE, fillColor: '#fff'});
 var Bh = board.create('point', initBh, {name: '', size: 3, strokeColor: RED,  fillColor: '#fff'});
 
-/* dragging a centre carries its radius handle so the radius is preserved */
+// dragging a centre carries its radius handle, so the radius is preserved
 function follow(c, h) {
     var last = [c.X(), c.Y()];
     c.on('down', function () { last = [c.X(), c.Y()]; });
@@ -39,6 +42,7 @@ function follow(c, h) {
 }
 follow(A, Ah); follow(B, Bh);
 
+// radii are floored at 1; the PRT feedback variables do the same
 function rA() { return Math.max(1, A.Dist(Ah)); }
 function rB() { return Math.max(1, B.Dist(Bh)); }
 function dist() { return A.Dist(B); }
@@ -47,7 +51,7 @@ board.create('circle', [A, rA], {strokeColor: BLUE, strokeWidth: 2, fillColor: '
 board.create('circle', [B, rB], {strokeColor: RED,  strokeWidth: 2, fillColor: 'none', highlight: false});
 board.create('line',   [A, B],  {strokeColor: '#bbb', strokeWidth: 1, dash: 2, highlight: false});
 
-/* contact points of the two transverse common tangents */
+// contact points of the two transverse common tangents
 function geo() {
     var dx = B.X() - A.X(), dy = B.Y() - A.Y(), d = Math.hypot(dx, dy) || 1e-6, phi = Math.atan2(dy, dx);
     var ra = rA(), rb = rB();
@@ -78,9 +82,9 @@ board.create('segment', [TA2, TB2], {strokeColor: TAN, strokeWidth: 3, highlight
 board.create('point', [function () { return TA1.X(); }, function () { return TA1.Y(); }], {name: 'T', size: 2, strokeColor: TAN, fillColor: '#fff', label: {fontSize: 13}});
 board.create('point', [function () { return TB1.X(); }, function () { return TB1.Y(); }], {name: "T'", size: 2, strokeColor: TAN, fillColor: '#fff', label: {fontSize: 13}});
 
-board.create('text', [-9.6, 6.8, function () { return 'r = ' + rA().toFixed(2); }], {fontSize: 16, cssStyle: 'color:#1565c0;font-weight:bold', fixed: true, highlight: false});
-board.create('text', [-9.6, 5.8, function () { return 'R = ' + rB().toFixed(2); }], {fontSize: 16, cssStyle: 'color:#d32f2f;font-weight:bold', fixed: true, highlight: false});
-board.create('text', [-9.6, 4.8, function () { return 'd = AB = ' + dist().toFixed(2); }], {fontSize: 16, cssStyle: 'font-weight:bold', fixed: true, highlight: false});
+board.create('text', [-9.6, 6.8, function () { return 'r = ' + rA().toFixed(2); }], {fontSize: 16, cssStyle: 'color:#1565c0;font-weight:bold;background:#fff', fixed: true, highlight: false});
+board.create('text', [-9.6, 5.8, function () { return 'R = ' + rB().toFixed(2); }], {fontSize: 16, cssStyle: 'color:#d32f2f;font-weight:bold;background:#fff', fixed: true, highlight: false});
+board.create('text', [-9.6, 4.8, function () { return 'd = AB = ' + dist().toFixed(2); }], {fontSize: 16, cssStyle: 'font-weight:bold;background:#fff', fixed: true, highlight: false});
 board.create('text', [-9.6, -6.6, function () { return geo().ok ? '' : 'The circles overlap (d is too small) - no transverse common tangent. Drag them apart.'; }], {fontSize: 13, cssStyle: 'color:#d32f2f', fixed: true, highlight: false});
 
 stack_jxg.bind_point(refA, A);
@@ -88,73 +92,76 @@ stack_jxg.bind_point(refAh, Ah);
 stack_jxg.bind_point(refB, B);
 stack_jxg.bind_point(refBh, Bh);
 
-/* By default the binding only writes a value into the input once the point is
-   moved to a position different from its initial one, so a student who never
-   drags would submit blank inputs and the PRT would error. starts_moved() nulls
-   that protected initial value and forces the current coordinates to be written
-   straight away, making the starting configuration answerable without dragging. */
+// A bound point only writes its input once it has moved from its initial
+// position, so a student who never drags would submit blank inputs.
+// starts_moved() writes the starting coordinates straight away instead.
 stack_jxg.starts_moved(A);
 stack_jxg.starts_moved(Ah);
 stack_jxg.starts_moved(B);
 stack_jxg.starts_moved(Bh);
+})();
 [[/jsxgraph]]
+</div>
 
 <div style="display:none">[[input:ans1]] [[validation:ans1]] [[input:ans2]] [[validation:ans2]] [[input:ans3]] [[validation:ans3]] [[input:ans4]] [[validation:ans4]]</div>
 
-<p>Read off \(r\), \(R\) and \(d\) from <em>your</em> diagram, then use the transverse common tangent length formula to work out \(L\). Give your answer to <strong>2 decimal places</strong>.</p>
+<p>Read off \(r\), \(R\) and \(d\) from <em>your</em> diagram, then calculate the length \(L\) of the transverse common tangent. Give your answer to <strong>2 decimal places</strong>.</p>
 
 <div>\( L = \) [[input:ans5]] [[validation:ans5]] [[feedback:prt1]]</div>
 
-<p style="color:#555"><em>Tip: drag the circles to a new position and the question changes &mdash; try a few and check you can get each one right. Remember the circles must be fully apart for a transverse tangent to exist.</em></p>]]></text>
+<p style="color:#555"><em>Tip: drag the circles to a new position and the question changes &mdash; try a few and check you can get each one right. Keep the circles fully apart: a transverse tangent exists only when \(d &gt; R + r\).</em></p>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>For two circles with radii \(r\) and \(R\) whose centres are a distance \(d\) apart, the length of a <strong>transverse</strong> (inverse) common tangent is</p>
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>A <strong>transverse common tangent</strong> touches both circles with the circles on <em>opposite</em> sides of it, so it crosses the line of centres between the circles. Its length depends only on the two radii and the distance between the centres.</p>
+<p><strong>Why the formula holds.</strong> A radius drawn to a point of contact is perpendicular to the tangent, so \(AT\) and \(BT'\) are both perpendicular to \(TT'\). Because the circles are on opposite sides of the tangent, the two radii point in <em>opposite</em> directions. Draw the line through \(A\) parallel to \(TT'\); it meets \(BT'\) extended beyond \(T'\) at a point \(M\) with \(AM = TT' = L\) and \(BM = R + r\). Triangle \(ABM\) has a right angle at \(M\) and hypotenuse \(AB = d\), so by Pythagoras \(d^2 = L^2 + (R+r)^2\):</p>
 \[ L = \sqrt{d^{2} - (R + r)^{2}}. \]
-<p>This comes from the right-angled triangle in which the line of centres \(AB\) is the hypotenuse (length \(d\)), the <em>sum</em> of the radii \(R+r\) is one leg, and the tangent length \(L = TT'\) is the other leg, so \(d^2 = L^2 + (R+r)^2\). The sum appears (rather than the difference, as for a direct tangent) because the circles sit on <em>opposite</em> sides of the tangent.</p>
-/* <p>You simply read \(r\), \(R\) and \(d\) from your diagram and substitute. For example, with \(r = {@ri@}\), \(R = {@Rr@}\) and \(d = {@d0@}\),</p>
-\[ L = \sqrt{ {@d0@}^{2} - ({@Rr@} + {@ri@})^{2} } = \sqrt{ {@d0^2 - (Rr+ri)^2@} } \approx {@fr(L0t)@}. \] */]]></text>
+<p>The tangent exists only when \(d &gt; R + r\), that is, when the circles are completely apart.</p>
+<p><strong>Example: the starting position.</strong> Your own answer depends on where you left the circles. Before any dragging, \(r = {@ri@}\), \(R = {@Rr@}\) and \(d = {@dispdp(d0,2)@}\), so</p>
+\[ L = \sqrt{ {@dispdp(d0,2)@}^{2} - ({@Rr@} + {@ri@})^{2} } = \sqrt{ {@dispdp(d0^2,4)@} - {@(Rr+ri)^2@} } = \sqrt{ {@dispdp(d0^2-(Rr+ri)^2,4)@} } \approx {@dispdp(L0t,2)@}. \]
+<p>Compare the direct common tangent, \(\sqrt{d^2 - (R-r)^2}\): the transverse tangent is always the shorter of the two, because \(R + r\) is larger than \(R - r\).</p>]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0.3333333</penalty>
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
-      <text>2026010500</text>
+      <text>2026063000</text>
     </stackversion>
     <questionvariables>
-      <text><![CDATA[/* ---- randomised starting configuration (student is encouraged to drag) ---- */
-ri  : rand([2,3]);
-dRr : rand([1,2,3]);
-Rr  : ri + dRr;                 /* R > r in the start state; formula is symmetric */
+      <text><![CDATA[/* randomised starting configuration (the student may drag it) */
+ri  : rand([1,2]);
+dRr : rand([2,3]);                    /* R - r; never 0 or 1, so the R-r branch is far from d */
+Rr  : ri + dRr;
 gap : rand([2,3,4]);
-sep : ri + Rr + gap;           /* centres this far apart: circles fully separated */
-ax  : -floor(sep/2);
-bx  : ax + sep;
-initA  : [ax, 0];
-initB  : [bx, 0];
-initAh : [ax + ri, 0];
-initBh : [bx + Rr, 0];
-/* values of the start configuration - used for the model answer and the tests */
-d0   : sep;
-L0t  : float(sqrt(d0^2 - (Rr + ri)^2));     /* correct transverse length, start config */
+hy  : rand([1,2]);                    /* B sits 2*hy above A, so AB is slanted and d is not a whole number */
+sx  : ri + Rr + gap;                  /* horizontal separation of the centres */
+ax  : -floor(sx/2);
+bx  : ax + sx;
+initA  : [ax, -hy];
+initB  : [bx, hy];
+initAh : [ax + ri, -hy];
+initBh : [bx + Rr, hy];
+/* values of the start configuration, with d rounded to 2 d.p. as the box shows it */
+d0   : float(round(100*sqrt(sx^2 + 4*hy^2))/100);
+L0t  : float(sqrt(d0^2 - (Rr + ri)^2));
 ta   : L0t;
-/* wrong values for the start config (used by qtests) */
-L0diff : float(sqrt(d0^2 - (Rr - ri)^2));   /* direct formula (used R-r) */
-L0lin  : float(d0 - (Rr + ri));
-/* an overlapping configuration to exercise the invalid branch: r=3, R=4, d=5 (<7) */
+/* misconception values for the start configuration (used by the tests) */
+L0sw  : float(sqrt(d0^2 - (Rr - ri)^2));   /* used R-r, the direct formula */
+L0lin : float(d0 - (Rr + ri));             /* d-(R+r) with no Pythagoras */
+L0sq  : float(d0^2 - (Rr + ri)^2);         /* forgot the square root */
+/* an overlapping configuration for the invalid branch: r=3, R=4, d=5 (< 7) */
 badA  : [0,0];  badAh : [3,0];
-badB  : [5,0];  badBh : [9,0];
-/* rounding helper for display in general feedback */
-fr(x) := ev(float(round(x*100)/100), simp);]]></text>
+badB  : [5,0];  badBh : [9,0];]]></text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
     <questionnote format="moodle_auto_format">
-      <text>Start config: \( r={@ri@},\ R={@Rr@},\ d={@d0@},\ L\approx{@fr(L0t)@} \) (student may drag to change it)</text>
+      <text>Transverse, start: \( r={@ri@},\ R={@Rr@},\ d={@dispdp(d0,2)@},\ L\approx{@dispdp(L0t,2)@} \) (the student may drag)</text>
     </questionnote>
-    <questiondescription format="moodle_auto_format">
-      <text/>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Daniel Murunga</p><p id="concept"></p><p id="reviewer"></p><p id="reviewer"></p><p id="description">Given two draggable circles whose radii and distance between centres are shown, the student calculates the length of a transverse common tangent with \(L = \sqrt{d^2 - (R+r)^2}\).</p>]]></text>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
@@ -177,6 +184,8 @@ fr(x) := ev(float(round(x*100)/100), simp);]]></text>
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
@@ -265,7 +274,7 @@ fr(x) := ev(float(round(x*100)/100), simp);]]></text>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
-      <showvalidation>1</showvalidation>
+      <showvalidation>3</showvalidation>
       <options>hideanswer</options>
     </input>
     <prt>
@@ -274,24 +283,25 @@ fr(x) := ev(float(round(x*100)/100), simp);]]></text>
       <autosimplify>1</autosimplify>
       <feedbackstyle>1</feedbackstyle>
       <feedbackvariables>
-        <text><![CDATA[/* reconstruct r, R, d from the bound points, then round to 2 d.p. so the
-   marking uses exactly the values the student reads off the diagram (radii are
-   floored at 1, matching the JavaScript). */
+        <text><![CDATA[/* Reconstruct r, R and d from the bound points and round them to 2 d.p., so the */
+/* marking uses exactly the values the box shows (radii are floored at 1, as in */
+/* the JavaScript). */
 raw_r : max(1, float(sqrt((ans1[1]-ans2[1])^2 + (ans1[2]-ans2[2])^2)));
 raw_R : max(1, float(sqrt((ans3[1]-ans4[1])^2 + (ans3[2]-ans4[2])^2)));
 raw_d : float(sqrt((ans1[1]-ans3[1])^2 + (ans1[2]-ans3[2])^2));
 rr : float(round(raw_r*100)/100);
 RR : float(round(raw_R*100)/100);
 dr : float(round(raw_d*100)/100);
-disct : dr^2 - (RR + rr)^2;
 discd : dr^2 - (RR - rr)^2;
-Lc    : if is(disct > 0) then float(sqrt(disct)) else -1;
-Ldiff : if is(discd > 0) then float(sqrt(discd)) else -1;
-Llin  : float(abs(dr - (RR + rr)));]]></text>
+disct : dr^2 - (RR + rr)^2;
+Lc   : if is(disct > 0) then float(sqrt(disct)) else -1;   /* correct transverse length */
+Lsw  : if is(discd > 0) then float(sqrt(discd)) else -1;   /* direct formula */
+Llin : float(abs(dr - (RR + rr)));                      /* no Pythagoras */
+Lsq  : float(disct);                                     /* forgot the square root */]]></text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description><![CDATA[Invalid configuration: circles overlap (d <= R+r).]]></description>
+        <description>Invalid configuration: no transverse common tangent exists.</description>
         <answertest>NumAbsolute</answertest>
         <sans>Lc</sans>
         <tans>-1</tans>
@@ -303,7 +313,7 @@ Llin  : float(abs(dr - (RR + rr)));]]></text>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-invalid</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>In your current arrangement the circles are not fully apart (\(d \le R + r\)), so there is no transverse common tangent and \(L\) is not defined. Drag the circles apart (so that \(d &gt; R + r\)) and try again.</p>]]></text>
+          <text><![CDATA[<p>In your current arrangement the circles are not completely apart (\(d \le R + r\)), so there is no transverse common tangent and \(L\) is not defined. Drag the circles apart (so that \(d &gt; R + r\)) and try again.</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
@@ -316,19 +326,19 @@ Llin  : float(abs(dr - (RR + rr)));]]></text>
       </node>
       <node>
         <name>1</name>
-        <description>Correct length L = sqrt(d^2 - (R+r)^2).</description>
+        <description>Correct length L = sqrt(d^2 - (R+r)^2), to 2 d.p.</description>
         <answertest>NumAbsolute</answertest>
         <sans>ans5</sans>
         <tans>Lc</tans>
-        <testoptions>0.05</testoptions>
-        <quiet>0</quiet>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-correct</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>Correct &mdash; that is \(L = \sqrt{d^{2} - (R+r)^{2}}\) for your circles.</p>]]></text>
+          <text><![CDATA[<p>Correct &mdash; that is \(L = \sqrt{d^{2} - (R + r)^{2}}\) for your circles.</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
@@ -344,8 +354,8 @@ Llin  : float(abs(dr - (RR + rr)));]]></text>
         <description>Used R-r (direct formula) instead of R+r.</description>
         <answertest>NumAbsolute</answertest>
         <sans>ans5</sans>
-        <tans>Ldiff</tans>
-        <testoptions>0.05</testoptions>
+        <tans>Lsw</tans>
+        <testoptions>0.01</testoptions>
         <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>0</truescore>
@@ -353,7 +363,7 @@ Llin  : float(abs(dr - (RR + rr)));]]></text>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-useddiff</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>You have used \(R - r\). That is the <em>direct</em> common tangent formula. For a <strong>transverse</strong> common tangent the circles are on opposite sides of the tangent, so use the <em>sum</em> of the radii: \(L = \sqrt{d^{2} - (R + r)^{2}}\).</p>]]></text>
+          <text><![CDATA[<p>You have used the <em>difference</em> \(R - r\), which gives the <em>direct</em> common tangent. For a <strong>transverse</strong> tangent the circles lie on opposite sides of it, so the two radii to the points of contact point in opposite directions and the leg of the right-angled triangle is their <em>sum</em>, \(R + r\).</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
@@ -370,7 +380,7 @@ Llin  : float(abs(dr - (RR + rr)));]]></text>
         <answertest>NumAbsolute</answertest>
         <sans>ans5</sans>
         <tans>Llin</tans>
-        <testoptions>0.05</testoptions>
+        <testoptions>0.01</testoptions>
         <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>0</truescore>
@@ -378,7 +388,7 @@ Llin  : float(abs(dr - (RR + rr)));]]></text>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-linear</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>It looks like you computed \(d - (R + r)\). The radii and the line of centres form a <em>right-angled triangle</em>, so you must use Pythagoras: \(L = \sqrt{d^{2} - (R + r)^{2}}\), not a straight subtraction.</p>]]></text>
+          <text><![CDATA[<p>It looks like you subtracted \((R + r)\) straight from \(d\). The lengths \(d\), \(R + r\) and \(L\) are the sides of a <em>right-angled triangle</em> with hypotenuse \(d\), so they are related by Pythagoras, not by simple subtraction: square \(d\) and \(R + r\), subtract, then take the square root.</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
@@ -395,7 +405,7 @@ Llin  : float(abs(dr - (RR + rr)));]]></text>
         <answertest>NumAbsolute</answertest>
         <sans>ans5</sans>
         <tans>dr</tans>
-        <testoptions>0.05</testoptions>
+        <testoptions>0.01</testoptions>
         <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>0</truescore>
@@ -403,7 +413,32 @@ Llin  : float(abs(dr - (RR + rr)));]]></text>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-gaved</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>That is \(d\), the distance between the centres. You still need to subtract \((R+r)^2\) and take the square root: \(L = \sqrt{d^{2} - (R + r)^{2}}\).</p>]]></text>
+          <text><![CDATA[<p>That is \(d\), the distance between the centres. \(AB = d\) is the <em>hypotenuse</em> of the right-angled triangle, and the tangent \(TT'\) is one of the shorter sides, so \(L\) must be less than \(d\). Use Pythagoras with the other short side, \(R + r\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>5</falsenextnode>
+        <falseanswernote>prt1-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>5</name>
+        <description>Forgot the square root: gave d^2 - (R+r)^2.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans5</sans>
+        <tans>Lsq</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-nosqrt</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You have found \(d^2 - (R + r)^2\), which is \(L^2\), not \(L\). Take the square root as the last step.</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
@@ -411,21 +446,23 @@ Llin  : float(abs(dr - (RR + rr)));]]></text>
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt1-incorrect</falseanswernote>
         <falsefeedback format="html">
-          <text><![CDATA[<p>Not correct for your circles. Read \(r\), \(R\) and \(d\) from the box and substitute into \(L = \sqrt{d^{2} - (R + r)^{2}}\). Remember to square, subtract, then take the square root.</p>]]></text>
+          <text><![CDATA[<p>Not correct for your circles. The radii to the points of contact are perpendicular to the tangent, which gives a right-angled triangle with hypotenuse \(d = AB\), one side \(R + r\) and the other side the tangent length \(L\). Read \(r\), \(R\) and \(d\) from the box, use Pythagoras, and round only at the end.</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
-    <deployedseed>1001</deployedseed>
-    <deployedseed>2002</deployedseed>
-    <deployedseed>3003</deployedseed>
-    <deployedseed>4004</deployedseed>
-    <deployedseed>5005</deployedseed>
-    <deployedseed>6006</deployedseed>
-    <deployedseed>7007</deployedseed>
-    <deployedseed>8008</deployedseed>
+    <deployedseed>1</deployedseed>
+    <deployedseed>2</deployedseed>
+    <deployedseed>3</deployedseed>
+    <deployedseed>5</deployedseed>
+    <deployedseed>6</deployedseed>
+    <deployedseed>7</deployedseed>
+    <deployedseed>8</deployedseed>
+    <deployedseed>9</deployedseed>
+    <deployedseed>10</deployedseed>
+    <deployedseed>12</deployedseed>
     <qtest>
       <testcase>1</testcase>
-      <description>Start config, correct L.</description>
+      <description>Start configuration, correct L.</description>
       <testinput>
         <name>ans1</name>
         <value>initA</value>
@@ -450,12 +487,12 @@ Llin  : float(abs(dr - (RR + rr)));]]></text>
         <name>prt1</name>
         <expectedscore>1.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-correct</expectedanswernote>
+        <expectedanswernote>prt1-0-F | prt1-correct</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
       <testcase>2</testcase>
-      <description>Used R-r (direct formula).</description>
+      <description>Start configuration, correct L rounded to 2 d.p.</description>
       <testinput>
         <name>ans1</name>
         <value>initA</value>
@@ -474,17 +511,47 @@ Llin  : float(abs(dr - (RR + rr)));]]></text>
       </testinput>
       <testinput>
         <name>ans5</name>
-        <value>L0diff</value>
+        <value>float(round(100*L0t)/100)</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-correct</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Used the direct formula.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>initA</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>initAh</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>initB</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>initBh</value>
+      </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>L0sw</value>
       </testinput>
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.3333333</expectedpenalty>
-        <expectedanswernote>prt1-useddiff</expectedanswernote>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-useddiff</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
-      <testcase>3</testcase>
+      <testcase>4</testcase>
       <description>Linear subtraction d-(R+r).</description>
       <testinput>
         <name>ans1</name>
@@ -510,11 +577,11 @@ Llin  : float(abs(dr - (RR + rr)));]]></text>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.3333333</expectedpenalty>
-        <expectedanswernote>prt1-linear</expectedanswernote>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-2-F | prt1-linear</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
-      <testcase>4</testcase>
+      <testcase>5</testcase>
       <description>Gave d itself.</description>
       <testinput>
         <name>ans1</name>
@@ -540,11 +607,41 @@ Llin  : float(abs(dr - (RR + rr)));]]></text>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.3333333</expectedpenalty>
-        <expectedanswernote>prt1-gaved</expectedanswernote>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-2-F | prt1-3-F | prt1-gaved</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
-      <testcase>5</testcase>
+      <testcase>6</testcase>
+      <description>Forgot the square root.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>initA</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>initAh</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>initB</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>initBh</value>
+      </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>L0sq</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-2-F | prt1-3-F | prt1-4-F | prt1-nosqrt</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>7</testcase>
       <description>Overlapping configuration: no transverse common tangent.</description>
       <testinput>
         <name>ans1</name>
@@ -574,8 +671,8 @@ Llin  : float(abs(dr - (RR + rr)));]]></text>
       </expected>
     </qtest>
     <qtest>
-      <testcase>6</testcase>
-      <description>Generic wrong value.</description>
+      <testcase>8</testcase>
+      <description>Generic wrong value (smaller than every diagnostic value on every seed).</description>
       <testinput>
         <name>ans1</name>
         <value>initA</value>
@@ -594,13 +691,43 @@ Llin  : float(abs(dr - (RR + rr)));]]></text>
       </testinput>
       <testinput>
         <name>ans5</name>
-        <value>ev(L0t+1.7,simp)</value>
+        <value>1.5</value>
       </testinput>
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.3333333</expectedpenalty>
-        <expectedanswernote>prt1-incorrect</expectedanswernote>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-2-F | prt1-3-F | prt1-4-F | prt1-incorrect</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>9</testcase>
+      <description>Invalid: a letter in the number box is rejected at validation.</description>
+      <testinput>
+        <name>ans1</name>
+        <value>initA</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>initAh</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>initB</value>
+      </testinput>
+      <testinput>
+        <name>ans4</name>
+        <value>initBh</value>
+      </testinput>
+      <testinput>
+        <name>ans5</name>
+        <value>t</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
       </expected>
     </qtest>
   </question>

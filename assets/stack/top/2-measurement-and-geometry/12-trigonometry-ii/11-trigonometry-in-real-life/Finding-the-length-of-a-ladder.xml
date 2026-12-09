@@ -5,160 +5,75 @@
       <text>Finding the length of a ladder</text>
     </name>
     <questiontext format="moodle_auto_format">
-      <text><![CDATA[<p>
-A ladder rests against a vertical wall. The ladder reaches a height of {@height@} metres up the wall and makes an angle of {@theta@} degrees with the horizontal ground.
-</p>
-
-<p>Use the information to calculate the length of the ladder.</p>
-
-[[jsxgraph]]
-
-/* Retrieve the STACK variables */
-var theta = {#theta#};
-var h = {#height#};
-
-/* Convert the angle to radians and calculate horizontal distance */
-var angleRad = theta * Math.PI / 180;
-var x = h / Math.tan(angleRad);
-
-/* Initialise the JSXGraph board */
-var board = JXG.JSXGraph.initBoard(divid, {
-    boundingbox: [-3, h + 2, x + 2, -2],
-    axis: false,
-    showCopyright: false,
-    showNavigation: false,
-    keepaspectratio: false
-});
-
-/* Define the triangle vertices */
-var A = board.create('point', [0, 0], {
-    name: 'A',
-    fixed: true,
-    size: 3
-});
-
-var B = board.create('point', [0, h], {
-    name: 'B',
-    fixed: true,
-    size: 3
-});
-
-var C = board.create('point', [x, 0], {
-    name: 'C',
-    fixed: true,
-    size: 3
-});
-
-/* Draw the wall */
-board.create('segment', [A, B], {
-    strokeColor: 'black',
-    strokeWidth: 3
-});
-
-/* Draw the ground */
-board.create('segment', [A, C], {
-    strokeColor: 'black',
-    strokeWidth: 3
-});
-
-/* Draw the ladder */
-board.create('segment', [B, C], {
-    strokeColor: '#2563eb',
-    strokeWidth: 3
-});
-
-/* Draw the right-angle marker */
-var s = Math.min(x, h) * 0.06;
-
-board.create('segment', [[s, 0], [s, s]], {
-    strokeColor: 'black',
-    strokeWidth: 1
-});
-
-board.create('segment', [[s, s], [0, s]], {
-    strokeColor: 'black',
-    strokeWidth: 1
-});
-
-/* Label the angle at C */
-board.create('text', [x - 0.55, 0.18, theta + '°'], {
-    fixed: true,
-    fontSize: 16,
-    strokeColor: '#2563eb'
-});
-
-/* Label the vertical height */
-board.create('text', [-2.7, h / 2, 'Height = ' + h + ' m'], {
-    fixed: true,
-    fontSize: 13,
-    strokeColor: 'black'
-});
-
-/* Label the ground */
-board.create('text', [x / 2, -1, 'Ground'], {
-    fixed: true,
-    fontSize: 13,
-    strokeColor: 'black'
-});
-
-/* Label the ladder */
-board.create('text', [0.45 * x, 0.58 * h, 'Ladder = ?'], {
-    fixed: true,
-    fontSize: 13,
-    strokeColor: '#2563eb'
-});
-
-board.update();
-
+      <text><![CDATA[<p>A ladder leans against a vertical wall on level ground. The top of the ladder reaches \({@height@}\) m up the wall, and the ladder makes an angle of \({@theta@}\) radians with the ground.</p>
+<div style="text-align:center;" role="img" aria-label="A ladder leaning against a vertical wall, making an angle with the ground.">
+[[jsxgraph width="460px" height="400px"]]
+(function() {
+  var h = {#height#}, th = {#thf#}, tn = {#tnum#}, td = {#tden#}, Lv = {#L#};
+  var x = h/Math.tan(th);
+  var b = JXG.JSXGraph.initBoard(divid, {boundingbox:[-1.6, h + 1.2, x + 1.6, -1.1], axis:false, grid:false,
+      keepaspectratio:true, showNavigation:false, showCopyright:false});
+  b.create('polygon', [[-0.5, -0.05], [0, -0.05], [0, h + 0.6], [-0.5, h + 0.6]], {fillColor:'#d7ccc8', fillOpacity:0.9, borders:{strokeColor:'#6d4c41', strokeWidth:2}, vertices:{visible:false}, fixed:true, highlight:false});
+  b.create('segment', [[-0.5, 0], [x + 1.4, 0]], {strokeColor:'#5d4037', strokeWidth:3, fixed:true});
+  var A = b.create('point', [0, 0], {name:'', visible:false, fixed:true});
+  var B = b.create('point', [0, h], {name:'B', size:3, color:'#212121', fixed:true, label:{offset:[8, 6], fontSize:15}});
+  var C = b.create('point', [x, 0], {name:'C', size:3, color:'#212121', fixed:true, label:{offset:[6, -14], fontSize:15}});
+  b.create('segment', [B, C], {strokeColor:'#e65100', strokeWidth:5, fixed:true});
+  var n = 6;
+  for (var i = 1; i < n; i++) {
+    var f = i/n, px = x*(1 - f), py = h*f, ox = 0.18*Math.sin(th), oy = 0.18*Math.cos(th);
+    b.create('segment', [[px - ox, py - oy], [px + ox, py + oy]], {strokeColor:'#bf360c', strokeWidth:2, fixed:true});
+  }
+  b.create('polygon', [[0, 0], [0.3, 0], [0.3, 0.3], [0, 0.3]], {fillColor:'none', borders:{strokeColor:'#424242', strokeWidth:1}, vertices:{visible:false}, fixed:true, highlight:false});
+  var lab = (tn === 1 ? '' : tn) + 'π/' + td;
+  b.create('angle', [B, C, A], {radius:0.8, name:lab, fillColor:'#90caf9', fillOpacity:0.45, strokeColor:'#1565c0', fixed:true, label:{color:'#1565c0', fontSize:14}});
+  b.create('segment', [[0.35, 0], [0.35, h]], {strokeColor:'#2e7d32', strokeWidth:1.5, dash:2, fixed:true, firstArrow:true, lastArrow:true});
+  b.create('text', [0.45, h/2, h + ' m'], {fixed:true, color:'#2e7d32', fontSize:14});
+  b.create('text', [x/2 + 0.4, h/2 + 0.4, 'L = ?'], {fixed:true, color:'#e65100', fontSize:15});
+})();
 [[/jsxgraph]]
-<p> Calculate the length of the ladder.</p>
+</div>
+<p>Calculate the length \(L\) of the ladder. Give your answer correct to 1 decimal place.</p>
 
-<p>[[input:ans1]]</p>
-<p>[[validation:ans1]]</p>
-<p>[[feedback:prt1]]</p>
-
-<p><strong>Instructions:</strong> Give your answer correct to 1 decimal place.</p>
-
-<p><strong>Hint:</strong> Use the sine ratio:</p>
-
-\(\sin\theta=\dfrac{\text{opposite}}{\text{hypotenuse}}\)]]></text>
+<div>\(L = \) [[input:ans1]] m [[validation:ans1]] [[feedback:prt1]]</div>]]></text>
     </questiontext>
     <generalfeedback format="moodle_auto_format">
       <text><![CDATA[<h3>Worked solution</h3>
-
-<p>We are given:</p>
-
-<ul>
-    <li>Angle with the ground: \({@theta@}^\circ\)</li>
-    <li>Vertical height: \({@height@}\text{ m}\)</li>
-</ul>
-
-<p>We need to calculate the length of the ladder.</p>
-
-<p><strong>Step 1: Identify the appropriate trigonometric ratio.</strong></p>
-
-<p>The vertical height is opposite the given angle, while the ladder is the hypotenuse. Therefore, we use the sine ratio:</p>
-
-\(\sin\theta=\dfrac{\text{opposite}}{\text{hypotenuse}}\)
-
-<p><strong>Step 2: Substitute the known values.</strong></p>
-
-\(\sin({@theta@}^\circ)=\dfrac{@height@}{L}\)
-
-<p><strong>Step 3: Rearrange to make the ladder length the subject.</strong></p>
-
-\(L=\dfrac{@height@}{\sin({@theta@}^\circ)}\)
-
-<p><strong>Step 4: Calculate the length.</strong></p>
-
-\(L\approx {@ta1@}\text{ m}\)
-
-<p><strong>Final Answer:</strong></p>
-
-\(\boxed{L={@ta1@}\text{ m}}\)
-
-
-<p>Ensure that your calculator is in degree mode.</p>]]></text>
+<div style="text-align:center;" role="img" aria-label="A ladder leaning against a vertical wall, making an angle with the ground.">
+[[jsxgraph width="460px" height="400px"]]
+(function() {
+  var h = {#height#}, th = {#thf#}, tn = {#tnum#}, td = {#tden#}, Lv = {#L#};
+  var x = h/Math.tan(th);
+  var b = JXG.JSXGraph.initBoard(divid, {boundingbox:[-1.6, h + 1.2, x + 1.6, -1.1], axis:false, grid:false,
+      keepaspectratio:true, showNavigation:false, showCopyright:false});
+  b.create('polygon', [[-0.5, -0.05], [0, -0.05], [0, h + 0.6], [-0.5, h + 0.6]], {fillColor:'#d7ccc8', fillOpacity:0.9, borders:{strokeColor:'#6d4c41', strokeWidth:2}, vertices:{visible:false}, fixed:true, highlight:false});
+  b.create('segment', [[-0.5, 0], [x + 1.4, 0]], {strokeColor:'#5d4037', strokeWidth:3, fixed:true});
+  var A = b.create('point', [0, 0], {name:'', visible:false, fixed:true});
+  var B = b.create('point', [0, h], {name:'B', size:3, color:'#212121', fixed:true, label:{offset:[8, 6], fontSize:15}});
+  var C = b.create('point', [x, 0], {name:'C', size:3, color:'#212121', fixed:true, label:{offset:[6, -14], fontSize:15}});
+  b.create('segment', [B, C], {strokeColor:'#e65100', strokeWidth:5, fixed:true});
+  var n = 6;
+  for (var i = 1; i < n; i++) {
+    var f = i/n, px = x*(1 - f), py = h*f, ox = 0.18*Math.sin(th), oy = 0.18*Math.cos(th);
+    b.create('segment', [[px - ox, py - oy], [px + ox, py + oy]], {strokeColor:'#bf360c', strokeWidth:2, fixed:true});
+  }
+  b.create('polygon', [[0, 0], [0.3, 0], [0.3, 0.3], [0, 0.3]], {fillColor:'none', borders:{strokeColor:'#424242', strokeWidth:1}, vertices:{visible:false}, fixed:true, highlight:false});
+  var lab = (tn === 1 ? '' : tn) + 'π/' + td;
+  b.create('angle', [B, C, A], {radius:0.8, name:lab, fillColor:'#90caf9', fillOpacity:0.45, strokeColor:'#1565c0', fixed:true, label:{color:'#1565c0', fontSize:14}});
+  b.create('segment', [[0.35, 0], [0.35, h]], {strokeColor:'#2e7d32', strokeWidth:1.5, dash:2, fixed:true, firstArrow:true, lastArrow:true});
+  b.create('text', [0.45, h/2, h + ' m'], {fixed:true, color:'#2e7d32', fontSize:14});
+  b.create('text', [x/2 + 0.4, h/2 + 0.4, 'L = ' + Lv.toFixed(1) + ' m'], {fixed:true, color:'#e65100', fontSize:15});
+})();
+[[/jsxgraph]]
+</div>
+<p><strong>Step 1: identify the sides.</strong> The wall, the ground and the ladder form a right-angled triangle, with the right angle at the foot of the wall. The height \({@height@}\) m is <em>opposite</em> the angle \({@theta@}\), and the ladder \(L\) is the <em>hypotenuse</em>. So use sine:</p>
+\[ \sin\theta = \frac{\text{opposite}}{\text{hypotenuse}} \quad\Longrightarrow\quad \sin\left({@theta@}\right) = \frac{ {@height@} }{L}. \]
+<p><strong>Step 2: make \(L\) the subject.</strong> Multiply both sides by \(L\), then divide by \(\sin\left({@theta@}\right)\):</p>
+\[ L = \frac{ {@height@} }{ \sin\left({@theta@}\right) }. \]
+<p><strong>Step 3: calculate, in radian mode.</strong> \(\sin\left({@theta@}\right) = {@dispdp(float(sin(thf)),4)@}\), so</p>
+\[ L = \frac{ {@height@} }{ {@dispdp(float(sin(thf)),4)@} } = {@dispdp(L,3)@} \approx {@dispdp(ta1,1)@} \text{ m}. \]
+<p><strong>Check:</strong> the ladder must be longer than the height it reaches, and \({@dispdp(ta1,1)@} > {@height@}\). (For comparison, \({@theta@}\) radians is \({@dispdp(thdeg,1)@}^\circ\); in degree mode you would use \(\sin {@dispdp(thdeg,1)@}^\circ\) and get the same answer.)</p>
+<p><strong>Final answer:</strong> \(L = {@dispdp(ta1,1)@}\) m.</p>]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0.1</penalty>
@@ -168,32 +83,33 @@ board.update();
       <text>2026063000</text>
     </stackversion>
     <questionvariables>
-      <text>/* Randomly select the angle between the ladder and the ground */
-theta: 50+5*rand(7);
-
-/* Randomly select the vertical height reached by the ladder */
-height: 3+rand(5);
-
-/* Convert the angle from degrees to radians */
-theta_rad: theta*%pi/180;
-
-/* Calculate the horizontal distance from the wall */
-distance: height/tan(theta_rad);
-
-/* Calculate the ladder length */
-ladder_length: height/sin(theta_rad);
-
-/* Calculate the model answer to 1 decimal place */
-ta1: round(ladder_length*10)/10;</text>
+      <text>/* Angle with the ground in RADIANS (realistic ladder angles, 60 to 75 degrees):
+   pi/3, 3*pi/8, 7*pi/18, 2*pi/5, 5*pi/12.  Height up the wall 3..7 m.  5 x 5 = 25 variants.
+   Values are decimals (float), so the model answer is a number. */
+thlist : [%pi/3, 3*%pi/8, 7*%pi/18, 2*%pi/5, 5*%pi/12];
+theta : thlist[rand(5) + 1];
+height : 3 + rand(5);
+thf : float(theta);
+thdeg : float(theta*180/%pi);                 /* for the worked solution only */
+tnum : num(theta/%pi);
+tden : denom(theta/%pi);
+L : float(height/sin(thf));
+ta1 : float(round(10*L)/10);
+distance : float(height/tan(thf));            /* foot of the ladder from the wall (diagram) */
+/* common slips */
+w_mult : float(height*sin(thf));              /* multiplied instead of divided */
+w_cos : float(height/cos(thf));               /* used cosine */
+w_tan : float(height/tan(thf));               /* used tangent: that is the distance along the ground */
+w_deg : float(height/sin(float(theta)*%pi/180));   /* calculator in degree mode */</text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
     <questionnote format="html">
-      <text>{@ta1@}</text>
+      <text>\(\theta = {@theta@}\), height {@height@}: \(L = {@dispdp(ta1,1)@}\)</text>
     </questionnote>
     <questiondescription format="html">
-      <text/>
+      <text><![CDATA[<p>Objective: apply trigonometry with angles in radians to a real-life problem (length of a ladder).</p>]]></text>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
@@ -216,23 +132,25 @@ ta1: round(ladder_length*10)/10;</text>
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
       <type>algebraic</type>
       <tans>ta1</tans>
-      <boxsize>15</boxsize>
+      <boxsize>8</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
-      <forbidwords/>
+      <forbidwords>sin,cos,tan,asin,acos,atan,arcsin,arccos,arctan</forbidwords>
       <allowwords/>
-      <forbidfloat>1</forbidfloat>
+      <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
-      <showvalidation>1</showvalidation>
+      <showvalidation>3</showvalidation>
       <options/>
     </input>
     <prt>
@@ -241,14 +159,20 @@ ta1: round(ladder_length*10)/10;</text>
       <autosimplify>1</autosimplify>
       <feedbackstyle>1</feedbackstyle>
       <feedbackvariables>
-        <text/>
+        <text><![CDATA[/* the correct value to 1 d.p. (0.06 allows for rounding) */
+v : float(ans1);
+okL : is(abs(v - L) <= 0.06);
+mult : is(abs(v - w_mult) <= 0.06);
+wcos : is(abs(v - w_cos) <= 0.06);
+wtan : is(abs(v - w_tan) <= 0.06);
+wdeg : is(abs(v - w_deg) <= 0.06);]]></text>
       </feedbackvariables>
       <node>
         <name>0</name>
         <description/>
         <answertest>AlgEquiv</answertest>
-        <sans>ans1</sans>
-        <tans>ta1</tans>
+        <sans>okL</sans>
+        <tans>true</tans>
         <testoptions/>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
@@ -262,35 +186,146 @@ ta1: round(ladder_length*10)/10;</text>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
+        <falsenextnode>1</falsenextnode>
         <falseanswernote>prt1-1-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
       </node>
+      <node>
+        <name>1</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>mult</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your ladder is shorter than the height it reaches, which is impossible. From \(\sin\theta = \dfrac{\text{height}}{L}\), you need to <em>divide</em> the height by \(\sin\theta\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>wcos</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You have used cosine. The height is <em>opposite</em> the angle at the ground, not adjacent to it.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>wtan</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>That is the distance from the foot of the ladder to the wall. The ladder itself is the hypotenuse, so use sine.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>4</falsenextnode>
+        <falseanswernote>prt1-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>wdeg</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-5-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your calculator seems to be in degree mode, but the angle is given in radians. Switch to radian (R) mode and try again.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-5-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>The height is opposite the angle and the ladder is the hypotenuse. Which ratio links these two sides?</p>]]></text>
+        </falsefeedback>
+      </node>
     </prt>
-    <deployedseed>64</deployedseed>
-    <deployedseed>76345324</deployedseed>
-    <deployedseed>486116358</deployedseed>
-    <deployedseed>300396337</deployedseed>
-    <deployedseed>2017568896</deployedseed>
-    <deployedseed>752295397</deployedseed>
-    <deployedseed>488910326</deployedseed>
-    <deployedseed>1117543088</deployedseed>
-    <deployedseed>1717922256</deployedseed>
-    <deployedseed>701353712</deployedseed>
-    <deployedseed>580511418</deployedseed>
-    <deployedseed>1147917558</deployedseed>
-    <deployedseed>1475572755</deployedseed>
-    <deployedseed>1487166797</deployedseed>
-    <deployedseed>1265397217</deployedseed>
-    <deployedseed>744245087</deployedseed>
-    <deployedseed>448172313</deployedseed>
-    <deployedseed>300507761</deployedseed>
-    <deployedseed>472494846</deployedseed>
+    <deployedseed>2101</deployedseed>
+    <deployedseed>2102</deployedseed>
+    <deployedseed>2103</deployedseed>
+    <deployedseed>2104</deployedseed>
+    <deployedseed>2105</deployedseed>
+    <deployedseed>2106</deployedseed>
+    <deployedseed>2107</deployedseed>
+    <deployedseed>2108</deployedseed>
+    <deployedseed>2109</deployedseed>
+    <deployedseed>2110</deployedseed>
+    <deployedseed>2111</deployedseed>
+    <deployedseed>2112</deployedseed>
+    <deployedseed>2113</deployedseed>
+    <deployedseed>2114</deployedseed>
+    <deployedseed>2115</deployedseed>
+    <deployedseed>2116</deployedseed>
+    <deployedseed>2117</deployedseed>
+    <deployedseed>2118</deployedseed>
+    <deployedseed>2119</deployedseed>
+    <deployedseed>2120</deployedseed>
+    <deployedseed>2121</deployedseed>
+    <deployedseed>2122</deployedseed>
+    <deployedseed>2123</deployedseed>
+    <deployedseed>2124</deployedseed>
+    <deployedseed>2125</deployedseed>
+    <deployedseed>2126</deployedseed>
+    <deployedseed>2127</deployedseed>
+    <deployedseed>2128</deployedseed>
+    <deployedseed>2129</deployedseed>
+    <deployedseed>2130</deployedseed>
     <qtest>
       <testcase>1</testcase>
-      <description/>
+      <description>Correct to 1 d.p.</description>
       <testinput>
         <name>ans1</name>
         <value>ta1</value>
@@ -299,7 +334,91 @@ ta1: round(ladder_length*10)/10;</text>
         <name>prt1</name>
         <expectedscore>1.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>[ prt1-1-T ]</expectedanswernote>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Multiplied instead of divided</description>
+      <testinput>
+        <name>ans1</name>
+        <value>w_mult</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Used cosine</description>
+      <testinput>
+        <name>ans1</name>
+        <value>w_cos</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-3-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description>Used tangent (gives the distance along the ground)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>w_tan</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-4-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>5</testcase>
+      <description>Calculator in degree mode</description>
+      <testinput>
+        <name>ans1</name>
+        <value>w_deg</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-5-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>6</testcase>
+      <description>Other wrong answer</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1+100</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-5-F</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>7</testcase>
+      <description>Invalid: sin typed</description>
+      <testinput>
+        <name>ans1</name>
+        <value>height/sin(theta)</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
       </expected>
     </qtest>
   </question>

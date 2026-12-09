@@ -1,0 +1,766 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Optimising school cafeteria procurement costs using matrix multiplication</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>A regional school catering coordinator supplies weekly food provisions to two boarding schools, <b>Eldoret High</b> and <b>Kisumu Girls</b>. The weekly quantities required by each school are shown below:</p>
+
+<table border="1" style="border-collapse: collapse; margin: 10px 0; text-align: center;">
+  <thead>
+    <tr style="background-color: #f2f2f2;">
+      <th style="padding: 6px 12px; text-align: left;">Food Item</th>
+      <th style="padding: 6px 12px;">Eldoret High</th>
+      <th style="padding: 6px 12px;">Kisumu Girls</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td style="padding: 6px 12px; text-align: left;">Maize flour (90 kg bags)</td>
+      <td style="padding: 6px 12px;">{@q11@}</td>
+      <td style="padding: 6px 12px;">{@q12@}</td>
+    </tr>
+    <tr>
+      <td style="padding: 6px 12px; text-align: left;">Beans (90 kg bags)</td>
+      <td style="padding: 6px 12px;">{@q21@}</td>
+      <td style="padding: 6px 12px;">{@q22@}</td>
+    </tr>
+    <tr>
+      <td style="padding: 6px 12px; text-align: left;">Cooking oil (20 L jerrycans)</td>
+      <td style="padding: 6px 12px;">{@q31@}</td>
+      <td style="padding: 6px 12px;">{@q32@}</td>
+    </tr>
+  </tbody>
+</table>
+
+<p>Two wholesale suppliers, <b>Uasin Wholesalers</b> and <b>Lakefront Distributors</b>, quote the following unit prices in Kenyan Shillings (Ksh.):</p>
+<ul>
+  <li><b>Maize flour:</b> Ksh. {@p11@} per bag at Uasin Wholesalers; Ksh. {@p12@} per bag at Lakefront Distributors.</li>
+  <li><b>Beans:</b> Ksh. {@p21@} per bag at Uasin Wholesalers; Ksh. {@p22@} per bag at Lakefront Distributors.</li>
+  <li><b>Cooking oil:</b> Ksh. {@p31@} per jerrycan at Uasin Wholesalers; Ksh. {@p32@} per jerrycan at Lakefront Distributors.</li>
+</ul>
+
+<p><b>(a)</b> Write a \(3 \times 2\) quantity matrix \(Q\) where rows represent food items (maize flour, beans, cooking oil in that order) and columns represent schools (Eldoret High, Kisumu Girls in that order). <em>(Enter a matrix using <code>matrix([r1c1,r1c2],[r2c1,r2c2],[r3c1,r3c2])</code>, for example <code>matrix([1,2],[3,4],[5,6])</code>.)</em></p>
+<p>[[input:ansQ]] [[validation:ansQ]] [[feedback:prtQ]]</p>
+
+<p><b>(b)</b> Write a \(3 \times 2\) unit price matrix \(P\) where rows represent food items (maize flour, beans, cooking oil) and columns represent suppliers (Uasin Wholesalers, Lakefront Distributors in that order):</p>
+<p>[[input:ansP]] [[validation:ansP]] [[feedback:prtP]]</p>
+
+<p><b>(c)</b> Compute the \(2 \times 2\) total cost matrix \(C = Q^{\mathsf{T}} P\), where rows represent schools (Eldoret High, Kisumu Girls) and columns represent suppliers (Uasin Wholesalers, Lakefront Distributors). <em>(Enter a \(2 \times 2\) matrix, for example <code>matrix([100,200],[300,400])</code>.)</em></p>
+<p>[[input:ansC]] [[validation:ansC]] [[feedback:prtC]]</p>
+
+<p><b>(d)</b> Using your cost matrix \(C\):</p>
+<p style="margin-left: 15px;">(i) Which supplier offers the lower total weekly cost for <b>Eldoret High</b>? [[input:ansSupp]]</p>
+<p style="margin-left: 15px;">(ii) How much (in Ksh.) does Eldoret High save per week by choosing the cheaper supplier over the more expensive one? [[input:ansSave]]</p>
+<div class="d-none">[[validation:ansSupp]]</div>
+<p>[[validation:ansSave]] [[feedback:prtDec]]</p>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<p><b>Worked Solution:</b></p>
+
+<p><b>(a) Quantity matrix \(Q\) (\(3 \times 2\)):</b></p>
+<p>Arranging the three food items as rows and the two schools (Eldoret High, Kisumu Girls) as columns gives:</p>
+\[
+Q = \boxed{{@Q@}}.
+\]
+
+<p><b>(b) Unit price matrix \(P\) (\(3 \times 2\)):</b></p>
+<p>Arranging the three food items as rows and the two suppliers (Uasin Wholesalers, Lakefront Distributors) as columns gives:</p>
+\[
+P = \boxed{{@P@}}.
+\]
+
+<p><b>(c) Total cost matrix \(C = Q^{\mathsf{T}} P\) (\(2 \times 2\)):</b></p>
+<p>First take the transpose \(Q^{\mathsf{T}}\) (\(2 \times 3\)) so the inner dimensions match \((2 \times 3)(3 \times 2) \to (2 \times 2)\):</p>
+\[
+\begin{aligned}
+C = Q^{\mathsf{T}} P &= {@QT@}{@P@} \\[6pt]
+                     &= \begin{bmatrix}
+                          ({@q11@})({@p11@}) + ({@q21@})({@p21@}) + ({@q31@})({@p31@}) & ({@q11@})({@p12@}) + ({@q21@})({@p22@}) + ({@q31@})({@p32@}) \\
+                          ({@q12@})({@p11@}) + ({@q22@})({@p21@}) + ({@q32@})({@p31@}) & ({@q12@})({@p12@}) + ({@q22@})({@p22@}) + ({@q32@})({@p32@})
+                        \end{bmatrix} \\[6pt]
+                     &= \begin{bmatrix}
+                          {@e_u_1@} + {@e_u_2@} + {@e_u_3@} & {@e_l_1@} + {@e_l_2@} + {@e_l_3@} \\
+                          {@k_u_1@} + {@k_u_2@} + {@k_u_3@} & {@k_l_1@} + {@k_l_2@} + {@k_l_3@}
+                        \end{bmatrix} \\[6pt]
+                     &= \boxed{{@C@}}.
+\end{aligned}
+\]
+
+<p><b>(d) Supplier comparison for Eldoret High:</b></p>
+<p>From the first row of \(C\) (Eldoret High):</p>
+<ul>
+  <li><b>Uasin Wholesalers:</b> \(\text{Ksh. }{@cost_eld_u@}\)</li>
+  <li><b>Lakefront Distributors:</b> \(\text{Ksh. }{@cost_eld_l@}\)</li>
+</ul>
+<p>Since \(\text{Ksh. }{@min(cost_eld_u, cost_eld_l)@} < \text{Ksh. }{@max(cost_eld_u, cost_eld_l)@}\), <b>{@best_supp_name@}</b> is cheaper for Eldoret High, saving:</p>
+\[
+{@max(cost_eld_u, cost_eld_l)@} - {@min(cost_eld_u, cost_eld_l)@} = \boxed{\text{Ksh. }{@eld_savings@}}.
+\]]]></text>
+    </generalfeedback>
+    <defaultgrade>10</defaultgrade>
+    <penalty>0.1</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+    <stackversion>
+      <text>2026063000</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/* Quantities (3 items x 2 schools) */
+q11 : rand([10, 12, 14, 15]);
+q12 : rand(delete(q11, [10, 12, 14, 15]));
+q21 : rand([6, 8, 10]);
+q22 : rand(delete(q21, [6, 8, 10]));
+q31 : rand([4, 5, 6]);
+q32 : rand(delete(q31, [4, 5, 6]));
+
+Q  : matrix([q11, q12], [q21, q22], [q31, q32]);
+QT : transpose(Q);
+
+/* Unit prices in Ksh. (3 items x 2 suppliers) */
+p11 : rand([5400, 5600, 5800]);
+p12 : rand(delete(p11, [5400, 5600, 5800]));
+p21 : rand([11500, 12000, 12500]);
+p22 : rand(delete(p21, [11500, 12000, 12500]));
+p31 : rand([4600, 4800, 5000]);
+
+/* Guard p32 in O(1) so Eldoret's two supplier totals are never equal */
+p32_pool : sublist(delete(p31, [4600, 4800, 5000]), lambda([x], not is(q11*p11 + q21*p21 + q31*p31 = q11*p12 + q21*p22 + q31*x)));
+p32 : rand(p32_pool);
+
+P  : matrix([p11, p12], [p21, p22], [p31, p32]);
+PT : transpose(P);
+
+/* Intermediate products for C = Q^T * P */
+e_u_1 : q11*p11; e_u_2 : q21*p21; e_u_3 : q31*p31;
+e_l_1 : q11*p12; e_l_2 : q21*p22; e_l_3 : q31*p32;
+
+k_u_1 : q12*p11; k_u_2 : q22*p21; k_u_3 : q32*p31;
+k_l_1 : q12*p12; k_l_2 : q22*p22; k_l_3 : q32*p32;
+
+cost_eld_u : e_u_1 + e_u_2 + e_u_3;
+cost_eld_l : e_l_1 + e_l_2 + e_l_3;
+cost_kis_u : k_u_1 + k_u_2 + k_u_3;
+cost_kis_l : k_l_1 + k_l_2 + k_l_3;
+
+C  : matrix([cost_eld_u, cost_eld_l], [cost_kis_u, cost_kis_l]);
+CT : transpose(C);
+
+/* Part (d) dropdown options and savings */
+uasin_cheaper  : is(cost_eld_u < cost_eld_l);
+best_supp_code : if uasin_cheaper then "Uasin" else "Lakefront";
+wrong_supp_code: if uasin_cheaper then "Lakefront" else "Uasin";
+best_supp_name : if uasin_cheaper then "Uasin Wholesalers" else "Lakefront Distributors";
+
+dd_supp : [
+  ["Uasin", uasin_cheaper, "Uasin Wholesalers"],
+  ["Lakefront", not uasin_cheaper, "Lakefront Distributors"]
+];
+
+eld_savings : abs(cost_eld_u - cost_eld_l);
+kis_savings : abs(cost_kis_u - cost_kis_l);
+
+/* Dimension-safe L1 matrix error helpers */
+materr3x2(S,T) := if matrixp(S) and is(matrix_size(S) = [3,2]) then sum(sum(abs(S[i,j]-T[i,j]), j, 1, 2), i, 1, 3) else 999999999;
+materr2x2(S,T) := if matrixp(S) and is(matrix_size(S) = [2,2]) then abs(S[1,1]-T[1,1]) + abs(S[1,2]-T[1,2]) + abs(S[2,1]-T[2,1]) + abs(S[2,2]-T[2,2]) else 999999999;]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text/>
+    </specificfeedback>
+    <questionnote format="html">
+      <text>\(Q={@Q@},\ P={@P@},\ C={@C@},\ \text{Best: }{@best_supp_code@}\ (\text{save }{@eld_savings@})\)</text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="concept">Rectangular Matrix Multiplication in Resource and Cost Allocation</p>
+<p id="description">Grade 11 CBC: Formulating 3x2 quantity and unit price matrices, computing C = Q^T P, and comparing supplier costs in Ksh. for two Kenyan boarding schools.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>1</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
+    <variantsselectionseed/>
+    <input>
+      <name>ansC</name>
+      <type>algebraic</type>
+      <tans>C</tans>
+      <boxsize>28</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>1</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>ansP</name>
+      <type>algebraic</type>
+      <tans>P</tans>
+      <boxsize>28</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>1</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>ansQ</name>
+      <type>algebraic</type>
+      <tans>Q</tans>
+      <boxsize>28</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>1</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>ansSave</name>
+      <type>algebraic</type>
+      <tans>eld_savings</tans>
+      <boxsize>14</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>1</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>ansSupp</name>
+      <type>dropdown</type>
+      <tans>dd_supp</tans>
+      <boxsize>20</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>0</mustverify>
+      <showvalidation>0</showvalidation>
+      <options/>
+    </input>
+    <prt>
+      <name>prtC</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Cost matrix C = Q^T P correct</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>materr2x2(ansC,C)</sans>
+        <tans>0</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtC-0-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prtC-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Computed P^T Q (transposed cost matrix)</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>materr2x2(ansC,CT)</sans>
+        <tans>0</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtC-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You computed \(P^{\mathsf{T}} Q\) (rows as suppliers, columns as schools) instead of \(Q^{\mathsf{T}} P\) (rows as schools, columns as suppliers). Take the transpose of your matrix.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtC-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Multiply \(Q^{\mathsf{T}}\) (\(2 \times 3\)) by \(P\) (\(3 \times 2\)) row by column to obtain a \(2 \times 2\) matrix.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prtDec</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct supplier selected</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansSupp</sans>
+        <tans>best_supp_code</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty/>
+        <truenextnode>1</truenextnode>
+        <trueanswernote>prtDec-0-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Correct supplier choice: <b>{@best_supp_name@}</b> has the lower total cost for Eldoret High.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prtDec-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Compare the two entries in the first row of \(C\) (Eldoret High): \(\text{Ksh. }{@cost_eld_u@}\) (Uasin Wholesalers) versus \(\text{Ksh. }{@cost_eld_l@}\) (Lakefront Distributors), and pick the smaller cost.</p>]]></text>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Correct positive savings amount for Eldoret High</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ansSave</sans>
+        <tans>eld_savings</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0.5</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtDec-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your weekly savings calculation of \(\text{Ksh. }{@eld_savings@}\) is exact.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prtDec-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Entered negative difference</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ansSave</sans>
+        <tans>-eld_savings</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>+</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtDec-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Savings should be entered as a positive amount: subtract the lower cost from the higher cost (\(\text{Ksh. }{@max(cost_eld_u, cost_eld_l)@} - \text{Ksh. }{@min(cost_eld_u, cost_eld_l)@}\)).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>+</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtDec-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Subtract the smaller Eldoret High total from the larger Eldoret High total in the first row of \(C\).</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prtP</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Unit price matrix P correct</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>materr3x2(ansP,P)</sans>
+        <tans>0</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtP-0-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prtP-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Entered P^T (2x3) instead of P (3x2)</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansP</sans>
+        <tans>PT</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtP-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You entered a \(2 \times 3\) matrix (suppliers as rows). Arrange \(P\) as a \(3 \times 2\) matrix with food items as rows and suppliers as columns.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtP-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Enter a \(3 \times 2\) matrix with rows for maize flour, beans, and cooking oil, and columns for Uasin Wholesalers and Lakefront Distributors.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prtQ</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Quantity matrix Q correct</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>materr3x2(ansQ,Q)</sans>
+        <tans>0</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtQ-0-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prtQ-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Entered Q^T (2x3) instead of Q (3x2)</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansQ</sans>
+        <tans>QT</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtQ-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You entered the transpose \(Q^{\mathsf{T}}\) (\(2 \times 3\)). Write \(Q\) as a \(3 \times 2\) matrix with food items as rows and schools as columns.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtQ-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Enter a \(3 \times 2\) matrix using <code>matrix([r1c1,r1c2],[r2c1,r2c2],[r3c1,r3c2])</code> with rows for maize flour, beans, and cooking oil.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>10101</deployedseed>
+    <deployedseed>20202</deployedseed>
+    <deployedseed>30303</deployedseed>
+    <deployedseed>40404</deployedseed>
+    <deployedseed>50505</deployedseed>
+    <deployedseed>60606</deployedseed>
+    <deployedseed>70707</deployedseed>
+    <deployedseed>80808</deployedseed>
+    <deployedseed>90909</deployedseed>
+    <deployedseed>11011</deployedseed>
+    <deployedseed>12012</deployedseed>
+    <deployedseed>13013</deployedseed>
+    <deployedseed>14014</deployedseed>
+    <deployedseed>15015</deployedseed>
+    <deployedseed>16016</deployedseed>
+    <deployedseed>17017</deployedseed>
+    <deployedseed>18018</deployedseed>
+    <deployedseed>19019</deployedseed>
+    <deployedseed>21021</deployedseed>
+    <deployedseed>22022</deployedseed>
+    <deployedseed>23023</deployedseed>
+    <deployedseed>24024</deployedseed>
+    <deployedseed>25025</deployedseed>
+    <deployedseed>26026</deployedseed>
+    <deployedseed>27027</deployedseed>
+    <deployedseed>1598398424</deployedseed>
+    <deployedseed>608722867</deployedseed>
+    <deployedseed>687629153</deployedseed>
+    <deployedseed>2144370576</deployedseed>
+    <deployedseed>481381758</deployedseed>
+    <deployedseed>1965176234</deployedseed>
+    <deployedseed>105163031</deployedseed>
+    <deployedseed>848171155</deployedseed>
+    <deployedseed>338072447</deployedseed>
+    <deployedseed>678550630</deployedseed>
+    <deployedseed>729156004</deployedseed>
+    <deployedseed>1541743138</deployedseed>
+    <deployedseed>149875196</deployedseed>
+    <deployedseed>876904154</deployedseed>
+    <deployedseed>1741866645</deployedseed>
+    <deployedseed>327775700</deployedseed>
+    <deployedseed>420182981</deployedseed>
+    <deployedseed>708496847</deployedseed>
+    <deployedseed>1039922314</deployedseed>
+    <deployedseed>1014556811</deployedseed>
+    <deployedseed>2129123273</deployedseed>
+    <deployedseed>1854859244</deployedseed>
+    <deployedseed>2025026663</deployedseed>
+    <deployedseed>1622866433</deployedseed>
+    <deployedseed>117094995</deployedseed>
+    <deployedseed>105119643</deployedseed>
+    <deployedseed>405428157</deployedseed>
+    <deployedseed>538534431</deployedseed>
+    <deployedseed>1826074399</deployedseed>
+    <deployedseed>261131364</deployedseed>
+    <deployedseed>1602576290</deployedseed>
+    <deployedseed>1423295568</deployedseed>
+    <deployedseed>629701532</deployedseed>
+    <deployedseed>1973114161</deployedseed>
+    <deployedseed>933678941</deployedseed>
+    <deployedseed>177963243</deployedseed>
+    <deployedseed>1449502150</deployedseed>
+    <deployedseed>160307134</deployedseed>
+    <deployedseed>942220169</deployedseed>
+    <deployedseed>1023949058</deployedseed>
+    <deployedseed>744597377</deployedseed>
+    <deployedseed>1460538450</deployedseed>
+    <deployedseed>797837389</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Teacher exact answers receive full marks</description>
+      <testinput>
+        <name>ansC</name>
+        <value>C</value>
+      </testinput>
+      <testinput>
+        <name>ansP</name>
+        <value>P</value>
+      </testinput>
+      <testinput>
+        <name>ansQ</name>
+        <value>Q</value>
+      </testinput>
+      <testinput>
+        <name>ansSave</name>
+        <value>eld_savings</value>
+      </testinput>
+      <testinput>
+        <name>ansSupp</name>
+        <value>best_supp_code</value>
+      </testinput>
+      <expected>
+        <name>prtC</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtC-0-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtDec</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtDec-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtP</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtP-0-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtQ</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtQ-0-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Transposed matrices Q^T, P^T, C^T trigger dimension feedback</description>
+      <testinput>
+        <name>ansC</name>
+        <value>CT</value>
+      </testinput>
+      <testinput>
+        <name>ansP</name>
+        <value>PT</value>
+      </testinput>
+      <testinput>
+        <name>ansQ</name>
+        <value>QT</value>
+      </testinput>
+      <testinput>
+        <name>ansSave</name>
+        <value>-eld_savings</value>
+      </testinput>
+      <testinput>
+        <name>ansSupp</name>
+        <value>best_supp_code</value>
+      </testinput>
+      <expected>
+        <name>prtC</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prtC-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtDec</name>
+        <expectedscore>0.5000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prtDec-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtP</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prtP-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtQ</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prtQ-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Wrong supplier and zero savings receive zero marks</description>
+      <testinput>
+        <name>ansC</name>
+        <value>matrix([0,0],[0,0])</value>
+      </testinput>
+      <testinput>
+        <name>ansP</name>
+        <value>matrix([0,0],[0,0],[0,0])</value>
+      </testinput>
+      <testinput>
+        <name>ansQ</name>
+        <value>matrix([0,0],[0,0],[0,0])</value>
+      </testinput>
+      <testinput>
+        <name>ansSave</name>
+        <value>0</value>
+      </testinput>
+      <testinput>
+        <name>ansSupp</name>
+        <value>wrong_supp_code</value>
+      </testinput>
+      <expected>
+        <name>prtC</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prtC-1-F</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtDec</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prtDec-2-F</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtP</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prtP-1-F</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtQ</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prtQ-1-F</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

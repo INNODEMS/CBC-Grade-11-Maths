@@ -1,0 +1,532 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Angles at the Bomas arena (INNODEMS)</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>The performance arena at Bomas of Kenya is a circle with centre \(O\). A straight road touches the arena at the entrance gate \(T\). Dancers walk in a straight line across the arena from \(T\) to the exit gate \(A\). The angle between the road and the path \(TA\), on the side of the short arc \(TA\), is \({@t@}^\circ\).</p>
+<p>A spectator sits at \(B\) on the long (major) arc, and a drummer sits at \(D\) on the short (minor) arc \(TA\).</p>
+
+<div style="text-align:center;" role="img" aria-label="A circle with centre O. A road is a tangent at T, at the bottom. The chord TA makes an angle of {#t#} degrees with the road. B is a point on the major arc and D a point on the minor arc; lines join B and D to T and to A.">
+[[jsxgraph width="420px" height="380px"]]
+var t = {#t#} * Math.PI / 180;
+var board = JXG.JSXGraph.initBoard(divid, {boundingbox: [-1.7, 1.4, 1.7, -1.5],
+    keepaspectratio: true, axis: false, showCopyright: false, showNavigation: false});
+
+function lbl(x, y, txt) {
+    board.create('text', [x, y, txt], {anchorX: 'middle', anchorY: 'middle', fontSize: 13, fixed: true, highlight: false,
+        cssStyle: 'color:#333;background-color:#fff;padding:0 2px;border-radius:3px;white-space:nowrap;'});
+}
+function pt(c, name, ox, oy) {
+    return board.create('point', c, {name: name, size: 2, fixed: true, fillColor: '#333', strokeColor: '#333',
+        label: {offset: [ox, oy], anchorX: 'middle', anchorY: 'middle'}});
+}
+
+var Tc = [0, -1], Ac = [Math.sin(2 * t), -Math.cos(2 * t)];
+var Bc = [Math.cos(150 * Math.PI / 180), Math.sin(150 * Math.PI / 180)], Dc = [Math.sin(t), -Math.cos(t)];
+board.create('circle', [[0, 0], 1], {strokeColor: '#178a8a', strokeWidth: 1.5, fixed: true});
+board.create('segment', [[-1.6, -1], [1.6, -1]], {strokeColor: '#333', strokeWidth: 2, fixed: true});
+board.create('segment', [Tc, Ac], {strokeColor: '#c0392b', strokeWidth: 1.5, fixed: true});
+board.create('segment', [Bc, Tc], {strokeColor: '#555', strokeWidth: 1, fixed: true});
+board.create('segment', [Bc, Ac], {strokeColor: '#555', strokeWidth: 1, fixed: true});
+board.create('segment', [Dc, Tc], {strokeColor: '#555', strokeWidth: 1, dash: 2, fixed: true});
+board.create('segment', [Dc, Ac], {strokeColor: '#555', strokeWidth: 1, dash: 2, fixed: true});
+pt([0, 0], 'O', -10, 8); pt(Tc, 'T', 0, -12); pt(Ac, 'A', 12, 6); pt(Bc, 'B', -12, 6); pt(Dc, 'D', 12, -6);
+lbl(0.5 * Math.cos(t / 2), -1 + 0.5 * Math.sin(t / 2) - 0.02, '{#t#}°');
+lbl(1.45, -0.9, 'road');
+[[/jsxgraph]]
+</div>
+
+<p>(a) Through what angle \(\angle TBA\) does the spectator turn to look from the entrance gate to the exit gate?</p>
+<div>\( \angle TBA = \) [[input:ans1]]\(^\circ\) [[validation:ans1]] [[feedback:prt1]]</div>
+<p>(b) Through what angle \(\angle TDA\) does the drummer turn?</p>
+<div>\( \angle TDA = \) [[input:ans2]]\(^\circ\) [[validation:ans2]] [[feedback:prt2]]</div>
+<p>(c) Find the angle \(\angle TOA\) at the centre of the arena.</p>
+<div>\( \angle TOA = \) [[input:ans3]]\(^\circ\) [[validation:ans3]] [[feedback:prt3]]</div>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>(a) By the alternate segment theorem, the angle between the tangent and the chord \(TA\) equals the angle that \(TA\) subtends at any point of the alternate segment. \(B\) is on the major arc, the segment on the other side of \(TA\), so \(\angle TBA = {@ta_b@}^\circ\). Every spectator on the major arc turns through the same angle.</p>
+<p>(b) \(TBAD\) is a cyclic quadrilateral, and \(B\) and \(D\) are opposite vertices. Opposite angles of a cyclic quadrilateral add up to \(180^\circ\), so \(\angle TDA = 180^\circ - {@ta_b@}^\circ = {@ta_d@}^\circ\).</p>
+<p>(c) The angle at the centre is twice the angle at the circumference standing on the same arc, so \(\angle TOA = 2\times{@ta_b@}^\circ = {@ta_o@}^\circ\).</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>3</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+    <stackversion>
+      <text>2026063000</text>
+    </stackversion>
+    <questionvariables>
+      <text>t : rand_with_step(32, 76, 2);    /* angle between the road (tangent at T) and the path TA; never 45 or 60 */
+ta_b : t;                          /* alternate segment theorem */
+ta_d : 180 - t;                    /* cyclic quadrilateral TBAD */
+ta_o : 2*t;                        /* angle at the centre */</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text/>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>\( t={@t@};\ TBA={@ta_b@},\ TDA={@ta_d@},\ TOA={@ta_o@} \)</text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Daniel Murunga</p><p id="concept"></p><p id="reviewer"></p><p id="reviewer"></p><p id="description">Given the angle between a tangent road and a chord across the circular Bomas arena, the student uses the alternate segment theorem, cyclic quadrilaterals and the angle at the centre to find the angles seen from the major arc, the minor arc and the centre.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[[[commonstring key="symbolicprtcorrectfeedback"/]] [[commonstring key="defaultprtcorrectfeedback"/]]]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[[[commonstring key="symbolicprtpartiallycorrectfeedback"/]] [[commonstring key="defaultprtpartiallycorrectfeedback"/]]]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[[[commonstring key="symbolicprtincorrectfeedback"/]] [[commonstring key="defaultprtincorrectfeedback"/]]]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
+    <variantsselectionseed/>
+    <input>
+      <name>ans1</name>
+      <type>numerical</type>
+      <tans>ta_b</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>numerical</type>
+      <tans>ta_d</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>ans3</name>
+      <type>numerical</type>
+      <tans>ta_o</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct TBA = t.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>ta_b</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-correct</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Gave 180 - t (the minor-arc angle).</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>180-t</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-supplement</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>That is the angle seen from the short arc. \(B\) is on the long arc, which is the alternate segment for the angle between the road and \(TA\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Gave 90 - t.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>90-t</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-complement</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>The angles are not complementary. By the alternate segment theorem, the angle at \(B\) is <em>equal</em> to the angle between the tangent and the chord.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-incorrect</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Use the alternate segment theorem: the angle between a tangent and a chord equals the angle in the alternate segment.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct TDA = 180 - t.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>ta_d</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-correct</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Gave t, as if D were in the alternate segment.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>t</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-same</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>\(D\) is on the short arc, not in the alternate segment, so its angle is not equal to the tangent-chord angle. \(TBAD\) is a cyclic quadrilateral.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-incorrect</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>\(T\), \(B\), \(A\) and \(D\) lie on the circle. What do opposite angles of a cyclic quadrilateral add up to?</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt3</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct TOA = 2t.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans3</sans>
+        <tans>ta_o</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-correct</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt3-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Gave t (forgot to double).</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans3</sans>
+        <tans>t</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-nodouble</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>That is the angle at the circumference. The angle at the centre, standing on the same arc, is twice as large.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-incorrect</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>The angle at the centre is twice the angle at the circumference that stands on the same arc \(TA\).</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1</deployedseed>
+    <deployedseed>2</deployedseed>
+    <deployedseed>3</deployedseed>
+    <deployedseed>4</deployedseed>
+    <deployedseed>5</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>All correct</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta_b</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_d</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta_o</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-correct</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Supplement at B, same angle at D, forgot to double</description>
+      <testinput>
+        <name>ans1</name>
+        <value>180-t</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>t</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>t</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-supplement</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt2-0-F | prt2-same</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt3-0-F | prt3-nodouble</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Complement at B, other wrong values</description>
+      <testinput>
+        <name>ans1</name>
+        <value>90-t</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_d+10</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta_o+10</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-complement</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt2-0-F | prt2-incorrect</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt3-0-F | prt3-incorrect</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description>Other wrong angle at B</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta_b+10</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_d</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta_o</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-incorrect</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-correct</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>5</testcase>
+      <description>A letter in the number box (invalid)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>b</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_d</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta_o</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-correct</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

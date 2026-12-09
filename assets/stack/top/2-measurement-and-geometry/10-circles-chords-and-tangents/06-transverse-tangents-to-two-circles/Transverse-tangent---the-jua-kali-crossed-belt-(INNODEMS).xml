@@ -1,0 +1,435 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Transverse tangent - the jua kali crossed belt (INNODEMS)</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>In a jua kali workshop, a lathe is driven by a <em>crossed</em> belt so that the two pulleys turn in opposite directions. Each straight section of the belt is a transverse common tangent to the two pulleys. The centres of the pulleys are \({@d@}\) cm apart, the large pulley has radius \({@R@}\) cm, and each straight section of the belt is \({@L@}\) cm long.</p>
+<div style="text-align:center;" role="img" aria-label=\"Two pulleys drawn as circles with centres A and B. The radius of the small pulley is marked r; the large pulley has radius {#R#} cm. The centres are {#d#} cm apart, and a straight section of crossed belt TT' of length {#L#} cm crosses between the pulleys.">
+[[jsxgraph width="480px" height="300px"]]
+var r = {#r#}, R = {#R#}, d = {#d#}, s = -1;
+var nx = (s > 0 ? (R - r) : -(R + r)) / d, ny = Math.sqrt(1 - nx * nx);
+var A = [0, 0], B = [d, 0];
+var T1 = [-r * nx, -r * ny], T2 = s > 0 ? [d - R * nx, -R * ny] : [d + R * nx, R * ny];
+var p = 0.12 * d + 0.4;
+var board = JXG.JSXGraph.initBoard(divid, {boundingbox: [-r - p, Math.max(r, R) + p, d + R + p, -Math.max(r, R) - p],
+    keepaspectratio: true, axis: false, showCopyright: false, showNavigation: false});
+function lbl(x, y, txt) {
+    board.create('text', [x, y, txt], {anchorX: 'middle', anchorY: 'middle', fontSize: 13, fixed: true, highlight: false,
+        cssStyle: 'color:#333;background-color:#fff;padding:0 2px;border-radius:3px;white-space:nowrap;'});
+}
+function pt(c, name, ox, oy) {
+    return board.create('point', c, {name: name, size: 2, fixed: true, fillColor: '#333', strokeColor: '#333',
+        label: {offset: [ox, oy], anchorX: 'middle', anchorY: 'middle'}});
+}
+board.create('circle', [A, r], {strokeColor: '#178a8a', strokeWidth: 1.5, fixed: true});
+board.create('circle', [B, R], {strokeColor: '#178a8a', strokeWidth: 1.5, fixed: true});
+board.create('segment', [T1, T2], {strokeColor: '#c0392b', strokeWidth: 2, fixed: true});
+board.create('segment', [A, T1], {strokeColor: '#555', strokeWidth: 1, fixed: true});
+board.create('segment', [B, T2], {strokeColor: '#555', strokeWidth: 1, fixed: true});
+board.create('segment', [A, B], {strokeColor: '#555', strokeWidth: 1, dash: 2, fixed: true});
+pt(A, 'A', -10, 8); pt(B, 'B', 10, 8); pt(T1, 'T', -10, -10); pt(T2, "T'", 12, s > 0 ? -10 : 10);
+lbl(d / 2, 0.06 * d + 0.3, '{#d#} cm');
+lbl((T1[0] + T2[0]) / 2, (T1[1] + T2[1]) / 2 - (s > 0 ? 0.06 * d + 0.3 : 0), '{#L#} cm');
+lbl(T1[0] / 2 - 0.05 * d - 0.3, T1[1] / 2, 'r = ?');
+lbl(d + (T2[0] - d) / 2 + 0.05 * d + 0.3, T2[1] / 2, '{#R#} cm');
+[[/jsxgraph]]
+</div>
+<p>(a) Find \(R + r\), the sum of the radii of the pulleys.</p>
+<div>\( R + r = \) [[input:ans1]]\(\text{ cm}\) [[validation:ans1]] [[feedback:prt1]]</div>
+<p>(b) Find the radius \(r\) of the small pulley.</p>
+<div>\( r = \) [[input:ans2]]\(\text{ cm}\) [[validation:ans2]] [[feedback:prt2]]</div>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>For a transverse common tangent, the line from \(A\) parallel to the belt makes a right-angled triangle with hypotenuse \(d\), one leg equal to the belt section \(L\), and the other leg equal to \(R + r\). So \(L^2 + (R + r)^2 = d^2\).</p>
+<p>(a) \[ (R + r)^2 = d^2 - L^2 = {@d@}^2 - {@L@}^2 = {@d^2 - L^2@}, \quad\text{so}\quad R + r = \sqrt{{@d^2 - L^2@}} = {@ta_s@}\text{ cm}. \]</p>
+<p>(b) \(r = {@ta_s@} - R = {@ta_s@} - {@R@} = {@ta_r@}\) cm.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>2</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+    <stackversion>
+      <text>2026063000</text>
+    </stackversion>
+    <questionvariables>
+      <text><![CDATA[/* Pythagorean triples [L, R + r, d] for a crossed belt, lengths in cm. */
+data : [[24,7,25],[40,9,41],[36,15,39],[48,14,50],[30,16,34],[20,21,29]];
+sel : rand(data);
+L : sel[1];
+s : sel[2];
+d : sel[3];
+r : rand_with_step(2, floor((s - 1)/2), 1);   /* small pulley, r < R */
+R : s - r;
+ta_s : s;                          /* R + r = sqrt(d^2 - L^2) */
+ta_r : r;
+wrong_lin : d - L;                 /* subtracted lengths, no Pythagoras */
+wrong_nosqrt : d^2 - L^2;          /* forgot the square root */
+wrong_add : s + R;                 /* added R instead of subtracting it */]]></text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text/>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>\( d={@d@},\ L={@L@},\ R={@R@};\ R+r={@ta_s@},\ r={@ta_r@} \)</text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Daniel Murunga</p><p id="concept"></p><p id="reviewer"></p><p id="reviewer"></p><p id="description">Given the distance between the centres of two pulleys, the length of a straight section of a crossed belt and the radius of the large pulley, the student uses the transverse common tangent to find the sum of the radii and the radius of the small pulley.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[[[commonstring key="symbolicprtcorrectfeedback"/]] [[commonstring key="defaultprtcorrectfeedback"/]]]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[[[commonstring key="symbolicprtpartiallycorrectfeedback"/]] [[commonstring key="defaultprtpartiallycorrectfeedback"/]]]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[[[commonstring key="symbolicprtincorrectfeedback"/]] [[commonstring key="defaultprtincorrectfeedback"/]]]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
+    <variantsselectionseed/>
+    <input>
+      <name>ans1</name>
+      <type>numerical</type>
+      <tans>ta_s</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>numerical</type>
+      <tans>ta_r</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct R + r.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>ta_s</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-correct</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Gave d - L.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>wrong_lin</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-linear</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You subtracted the lengths. The three lengths form a right-angled triangle, so use \((R + r)^2 = d^2 - L^2\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Forgot the square root.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>wrong_nosqrt</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-nosqrt</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You have found \((R + r)^2\). Take the square root.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-incorrect</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>The line through \(A\) parallel to the belt makes a right-angled triangle with hypotenuse \(d\) and legs \(L\) and \(R + r\).</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct r.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>ta_r</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-correct</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Gave R + r (forgot to subtract R).</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>ta_s</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-forgotR</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>That is \(R + r\), the sum of the radii. Subtract the large pulley radius \(R\) to find \(r\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Added R instead of subtracting it.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>wrong_add</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-added</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>If \(R + r = {@ta_s@}\), then \(r = {@ta_s@} - R\). You added \(R\) instead.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-incorrect</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>You know \(R + r\) from part (a) and the large pulley radius \(R\). Rearrange to find \(r\).</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1</deployedseed>
+    <deployedseed>2</deployedseed>
+    <deployedseed>3</deployedseed>
+    <deployedseed>4</deployedseed>
+    <deployedseed>5</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Both correct</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta_s</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_r</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Subtracted lengths, forgot to subtract R</description>
+      <testinput>
+        <name>ans1</name>
+        <value>wrong_lin</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_s</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-linear</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt2-0-F | prt2-forgotR</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Forgot the square root, added R</description>
+      <testinput>
+        <name>ans1</name>
+        <value>wrong_nosqrt</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>wrong_add</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-nosqrt</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt2-0-F | prt2-1-F | prt2-added</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description>Other wrong values</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta_s+1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_r+1</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-incorrect</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt2-0-F | prt2-1-F | prt2-incorrect</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>5</testcase>
+      <description>A letter in the number box (invalid)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta_s</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>q</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

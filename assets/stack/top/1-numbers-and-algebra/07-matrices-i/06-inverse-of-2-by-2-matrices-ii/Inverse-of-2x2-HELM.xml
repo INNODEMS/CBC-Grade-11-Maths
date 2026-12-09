@@ -2,89 +2,167 @@
 <quiz>
   <question type="stack">
     <name>
-      <text>Inverse of 2x2 HELM</text>
+      <text>Computing the inverses of three 2x2 matrices</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p class="HELM_exercise">Exercise</p>
-<p>Find the inverses of the following matrices</p>
-<p>\(A={@A@}\), \(B={@B@}\), \(C={@C@}\).</p>
-<ol class="HELM_parts">
-<li><div>\(A^{-1}=\) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</div></li>
-<li><div>\(B^{-1}=\) [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</div></li>
-<li><div>\(C^{-1}=\) [[input:ans3]] [[validation:ans3]] [[feedback:prt3]]</div></li>
+      <text><![CDATA[<p>Find the inverses of the following \(2 \times 2\) matrices:</p>
+<p>\[A = {@A@}, \qquad B = {@B@}, \qquad C = {@C@}.\]</p>
+<ol type="a">
+  <li style="margin-bottom: 1em;"><div>\(A^{-1} = \) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</div></li>
+  <li style="margin-bottom: 1em;"><div>\(B^{-1} = \) [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</div></li>
+  <li><div>\(C^{-1} = \) [[input:ans3]] [[validation:ans3]] [[feedback:prt3]]</div></li>
 </ol>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>Recall that the inverse of a \(2 \times 2\) matrix
-    \(A = {@matrixabcd@}\) is given by the formula</p>
-\[A^{-1} = \frac{1}{ad - bc} {@matrixdbca@}.\]
-<p>We apply this to each of the given matrices.</p>
+      <text><![CDATA[<p><b>Worked Solution:</b></p>
+<p>Recall that the inverse of an invertible \(2 \times 2\) matrix \(M = {@matrixabcd@}\) is given by the formula:</p>
+\[M^{-1} = \frac{1}{\det(M)}{@matrixdbca@} = \frac{1}{(a)(d) - (b)(c)}{@matrixdbca@}.\]
 
-<ol class="HELM_parts">
-    <li>For \(A = {@A@}\), we have
-        \[A^{-1} = \frac{1}{{@determinant(A)@}} {@preInv(A)@} = {@ta1@}.\]
-    </li>
-    <li>For \(B = {@B@}\), we have
-        \[B^{-1} = \frac{1}{{@determinant(B)@}} {@preInv(B)@} = {@ta2@}.\]
-    </li>
-    <li>For \(C = {@C@}\), we have
-        \[C^{-1} = \frac{1}{{@determinant(C)@}} {@preInv(C)@} = {@ta3@}.\]
-    </li>
-</ol>]]></text>
+<p><b>(a)</b> For \(A = {@A@}\):</p>
+\[
+\begin{aligned}
+\det(A) &= {@detA_step1@} = {@detA_step2@} = {@detA@} \\[6pt]
+A^{-1} &= \frac{1}{{@detA@}}{@adjA@} = {@unsimpA_tex@} = \boxed{{@ta1@}}
+\end{aligned}
+\]
+
+<p><b>(b)</b> For \(B = {@B@}\):</p>
+\[
+\begin{aligned}
+\det(B) &= {@detB_step1@} = {@detB_step2@} = {@detB@} \\[6pt]
+B^{-1} &= \frac{1}{{@detB@}}{@adjB@} = {@unsimpB_tex@} = \boxed{{@ta2@}}
+\end{aligned}
+\]
+
+<p><b>(c)</b> For \(C = {@C@}\):</p>
+\[
+\begin{aligned}
+\det(C) &= {@detC_step1@} = {@detC_step2@} = {@detC@} \\[6pt]
+C^{-1} &= \frac{1}{{@detC@}}{@adjC@} = {@unsimpC_tex@} = \boxed{{@ta3@}}
+\end{aligned}
+\]]]></text>
     </generalfeedback>
-    <defaultgrade>1</defaultgrade>
-    <penalty>0</penalty>
+    <defaultgrade>3</defaultgrade>
+    <penalty>0.1</penalty>
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
       <text>2026010500</text>
     </stackversion>
     <questionvariables>
-      <text>A:matrix([rand(4)+5,rand(4)+1],[rand(4)+1,rand(4)+5]);
-B:matrix([rand(9)+1,0],[0,rand(9)+1]);
+      <text><![CDATA[/* Pool definitions for high-variance invertible 2x2 matrices */
+diagA_pool : [4, 5, 6, 7, 8, 9];
+offA_pool  : [-4, -3, -2, -1, 1, 2, 3, 4];
+diagB_pool : [-9, -8, -7, -6, -5, -4, -3, -2, 2, 3, 4, 5, 6, 7, 8, 9];
+c_all_pool : [-4, -3, -2, -1, 0, 1, 2, 3, 4];
+c_nz_pool  : [-4, -3, -2, -1, 1, 2, 3, 4];
 
-p:matrix([0,2],[2,2]); q:matrix([2,0],[2,2]); r:matrix([2,2],[0,2]); s:matrix([2,2],[2,0]);
-t:matrix([2,0],[0,0]); u:matrix([0,2],[0,0]); v:matrix([0,0],[2,0]); w:matrix([0,0],[0,2]);
+/* Matrix A: general invertible 2x2 matrix with |det(A)| > 1 and a22 # +/- a11 */
+a11 : rand(diagA_pool);
+a12 : rand(offA_pool);
+a21 : rand(offA_pool);
+a22 : rand(sublist(diagA_pool, lambda([x],
+  not is(x = a11) and
+  not is(x = -a11) and
+  not is(a11*x - a12*a21 = 0) and
+  not is(abs(a11*x - a12*a21) = 1)
+)));
+A : matrix([a11, a12], [a21, a22]);
 
-Ca:matrix([-1,-1],[-1,-1]);
-Cb:[p,q,r,s,t,u,v,w];
-C:Ca+rand(Cb);
+/* Matrix B: invertible 2x2 diagonal matrix with b22 # +/- b11 */
+b11 : rand(diagB_pool);
+b22 : rand(delete(-b11, delete(b11, diagB_pool)));
+B : matrix([b11, 0], [0, b22]);
 
-ta1:invert(A);
-ta2:invert(B);
-ta3:invert(C);
+/* Matrix C: invertible 2x2 mixed-sign matrix with clean determinant */
+c11 : rand(c_nz_pool);
+c12 : rand(c_all_pool);
+c21 : rand(if is(c12 = 0) then c_nz_pool else c_all_pool);
+c22 : rand(sublist(c_nz_pool, lambda([x],
+  not is(x = c11) and
+  not is(x = -c11) and
+  not is(c11*x - c12*c21 = 0) and
+  not is(abs(c11*x - c12*c21) = 1) and
+  is(abs(c11*x - c12*c21) <= 12)
+)));
+C : matrix([c11, c12], [c21, c22]);
 
-/* Needed for answer */
-preInv(A) := matrix([A[2,2], -A[1,2]], [-A[2,1], A[1,1]]);
-preA: preInv(A);
-preB: preInv(B);
-preC: preInv(C);
+/* Determinants and adjugate matrices */
+detA : a11*a22 - a12*a21;
+detB : b11*b22;
+detC : c11*c22 - c12*c21;
 
-/* Needed for feedback */
-matrixabcd: matrix([a,b],[c,d]);
-matrixdbca: matrix([d,-b],[-c,a]);</text>
+adjA : matrix([a22, -a12], [-a21, a11]);
+adjB : matrix([b22, 0], [0, b11]);
+adjC : matrix([c22, -c12], [-c21, c11]);
+
+/* Exact inverses built directly as matrix(...) objects */
+ta1 : matrix([a22/detA, -a12/detA], [-a21/detA, a11/detA]);
+ta2 : matrix([b22/detB, 0], [0, b11/detB]);
+ta3 : matrix([c22/detC, -c12/detC], [-c21/detC, c11/detC]);
+
+/* Pre-evaluated distractors for PRT nodes and qtests */
+w1_neg    : matrix([-a11, -a12], [-a21, -a22]);
+w1_adj    : adjA;
+w1_nosign : matrix([a22/detA, a12/detA], [a21/detA, a11/detA]);
+w1_err    : matrix([a22/detA + 1, -a12/detA], [-a21/detA, a11/detA]);
+
+w2_neg    : matrix([-b11, 0], [0, -b22]);
+w2_adj    : adjB;
+w2_err    : matrix([b22/detB + 1, 0], [0, b11/detB]);
+
+w3_neg    : matrix([-c11, -c12], [-c21, -c22]);
+w3_adj    : adjC;
+w3_nosign : matrix([c22/detC, c12/detC], [c21/detC, c11/detC]);
+w3_err    : matrix([c22/detC + 1, -c12/detC], [-c21/detC, c11/detC]);
+
+/* Bracket-notation determinant and scalar multiplication LaTeX strings */
+det_step1_tex(M) := sconcat("(", M[1,1], ")(", M[2,2], ") - (", M[1,2], ")(", M[2,1], ")");
+det_step2_tex(M) := sconcat("(", M[1,1]*M[2,2], ") - (", M[1,2]*M[2,1], ")");
+unsimp_inv_tex(Adj, d) := sconcat(
+  "\\begin{bmatrix} ",
+  "\\frac{", Adj[1,1], "}{", d, "} & \\frac{", Adj[1,2], "}{", d, "} \\\\ ",
+  "\\frac{", Adj[2,1], "}{", d, "} & \\frac{", Adj[2,2], "}{", d, "}",
+  " \\end{bmatrix}"
+);
+
+detA_step1  : det_step1_tex(A);
+detA_step2  : det_step2_tex(A);
+unsimpA_tex : unsimp_inv_tex(adjA, detA);
+
+detB_step1  : det_step1_tex(B);
+detB_step2  : det_step2_tex(B);
+unsimpB_tex : unsimp_inv_tex(adjB, detB);
+
+detC_step1  : det_step1_tex(C);
+detC_step2  : det_step2_tex(C);
+unsimpC_tex : unsimp_inv_tex(adjC, detC);
+
+matrixabcd : matrix([a, b], [c, d]);
+matrixdbca : matrix([d, -b], [-c, a]);]]></text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
-    <questionnote format="moodle_auto_format">
-      <text>\[\bf A = {@A@}, B = {@B@}, C = {@C@}\] 
-\[A^{-1} = {@ta1@}, B^{-1} = {@ta2@},  C^{-1} = {@ta3@}\]</text>
+    <questionnote format="html">
+      <text>\[A = {@A@},\ B = {@B@},\ C = {@C@}\]
+\[A^{-1} = {@ta1@},\ B^{-1} = {@ta2@},\ C^{-1} = {@ta3@}\]</text>
     </questionnote>
-    <questiondescription format="moodle_auto_format">
-      <text/>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="concept">Inverse of 2 by 2 Matrices II (Determinant and Adjugate Formula)</p>
+<p id="description">Grade 11 CBE: Computing the inverses of three 2x2 matrices A, B, and C using the determinant ad - bc and scalar multiplication of the adjugate matrix.</p>]]></text>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
     <assumereal>0</assumereal>
     <prtcorrect format="html">
-      <text>Correct answer, well done.</text>
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
     </prtcorrect>
     <prtpartiallycorrect format="html">
-      <text>Your answer is partially correct.</text>
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
     </prtpartiallycorrect>
     <prtincorrect format="html">
-      <text>Incorrect answer.</text>
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
     </prtincorrect>
     <decimals>.</decimals>
     <scientificnotation>*10</scientificnotation>
@@ -95,6 +173,8 @@ matrixdbca: matrix([d,-b],[-c,a]);</text>
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
@@ -105,11 +185,11 @@ matrixdbca: matrix([d,-b],[-c,a]);</text>
       <insertstars>0</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
-      <forbidwords/>
+      <forbidwords>invert,adjoint,determinant</forbidwords>
       <allowwords/>
       <forbidfloat>1</forbidfloat>
-      <requirelowestterms>0</requirelowestterms>
-      <checkanswertype>0</checkanswertype>
+      <requirelowestterms>1</requirelowestterms>
+      <checkanswertype>1</checkanswertype>
       <mustverify>1</mustverify>
       <showvalidation>3</showvalidation>
       <options/>
@@ -123,11 +203,11 @@ matrixdbca: matrix([d,-b],[-c,a]);</text>
       <insertstars>0</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
-      <forbidwords/>
+      <forbidwords>invert,adjoint,determinant</forbidwords>
       <allowwords/>
       <forbidfloat>1</forbidfloat>
-      <requirelowestterms>0</requirelowestterms>
-      <checkanswertype>0</checkanswertype>
+      <requirelowestterms>1</requirelowestterms>
+      <checkanswertype>1</checkanswertype>
       <mustverify>1</mustverify>
       <showvalidation>3</showvalidation>
       <options/>
@@ -141,11 +221,11 @@ matrixdbca: matrix([d,-b],[-c,a]);</text>
       <insertstars>0</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
-      <forbidwords/>
+      <forbidwords>invert,adjoint,determinant</forbidwords>
       <allowwords/>
       <forbidfloat>1</forbidfloat>
-      <requirelowestterms>0</requirelowestterms>
-      <checkanswertype>0</checkanswertype>
+      <requirelowestterms>1</requirelowestterms>
+      <checkanswertype>1</checkanswertype>
       <mustverify>1</mustverify>
       <showvalidation>3</showvalidation>
       <options/>
@@ -156,28 +236,27 @@ matrixdbca: matrix([d,-b],[-c,a]);</text>
       <autosimplify>1</autosimplify>
       <feedbackstyle>1</feedbackstyle>
       <feedbackvariables>
-        <text>wronganswer1: ev(-A,simp);
-wronganswer2: zeromatrix(2,2);</text>
+        <text/>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
+        <description>Exact match with A^{-1}</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans1</sans>
         <tans>ta1</tans>
         <testoptions/>
         <quiet>1</quiet>
         <truescoremode>=</truescoremode>
-        <truescore>1</truescore>
-        <truepenalty/>
+        <truescore>1.0000000</truescore>
+        <truepenalty>0</truepenalty>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-1-T</trueanswernote>
         <truefeedback format="html">
           <text/>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
-        <falsescore>0</falsescore>
-        <falsepenalty/>
+        <falsescore>0.0000000</falsescore>
+        <falsepenalty>0</falsepenalty>
         <falsenextnode>1</falsenextnode>
         <falseanswernote>prt1-1-F</falseanswernote>
         <falsefeedback format="html">
@@ -186,23 +265,23 @@ wronganswer2: zeromatrix(2,2);</text>
       </node>
       <node>
         <name>1</name>
-        <description/>
+        <description>Check if student entered -A</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans1</sans>
-        <tans>wronganswer1</tans>
+        <tans>w1_neg</tans>
         <testoptions/>
         <quiet>1</quiet>
-        <truescoremode>-</truescoremode>
-        <truescore>0</truescore>
-        <truepenalty/>
+        <truescoremode>=</truescoremode>
+        <truescore>0.0000000</truescore>
+        <truepenalty>0.1</truepenalty>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-2-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>It appears you have given the matrix \(-A\)! This is not the inverse matrix. Recall the inverse of a 2 \(\times\) 2 matrix \[{@matrixabcd@}\]&nbsp;is \[\frac{1}{ad-bc}{@matrixdbca@}.\] Please try part (a) again!</p>]]></text>
+          <text><![CDATA[<p>You entered \(-A\), which is the additive negative rather than the matrix inverse \(A^{-1}\). Use \(A^{-1} = \frac{1}{(a)(d) - (b)(c)}{@matrixdbca@}\).</p>]]></text>
         </truefeedback>
-        <falsescoremode>+</falsescoremode>
-        <falsescore>0</falsescore>
-        <falsepenalty/>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0.0000000</falsescore>
+        <falsepenalty>0</falsepenalty>
         <falsenextnode>2</falsenextnode>
         <falseanswernote>prt1-2-F</falseanswernote>
         <falsefeedback format="html">
@@ -211,27 +290,52 @@ wronganswer2: zeromatrix(2,2);</text>
       </node>
       <node>
         <name>2</name>
-        <description/>
+        <description>Check if student forgot to divide by det(A)</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans1</sans>
-        <tans>preA</tans>
+        <tans>w1_adj</tans>
         <testoptions/>
         <quiet>1</quiet>
-        <truescoremode>-</truescoremode>
-        <truescore>0</truescore>
-        <truepenalty/>
+        <truescoremode>=</truescoremode>
+        <truescore>0.0000000</truescore>
+        <truepenalty>0.1</truepenalty>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-3-T</trueanswernote>
         <truefeedback format="html">
-          <text>Did you forget to divide each term by \(ad - bc\)? Remember the formula for the inverse is \[A^{-1} = \frac{1}{ad - bc} {@matrixdbca@}\]</text>
+          <text><![CDATA[<p>You formed the adjugate matrix correctly, but forgot to multiply by \(\frac{1}{\det(A)} = \frac{1}{{@detA@}}\).</p>]]></text>
         </truefeedback>
-        <falsescoremode>+</falsescoremode>
-        <falsescore>0</falsescore>
-        <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0.0000000</falsescore>
+        <falsepenalty>0</falsepenalty>
+        <falsenextnode>3</falsenextnode>
         <falseanswernote>prt1-3-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>Check if student forgot to negate off-diagonal entries b and c</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>w1_nosign</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.0000000</truescore>
+        <truepenalty>0.1</truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Remember to negate the off-diagonal entries \(b\) and \(c\) when forming \({@matrixdbca@}\) before multiplying by \(\frac{1}{{@detA@}}\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0.0000000</falsescore>
+        <falsepenalty>0.1</falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Compute \(\det(A) = (a)(d) - (b)(c)\), swap the main diagonal entries \(a\) and \(d\), negate \(b\) and \(c\), and multiply every entry by \(\frac{1}{\det(A)}\).</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -241,27 +345,27 @@ wronganswer2: zeromatrix(2,2);</text>
       <autosimplify>1</autosimplify>
       <feedbackstyle>1</feedbackstyle>
       <feedbackvariables>
-        <text>wronganswer3: ev(-B,simp);</text>
+        <text/>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
+        <description>Exact match with B^{-1}</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans2</sans>
         <tans>ta2</tans>
         <testoptions/>
         <quiet>1</quiet>
         <truescoremode>=</truescoremode>
-        <truescore>1</truescore>
-        <truepenalty/>
+        <truescore>1.0000000</truescore>
+        <truepenalty>0</truepenalty>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt2-1-T</trueanswernote>
         <truefeedback format="html">
           <text/>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
-        <falsescore>0</falsescore>
-        <falsepenalty/>
+        <falsescore>0.0000000</falsescore>
+        <falsepenalty>0</falsepenalty>
         <falsenextnode>1</falsenextnode>
         <falseanswernote>prt2-1-F</falseanswernote>
         <falsefeedback format="html">
@@ -270,23 +374,23 @@ wronganswer2: zeromatrix(2,2);</text>
       </node>
       <node>
         <name>1</name>
-        <description/>
+        <description>Check if student entered -B</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans2</sans>
-        <tans>wronganswer3</tans>
+        <tans>w2_neg</tans>
         <testoptions/>
         <quiet>1</quiet>
-        <truescoremode>+</truescoremode>
-        <truescore>0</truescore>
-        <truepenalty/>
+        <truescoremode>=</truescoremode>
+        <truescore>0.0000000</truescore>
+        <truepenalty>0.1</truepenalty>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt2-2-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>It appears you have given the matrix \(-B\)! This is not the inverse matrix. Recall the inverse of a 2 \(\times\) 2 matrix \[{@matrixabcd@}\]&nbsp;is \[\frac{1}{ad-bc}{@matrixdbca@}.\] Please try part (b) again!<br></p>]]></text>
+          <text><![CDATA[<p>You entered \(-B\), which is the additive negative rather than \(B^{-1}\). Apply \(B^{-1} = \frac{1}{(a)(d) - (b)(c)}{@matrixdbca@}\).</p>]]></text>
         </truefeedback>
-        <falsescoremode>-</falsescoremode>
-        <falsescore>0</falsescore>
-        <falsepenalty/>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0.0000000</falsescore>
+        <falsepenalty>0</falsepenalty>
         <falsenextnode>2</falsenextnode>
         <falseanswernote>prt2-2-F</falseanswernote>
         <falsefeedback format="html">
@@ -295,27 +399,27 @@ wronganswer2: zeromatrix(2,2);</text>
       </node>
       <node>
         <name>2</name>
-        <description/>
+        <description>Check if student forgot to divide by det(B)</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans2</sans>
-        <tans>preB</tans>
+        <tans>w2_adj</tans>
         <testoptions/>
         <quiet>1</quiet>
-        <truescoremode>+</truescoremode>
-        <truescore>0</truescore>
-        <truepenalty/>
+        <truescoremode>=</truescoremode>
+        <truescore>0.0000000</truescore>
+        <truepenalty>0.1</truepenalty>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt2-3-T</trueanswernote>
         <truefeedback format="html">
-          <text>Did you forget to divide each term by \(ad - bc\)? Remember the formula for the inverse is \[A^{-1} = \frac{1}{ad - bc} {@matrixdbca@}\]</text>
+          <text><![CDATA[<p>You swapped the diagonal entries, but forgot to multiply by \(\frac{1}{\det(B)} = \frac{1}{{@detB@}}\).</p>]]></text>
         </truefeedback>
-        <falsescoremode>-</falsescoremode>
-        <falsescore>0</falsescore>
-        <falsepenalty/>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0.0000000</falsescore>
+        <falsepenalty>0.1</falsepenalty>
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt2-3-F</falseanswernote>
         <falsefeedback format="html">
-          <text/>
+          <text><![CDATA[<p>Compute \(\det(B) = (a)(d) - (b)(c)\), swap \(a\) and \(d\), and multiply by \(\frac{1}{\det(B)}\) (each non-zero diagonal entry becomes its reciprocal).</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -325,27 +429,27 @@ wronganswer2: zeromatrix(2,2);</text>
       <autosimplify>1</autosimplify>
       <feedbackstyle>1</feedbackstyle>
       <feedbackvariables>
-        <text>wronganswer4: ev(-C,simp);</text>
+        <text/>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
+        <description>Exact match with C^{-1}</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans3</sans>
         <tans>ta3</tans>
         <testoptions/>
         <quiet>1</quiet>
         <truescoremode>=</truescoremode>
-        <truescore>1</truescore>
-        <truepenalty/>
+        <truescore>1.0000000</truescore>
+        <truepenalty>0</truepenalty>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt3-1-T</trueanswernote>
         <truefeedback format="html">
           <text/>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
-        <falsescore>0</falsescore>
-        <falsepenalty/>
+        <falsescore>0.0000000</falsescore>
+        <falsepenalty>0</falsepenalty>
         <falsenextnode>1</falsenextnode>
         <falseanswernote>prt3-1-F</falseanswernote>
         <falsefeedback format="html">
@@ -354,23 +458,23 @@ wronganswer2: zeromatrix(2,2);</text>
       </node>
       <node>
         <name>1</name>
-        <description/>
+        <description>Check if student entered -C</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans3</sans>
-        <tans>wronganswer4</tans>
+        <tans>w3_neg</tans>
         <testoptions/>
         <quiet>1</quiet>
-        <truescoremode>+</truescoremode>
-        <truescore>0</truescore>
-        <truepenalty/>
+        <truescoremode>=</truescoremode>
+        <truescore>0.0000000</truescore>
+        <truepenalty>0.1</truepenalty>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt3-2-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>It appears you have given the matrix \(-C\)! This is not the inverse matrix. Recall the inverse of a 2 \(\times\) 2 matrix \[{@matrixabcd@}\]&nbsp;is \[\frac{1}{ad-bc}{@matrixdbca@}.\] Please try part (c) again!<br></p>]]></text>
+          <text><![CDATA[<p>You entered \(-C\), which is the additive negative rather than \(C^{-1}\). Use \(C^{-1} = \frac{1}{(a)(d) - (b)(c)}{@matrixdbca@}\).</p>]]></text>
         </truefeedback>
-        <falsescoremode>-</falsescoremode>
-        <falsescore>0</falsescore>
-        <falsepenalty/>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0.0000000</falsescore>
+        <falsepenalty>0</falsepenalty>
         <falsenextnode>2</falsenextnode>
         <falseanswernote>prt3-2-F</falseanswernote>
         <falsefeedback format="html">
@@ -379,27 +483,52 @@ wronganswer2: zeromatrix(2,2);</text>
       </node>
       <node>
         <name>2</name>
-        <description/>
+        <description>Check if student forgot to divide by det(C)</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans3</sans>
-        <tans>preC</tans>
+        <tans>w3_adj</tans>
         <testoptions/>
         <quiet>1</quiet>
-        <truescoremode>+</truescoremode>
-        <truescore>0</truescore>
-        <truepenalty/>
+        <truescoremode>=</truescoremode>
+        <truescore>0.0000000</truescore>
+        <truepenalty>0.1</truepenalty>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt3-3-T</trueanswernote>
         <truefeedback format="html">
-          <text>Did you forget to divide each term by \(ad - bc\)? Remember the formula for the inverse is \[A^{-1} = \frac{1}{ad - bc} {@matrixdbca@}\]</text>
+          <text><![CDATA[<p>You formed the adjugate matrix correctly, but forgot to multiply by \(\frac{1}{\det(C)} = \frac{1}{{@detC@}}\).</p>]]></text>
         </truefeedback>
-        <falsescoremode>-</falsescoremode>
-        <falsescore>0</falsescore>
-        <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0.0000000</falsescore>
+        <falsepenalty>0</falsepenalty>
+        <falsenextnode>3</falsenextnode>
         <falseanswernote>prt3-3-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description>Check if student forgot to negate off-diagonal entries b and c</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>w3_nosign</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0.0000000</truescore>
+        <truepenalty>0.1</truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Remember to negate the off-diagonal entries \(b\) and \(c\) when forming \({@matrixdbca@}\) before multiplying by \(\frac{1}{{@detC@}}\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0.0000000</falsescore>
+        <falsepenalty>0.1</falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Check your signs in \(\det(C) = (a)(d) - (b)(c)\) and in \({@matrixdbca@}\), then multiply every entry by \(\frac{1}{\det(C)}\).</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -413,9 +542,71 @@ wronganswer2: zeromatrix(2,2);</text>
     <deployedseed>778843748</deployedseed>
     <deployedseed>291531524</deployedseed>
     <deployedseed>1819291261</deployedseed>
+    <deployedseed>1001</deployedseed>
+    <deployedseed>2002</deployedseed>
+    <deployedseed>3003</deployedseed>
+    <deployedseed>4004</deployedseed>
+    <deployedseed>5005</deployedseed>
+    <deployedseed>6006</deployedseed>
+    <deployedseed>7007</deployedseed>
+    <deployedseed>8008</deployedseed>
+    <deployedseed>9009</deployedseed>
+    <deployedseed>10010</deployedseed>
+    <deployedseed>11011</deployedseed>
+    <deployedseed>12012</deployedseed>
+    <deployedseed>13013</deployedseed>
+    <deployedseed>14014</deployedseed>
+    <deployedseed>15015</deployedseed>
+    <deployedseed>1724458843</deployedseed>
+    <deployedseed>1087594018</deployedseed>
+    <deployedseed>1680875020</deployedseed>
+    <deployedseed>1788709747</deployedseed>
+    <deployedseed>1872132663</deployedseed>
+    <deployedseed>1644703300</deployedseed>
+    <deployedseed>124495755</deployedseed>
+    <deployedseed>2103420682</deployedseed>
+    <deployedseed>2002639017</deployedseed>
+    <deployedseed>1707191176</deployedseed>
+    <deployedseed>1491880466</deployedseed>
+    <deployedseed>2069058730</deployedseed>
+    <deployedseed>239252382</deployedseed>
+    <deployedseed>788452562</deployedseed>
+    <deployedseed>1534573989</deployedseed>
+    <deployedseed>1445679003</deployedseed>
+    <deployedseed>913344984</deployedseed>
+    <deployedseed>846477264</deployedseed>
+    <deployedseed>1062862414</deployedseed>
+    <deployedseed>550738448</deployedseed>
+    <deployedseed>1663087888</deployedseed>
+    <deployedseed>978988268</deployedseed>
+    <deployedseed>2128548888</deployedseed>
+    <deployedseed>840989806</deployedseed>
+    <deployedseed>540661788</deployedseed>
+    <deployedseed>1704901843</deployedseed>
+    <deployedseed>171643671</deployedseed>
+    <deployedseed>817955541</deployedseed>
+    <deployedseed>1946797028</deployedseed>
+    <deployedseed>346741841</deployedseed>
+    <deployedseed>793979400</deployedseed>
+    <deployedseed>1372227513</deployedseed>
+    <deployedseed>571296451</deployedseed>
+    <deployedseed>1847142905</deployedseed>
+    <deployedseed>1559872355</deployedseed>
+    <deployedseed>1534174688</deployedseed>
+    <deployedseed>710830071</deployedseed>
+    <deployedseed>1695903487</deployedseed>
+    <deployedseed>1745481418</deployedseed>
+    <deployedseed>1784180280</deployedseed>
+    <deployedseed>2056643980</deployedseed>
+    <deployedseed>1138591501</deployedseed>
+    <deployedseed>943741140</deployedseed>
+    <deployedseed>1526408045</deployedseed>
+    <deployedseed>766678692</deployedseed>
+    <deployedseed>1456487540</deployedseed>
+    <deployedseed>328921464</deployedseed>
     <qtest>
       <testcase>1</testcase>
-      <description/>
+      <description>All three inverses correct</description>
       <testinput>
         <name>ans1</name>
         <value>ta1</value>
@@ -449,70 +640,138 @@ wronganswer2: zeromatrix(2,2);</text>
     </qtest>
     <qtest>
       <testcase>2</testcase>
-      <description/>
+      <description>Negated matrices -A, -B, -C</description>
       <testinput>
         <name>ans1</name>
-        <value>ev(-A,simp)</value>
+        <value>w1_neg</value>
       </testinput>
       <testinput>
         <name>ans2</name>
-        <value>ev(-B,simp)</value>
+        <value>w2_neg</value>
       </testinput>
       <testinput>
         <name>ans3</name>
-        <value>ev(-C,simp)</value>
+        <value>w3_neg</value>
       </testinput>
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedpenalty>0.1000000</expectedpenalty>
         <expectedanswernote>prt1-2-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedpenalty>0.1000000</expectedpenalty>
         <expectedanswernote>prt2-2-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt3</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedpenalty>0.1000000</expectedpenalty>
         <expectedanswernote>prt3-2-T</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
       <testcase>3</testcase>
-      <description/>
+      <description>Adjugate matrices without dividing by determinant</description>
       <testinput>
         <name>ans1</name>
-        <value>ev(ta1+1,simp)</value>
+        <value>w1_adj</value>
       </testinput>
       <testinput>
         <name>ans2</name>
-        <value>ev(ta2+1,simp)</value>
+        <value>w2_adj</value>
       </testinput>
       <testinput>
         <name>ans3</name>
-        <value>ev(ta3+1,simp)</value>
+        <value>w3_adj</value>
       </testinput>
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-3-F</expectedanswernote>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-3-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
         <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt2-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt3-3-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description>Missing sign flips on b and c in parts (a) and (c)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>w1_nosign</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>w3_nosign</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-4-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt3-4-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>5</testcase>
+      <description>Generic wrong matrices in all three parts</description>
+      <testinput>
+        <name>ans1</name>
+        <value>w1_err</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>w2_err</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>w3_err</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-4-F</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
         <expectedanswernote>prt2-3-F</expectedanswernote>
       </expected>
       <expected>
         <name>prt3</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt3-3-F</expectedanswernote>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt3-4-F</expectedanswernote>
       </expected>
     </qtest>
   </question>

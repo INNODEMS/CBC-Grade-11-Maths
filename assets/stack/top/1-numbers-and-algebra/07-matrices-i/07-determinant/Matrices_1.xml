@@ -2,38 +2,71 @@
 <quiz>
   <question type="stack">
     <name>
-      <text>Matrices_1</text>
+      <text>Evaluating a 2x2 matrix determinant from an index rule</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>A 2 by 2 matrix \[{\bf A} = [a_{ij}]\] has \[a_{ij}= {@nia@} i - {@nja@} j.\] What is \(\det({\bf A})\)? <br /> [[input:ans1]] [[validation:ans1]]</p>]]></text>
+      <text><![CDATA[<p>A \(2 \times 2\) matrix \(A = [a_{ij}]\) is defined by the rule</p>
+\[a_{ij} = {@nia@}i - {@nja@}j\]
+<p>for \(i, j \in \{1, 2\}\). Find \(\det(A)\). <em>(Enter your answer as a single integer, such as <code>24</code> or <code>-12</code>.)</em></p>
+<p>\(\det(A) =\) [[input:ans1]] [[validation:ans1]] [[feedback:Result]]</p>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>The matrix \({\bf A}\) is \({@amatrix@}={@abcdmatrix@}\) <br /><br />The determinant is defined as \(ad-bc\). Therefore \(\det({\bf A})={@correctanswer@}\)</p>]]></text>
+      <text><![CDATA[<p><b>Worked Solution:</b></p>
+<p>First, substitute \(i, j \in \{1, 2\}\) into \(a_{ij} = {@nia@}i - {@nja@}j\) to find each entry of \(A\):</p>
+<ul>
+  <li>\(a_{11} = {@nia@}(1) - {@nja@}(1) = {@a11@}\)</li>
+  <li>\(a_{12} = {@nia@}(1) - {@nja@}(2) = {@a12@}\)</li>
+  <li>\(a_{21} = {@nia@}(2) - {@nja@}(1) = {@a21@}\)</li>
+  <li>\(a_{22} = {@nia@}(2) - {@nja@}(2) = {@a22@}\)</li>
+</ul>
+<p>This gives the matrix</p>
+\[A = {@amatrix@}.\]
+<p>Using \(\det\begin{bmatrix} a_{11} & a_{12} \\ a_{21} & a_{22} \end{bmatrix} = a_{11}a_{22} - a_{12}a_{21}\), we compute:</p>
+\[
+\begin{aligned}
+\det(A) &= ({@a11@})({@a22@}) - ({@a12@})({@a21@}) \\[4pt]
+        &= ({@prod1@}) - ({@prod2@}) \\[4pt]
+        &= \boxed{{@correctanswer@}}.
+\end{aligned}
+\]]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0</penalty>
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
-      <text/>
+      <text>2026063000</text>
     </stackversion>
     <questionvariables>
-      <text>nia:rand(3)+2;
-  nja:rand(3)+5;
-  amatrix:matrix([nia-nja,nia-2*nja],[2*nia-nja,2*nia-2*nja]);
-  abcdmatrix:matrix([a,b],[c,d]);
-  correctanswer:determinant(amatrix);
-  wrong1:amatrix[1,2]*amatrix[2,1]-amatrix[1,1]*amatrix[2,2];
-  wrong2:amatrix[1,1]*amatrix[2,2]+amatrix[1,2]*amatrix[2,1];</text>
+      <text>/* 11 x 10 - 10 = 100 unique, non-degenerate variants with distinct distractors */
+nia_pool : [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+nja_pool : [2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+
+nia : rand(nia_pool);
+nja : rand(sublist(nja_pool, lambda([x], x # nia and x # 2*nia and 2*x # nia)));
+
+a11 : nia*(1) - nja*(1);
+a12 : nia*(1) - nja*(2);
+a21 : nia*(2) - nja*(1);
+a22 : nia*(2) - nja*(2);
+
+amatrix : matrix([a11, a12], [a21, a22]);
+prod1 : a11*a22;
+prod2 : a12*a21;
+correctanswer : prod1 - prod2;
+
+wrong1 : prod2 - prod1;
+wrong2 : prod1 + prod2;</text>
     </questionvariables>
     <specificfeedback format="html">
-      <text><![CDATA[<p>[[feedback:Result]]</p>]]></text>
-    </specificfeedback>
-    <questionnote format="moodle_auto_format">
-      <text>\({\bf A} = {@amatrix@}, \det({\bf A})={@correctanswer@}\)</text>
-    </questionnote>
-    <questiondescription format="moodle_auto_format">
       <text/>
+    </specificfeedback>
+    <questionnote format="html">
+      <text>\(a_{ij} = {@nia@}i - {@nja@}j,\ A = {@amatrix@},\ \det(A) = {@correctanswer@}\)</text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="concept">Determinants of 2x2 Matrices from Index Notation</p>
+<p id="description">Grade 11 CBE: Constructing a 2x2 matrix from a linear index formula a_{ij} and evaluating its determinant (100 unique variants).</p>]]></text>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
@@ -56,12 +89,14 @@
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
       <type>algebraic</type>
       <tans>correctanswer</tans>
-      <boxsize>20</boxsize>
+      <boxsize>10</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -69,10 +104,10 @@
       <forbidwords>determinant</forbidwords>
       <allowwords/>
       <forbidfloat>1</forbidfloat>
-      <requirelowestterms>1</requirelowestterms>
+      <requirelowestterms>0</requirelowestterms>
       <checkanswertype>1</checkanswertype>
       <mustverify>1</mustverify>
-      <showvalidation>1</showvalidation>
+      <showvalidation>3</showvalidation>
       <options/>
     </input>
     <prt>
@@ -85,17 +120,17 @@
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
+        <description>Check exact determinant value</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans1</sans>
         <tans>correctanswer</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1.0000000</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
-        <trueanswernote>Result-0-T </trueanswernote>
+        <trueanswernote>Result-0-T</trueanswernote>
         <truefeedback format="html">
           <text/>
         </truefeedback>
@@ -103,72 +138,127 @@
         <falsescore>0.0000000</falsescore>
         <falsepenalty/>
         <falsenextnode>1</falsenextnode>
-        <falseanswernote>Result-0-F </falseanswernote>
+        <falseanswernote>Result-0-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
       </node>
       <node>
         <name>1</name>
-        <description/>
+        <description>Check reversed diagonal subtraction</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans1</sans>
         <tans>wrong1</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>0.0000000</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
-        <trueanswernote>Result-1-T </trueanswernote>
+        <trueanswernote>Result-1-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>The determinant is \(a_{11}a_{22}-a_{12}a_{21}\). You appear to have calculated \(a_{12}a_{21}-a_{11}a_{22}\)</p>]]></text>
+          <text><![CDATA[<p>The determinant is \(a_{11}a_{22} - a_{12}a_{21}\). Check your subtraction order: \(({@a11@})({@a22@}) - ({@a12@})({@a21@})\).</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0.0000000</falsescore>
         <falsepenalty/>
         <falsenextnode>2</falsenextnode>
-        <falseanswernote>Result-1-F </falseanswernote>
+        <falseanswernote>Result-1-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
       </node>
       <node>
         <name>2</name>
-        <description/>
+        <description>Check added diagonal products</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans1</sans>
         <tans>wrong2</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>0.0000000</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
-        <trueanswernote>Result-2-T </trueanswernote>
+        <trueanswernote>Result-2-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>You appear to have calculated \(a_{11}a_{22}+a_{12}a_{21}\)</p>]]></text>
+          <text><![CDATA[<p>You added the two diagonal products instead of subtracting: compute \(({@a11@})({@a22@}) - ({@a12@})({@a21@})\).</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0.0000000</falsescore>
         <falsepenalty/>
         <falsenextnode>-1</falsenextnode>
-        <falseanswernote>Result-2-F </falseanswernote>
+        <falseanswernote>Result-2-F</falseanswernote>
         <falsefeedback format="html">
-          <text/>
+          <text><![CDATA[<p>First find the entries of \(A = {@amatrix@}\) from \(a_{ij} = {@nia@}i - {@nja@}j\), then evaluate \(({@a11@})({@a22@}) - ({@a12@})({@a21@})\).</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
-    <deployedseed>67401420</deployedseed>
-    <deployedseed>1095478278</deployedseed>
-    <deployedseed>1189016531</deployedseed>
-    <deployedseed>1514671103</deployedseed>
-    <deployedseed>1846302491</deployedseed>
-    <deployedseed>1438000693</deployedseed>
-    <deployedseed>399076559</deployedseed>
+    <deployedseed>10101</deployedseed>
+    <deployedseed>20202</deployedseed>
+    <deployedseed>30303</deployedseed>
+    <deployedseed>40404</deployedseed>
+    <deployedseed>50505</deployedseed>
+    <deployedseed>60606</deployedseed>
+    <deployedseed>70707</deployedseed>
+    <deployedseed>80808</deployedseed>
+    <deployedseed>90909</deployedseed>
+    <deployedseed>11011</deployedseed>
+    <deployedseed>12012</deployedseed>
+    <deployedseed>13013</deployedseed>
+    <deployedseed>14014</deployedseed>
+    <deployedseed>15015</deployedseed>
+    <deployedseed>16016</deployedseed>
+    <deployedseed>17017</deployedseed>
+    <deployedseed>18018</deployedseed>
+    <deployedseed>19019</deployedseed>
+    <deployedseed>21021</deployedseed>
+    <deployedseed>22022</deployedseed>
+    <deployedseed>23023</deployedseed>
+    <deployedseed>24024</deployedseed>
+    <deployedseed>25025</deployedseed>
+    <deployedseed>26026</deployedseed>
+    <deployedseed>27027</deployedseed>
+    <deployedseed>1643023934</deployedseed>
+    <deployedseed>1027137479</deployedseed>
+    <deployedseed>1299706419</deployedseed>
+    <deployedseed>1167256560</deployedseed>
+    <deployedseed>851650611</deployedseed>
+    <deployedseed>739990588</deployedseed>
+    <deployedseed>1772798582</deployedseed>
+    <deployedseed>1501783946</deployedseed>
+    <deployedseed>1886687428</deployedseed>
+    <deployedseed>1467027451</deployedseed>
+    <deployedseed>1890785427</deployedseed>
+    <deployedseed>168925964</deployedseed>
+    <deployedseed>116777214</deployedseed>
+    <deployedseed>443942308</deployedseed>
+    <deployedseed>2055423347</deployedseed>
+    <deployedseed>802930310</deployedseed>
+    <deployedseed>489651688</deployedseed>
+    <deployedseed>2022336530</deployedseed>
+    <deployedseed>1675291463</deployedseed>
+    <deployedseed>2128963857</deployedseed>
+    <deployedseed>1406774730</deployedseed>
+    <deployedseed>1443082412</deployedseed>
+    <deployedseed>365396895</deployedseed>
+    <deployedseed>396470790</deployedseed>
+    <deployedseed>1785266912</deployedseed>
+    <deployedseed>212393476</deployedseed>
+    <deployedseed>1489681250</deployedseed>
+    <deployedseed>1927565484</deployedseed>
+    <deployedseed>103048839</deployedseed>
+    <deployedseed>1135588829</deployedseed>
+    <deployedseed>1970111662</deployedseed>
+    <deployedseed>1031093087</deployedseed>
+    <deployedseed>1040874165</deployedseed>
+    <deployedseed>1737999586</deployedseed>
+    <deployedseed>1036139728</deployedseed>
+    <deployedseed>1596480851</deployedseed>
+    <deployedseed>1557677548</deployedseed>
     <qtest>
       <testcase>1</testcase>
-      <description/>
+      <description>Exact determinant answer</description>
       <testinput>
         <name>ans1</name>
         <value>correctanswer</value>
@@ -182,7 +272,7 @@
     </qtest>
     <qtest>
       <testcase>2</testcase>
-      <description/>
+      <description>Reversed diagonal subtraction wrong1</description>
       <testinput>
         <name>ans1</name>
         <value>wrong1</value>
@@ -196,7 +286,7 @@
     </qtest>
     <qtest>
       <testcase>3</testcase>
-      <description/>
+      <description>Added diagonal products wrong2</description>
       <testinput>
         <name>ans1</name>
         <value>wrong2</value>
@@ -210,16 +300,30 @@
     </qtest>
     <qtest>
       <testcase>4</testcase>
-      <description/>
+      <description>Unrecognized wrong answer</description>
       <testinput>
         <name>ans1</name>
-        <value>correctanswer+100</value>
+        <value>correctanswer + 100</value>
       </testinput>
       <expected>
         <name>Result</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
         <expectedanswernote>Result-2-F</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>5</testcase>
+      <description>Unsimplified determinant expression accepted</description>
+      <testinput>
+        <name>ans1</name>
+        <value>(a11)*(a22) - (a12)*(a21)</value>
+      </testinput>
+      <expected>
+        <name>Result</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>Result-0-T</expectedanswernote>
       </expected>
     </qtest>
   </question>

@@ -2,83 +2,170 @@
 <quiz>
   <question type="stack">
     <name>
-      <text>Triple Matrix Multiplication HELM</text>
+      <text>Computing the triple matrix product ABC of 2x3, 3x3, and 3x1 matrices</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p class="HELM_exercise">Exercise</p>
-<p>If \(A = {@matrixa@},\) \(B = {@matrixb@}\) and \(C={@matrixc@},\) compute the matrix \(ABC\):</p>
-<br>
-<div>\(ABC = \) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</div><div></div>]]></text>
+      <text><![CDATA[<p>If \[A = {@matrixa@}, \qquad B = {@matrixb@}, \qquad \text{and} \qquad C = {@matrixc@},\] compute the matrix \(ABC\):</p>
+<div style="padding: 0.5em;">\(ABC = \) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</div>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>
-\[A = {@AA@}, \qquad B = {@BB@}, \qquad C = {@CC@}\]
-</p><div>Method 1: First compute \(AB\), then multiply that on the right by \(C\).</div>
-\begin{align*} AB &amp; = {@AB@} \\ &amp; = {@ABs@} \\ &amp; \\ ABC &amp; = {@ABC1@} \\ &amp; = {@ABC1s@} \end{align*}
-<p></p><p>Method 2: First compute \(BC\), then multiply that on the left by \(A\).</p><p>\begin{align*} BC &amp; = {@BC@} \\ &amp; = {@BCs@} \\ &amp; \\ ABC &amp; = {@ABC2@} \\ &amp; = {@ABC2s@} \end{align*}</p><p>Note that we obtain the same result either way.</p>]]></text>
+      <text><![CDATA[<p><b>Worked Solution:</b></p>
+<p>Matrix \(A\) has size \(2 \times 3\), \(B\) has size \(3 \times 3\), and \(C\) has size \(3 \times 1\), so the triple product \(ABC\) is defined and has size \(2 \times 1\). Because matrix multiplication is associative, \((AB)C = A(BC)\).</p>
+
+<p><b>Method 1:</b> First compute \(AB\) (\(2 \times 3\)), then multiply on the right by \(C\) (\(3 \times 1\)):</p>
+\[
+\begin{aligned}
+AB &= {@matrixa@}{@matrixb@} \\[6pt]
+   &= {@AB_steps_tex@} \\[6pt]
+   &= {@AB_mat@}
+\end{aligned}
+\]
+\[
+\begin{aligned}
+ABC = (AB)C &= {@AB_mat@}{@matrixc@} \\[6pt]
+            &= {@ABC1_steps_tex@} \\[6pt]
+            &= \boxed{{@ta1@}}
+\end{aligned}
+\]
+
+<p><b>Method 2:</b> First compute \(BC\) (\(3 \times 1\)), then multiply on the left by \(A\) (\(2 \times 3\)):</p>
+\[
+\begin{aligned}
+BC &= {@matrixb@}{@matrixc@} \\[6pt]
+   &= {@BC_steps_tex@} \\[6pt]
+   &= {@BC_mat@}
+\end{aligned}
+\]
+\[
+\begin{aligned}
+ABC = A(BC) &= {@matrixa@}{@BC_mat@} \\[6pt]
+            &= {@ABC2_steps_tex@} \\[6pt]
+            &= \boxed{{@ta1@}}
+\end{aligned}
+\]
+<p>Notice that both methods yield the exact same \(2 \times 1\) column matrix.</p>]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
-    <penalty>0</penalty>
+    <penalty>0.1</penalty>
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
       <text>2026010500</text>
     </stackversion>
     <questionvariables>
-      <text><![CDATA[matrixa: matrix([rand_with_step(-5,5,1),rand_with_step(-5,5,1),rand_with_step(-5,5,1)],[rand_with_step(-5,5,1),rand_with_step(-5,5,1),rand_with_step(-5,5,1)]);
-matrixa: ev(matrixa,simp);
-matrixb: matrix([rand_with_step(-5,5,1),rand_with_step(-5,5,1),rand_with_step(-5,5,1)],[rand_with_step(-5,5,1),rand_with_step(-5,5,1),rand_with_step(-5,5,1)], [rand_with_step(-5,5,1),rand_with_step(-5,5,1),rand_with_step(-5,5,1)]);
-matrixb: ev(matrixb,simp);
-matrixc: matrix([rand_with_step(-5,5,1)],[rand_with_step(-5,5,1)],[rand_with_step(-5,5,1)]);
-matrixc: ev(matrixc,simp);
+      <text><![CDATA[nz : [-4, -3, -2, -1, 1, 2, 3, 4];
 
-ta1: ev((matrixa.matrixb).matrixc,simp);
+/* Matrix B (3x3) with b21 # b12 */
+b11 : rand(nz);
+b12 : rand(nz);
+b13 : rand(nz);
+b21 : rand(delete(b12, nz));
+b22 : rand(nz);
+b23 : rand(nz);
+b31 : rand(nz);
+b32 : rand(nz);
+b33 : rand(nz);
 
-/* what follows is only for general feedback */
+/* Matrix C (3x1) guarded so v = B.C has v3 # 0, v # B^T.C, and v3 # (B^T.C)3 */
+c1 : rand(nz);
+c2 : rand(nz);
+c3 : rand(sublist(nz, lambda([x],
+  not is(b31*c1 + b32*c2 + b33*x = 0) and
+  not is((b12 - b21)*c2 + (b13 - b31)*x = 0) and
+  not is(b31*c1 + b32*c2 + b33*x = b13*c1 + b23*c2 + b33*x)
+)));
 
-AA: ev(matrixa,simp);
-BB: ev(matrixb,simp);
-CC: ev(matrixc,simp);
-AAT: ev(transpose(matrixa),simp);
-BBT: ev(transpose(matrixb),simp);
-CCT: ev(transpose(matrixc),simp);
+matrixb : matrix([b11, b12, b13], [b21, b22, b23], [b31, b32, b33]);
+matrixc : matrix([c1], [c2], [c3]);
 
-AB: zeromatrix (first(matrix_size(AA)), first(matrix_size(BBT)));
-SS: for a:1 thru first(matrix_size(AA)) do for b:1 thru first(matrix_size(BBT)) do AB[ev(a,simp),ev(b,simp)]:apply("+",zip_with("*",AA[ev(a,simp)],BBT[ev(b,simp)]));
-ABs: ev(AB,simp);
+AB_mat : matrixa_tmp; /* placeholder cleared below */
+BC_mat : matrixb . matrixc;
+BC_trans_mat : transpose(matrixb) . matrixc;
 
-ABC1: zeromatrix(first(matrix_size(ABs)), first(matrix_size(CCT)));
-SS: for d:1 thru first(matrix_size(ABs)) do for c:1 thru first(matrix_size(CCT)) do ABC1[ev(d,simp),ev(c,simp)]:apply("+",zip_with("*",ABs[ev(d,simp)],CCT[ev(c,simp)]));
-ABC1s: ev(ABC1,simp);
+v1 : BC_mat[1,1];
+v2 : BC_mat[2,1];
+v3 : BC_mat[3,1];
 
-BC: zeromatrix (first(matrix_size(BB)), first(matrix_size(CCT)));
-SS: for b:1 thru first(matrix_size(BB)) do for c:1 thru first(matrix_size(CCT)) do BC[ev(b,simp),ev(c,simp)]:apply("+",zip_with("*",BB[ev(b,simp)],CCT[ev(c,simp)]));
-BCs: ev(BC,simp);
+vt1 : BC_trans_mat[1,1];
+vt2 : BC_trans_mat[2,1];
+vt3 : BC_trans_mat[3,1];
 
-BCT: ev(transpose(BCs),simp);
+/* Matrix A (2x3) guarded so ta1, w_transB, w_rowswap, and w_err are pairwise distinct */
+a11 : rand(nz);
+a12 : rand(nz);
+a13 : rand(sublist(nz, lambda([x],
+  not is(a11*v1 + a12*v2 + x*v3 = a11*vt1 + a12*vt2 + x*vt3) and
+  not is(a11*vt1 + a12*vt2 + x*vt3 = a11*v1 + a12*v2 + x*v3 + 7)
+)));
 
-ABC2: zeromatrix(first(matrix_size(AA)), first(matrix_size(BCT)));
-SS: for a:1 thru first(matrix_size(AA)) do for d:1 thru first(matrix_size(BCT)) do ABC2[ev(a,simp),ev(d,simp)]:apply("+",zip_with("*",AA[ev(a,simp)],BCT[ev(d,simp)]));
-ABC2s: ev(ABC2,simp);
+top1 : a11*v1 + a12*v2 + a13*v3;
 
-/*
-the following code defines a heuristic M to measure how bad the arithmetic gets 
-the heuristic M is printed in the question note for the instructor's convenience
-*/
-Interm1: ev(matrixa.matrixb,simp);
-Interm2: ev(matrixb.matrixc,simp);
-MM: ev(lmax([ev(mat_norm(Interm1,1),simp),ev(mat_norm(Interm2,1),simp),ev(mat_norm(ta1,1),simp)]),simp);]]></text>
+a21 : rand(nz);
+a22 : rand(nz);
+a23 : rand(sublist(nz, lambda([x],
+  not is(a21*v1 + a22*v2 + x*v3 = top1) and
+  not is(a21*v1 + a22*v2 + x*v3 = top1 + 7) and
+  not is(a21*vt1 + a22*vt2 + x*vt3 = top1)
+)));
+
+matrixa : matrix([a11, a12, a13], [a21, a22, a23]);
+
+AB_mat : matrixa . matrixb;
+ta1 : AB_mat . matrixc;
+
+/* Pre-evaluated 2x1 distractors for PRT nodes and qtests */
+w_transB  : (matrixa . transpose(matrixb)) . matrixc;
+w_rowswap : matrix([a21, a22, a23], [a11, a12, a13]) . BC_mat;
+w_err     : ta1 + matrix([7], [0]);
+
+/* Bracket-style intermediate step strings for Worked Solution */
+fmt_pair(x, y) := if is(x < 0) then sconcat("(", x, ")(", y, ")") else sconcat(x, "(", y, ")");
+mul_cell3(M1, M2, i, j) := sconcat(
+  fmt_pair(M1[i,1], M2[1,j]), " + ",
+  fmt_pair(M1[i,2], M2[2,j]), " + ",
+  fmt_pair(M1[i,3], M2[3,j])
+);
+
+AB_steps_tex : sconcat(
+  "\\begin{bmatrix} ",
+  mul_cell3(matrixa, matrixb, 1, 1), " & ", mul_cell3(matrixa, matrixb, 1, 2), " & ", mul_cell3(matrixa, matrixb, 1, 3), " \\\\ ",
+  mul_cell3(matrixa, matrixb, 2, 1), " & ", mul_cell3(matrixa, matrixb, 2, 2), " & ", mul_cell3(matrixa, matrixb, 2, 3),
+  " \\end{bmatrix}"
+);
+
+ABC1_steps_tex : sconcat(
+  "\\begin{bmatrix} ",
+  mul_cell3(AB_mat, matrixc, 1, 1), " \\\\ ",
+  mul_cell3(AB_mat, matrixc, 2, 1),
+  " \\end{bmatrix}"
+);
+
+BC_steps_tex : sconcat(
+  "\\begin{bmatrix} ",
+  mul_cell3(matrixb, matrixc, 1, 1), " \\\\ ",
+  mul_cell3(matrixb, matrixc, 2, 1), " \\\\ ",
+  mul_cell3(matrixb, matrixc, 3, 1),
+  " \\end{bmatrix}"
+);
+
+ABC2_steps_tex : sconcat(
+  "\\begin{bmatrix} ",
+  mul_cell3(matrixa, BC_mat, 1, 1), " \\\\ ",
+  mul_cell3(matrixa, BC_mat, 2, 1),
+  " \\end{bmatrix}"
+);]]></text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
-    <questionnote format="moodle_auto_format">
-      <text>\(A = {@matrixa@}, B = {@matrixb@}, C = {@matrixc@}, ABC = {@ta1@}, M = {@MM@}\)</text>
+    <questionnote format="html">
+      <text>\[A = {@matrixa@},\ B = {@matrixb@},\ C = {@matrixc@},\ ABC = {@ta1@}\]</text>
     </questionnote>
-    <questiondescription format="moodle_auto_format">
-      <text/>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="concept">Multiplying Matrices II (Triple Matrix Product and Associativity)</p>
+<p id="description">Grade 11 CBE: Computing the triple matrix product ABC of a 2x3 matrix A, a 3x3 matrix B, and a 3x1 column matrix C.</p>]]></text>
     </questiondescription>
-    <questionsimplify>0</questionsimplify>
+    <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
     <assumereal>0</assumereal>
     <prtcorrect format="html">
@@ -99,12 +186,14 @@ MM: ev(lmax([ev(mat_norm(Interm1,1),simp),ev(mat_norm(Interm2,1),simp),ev(mat_no
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
       <type>matrix</type>
       <tans>ta1</tans>
-      <boxsize>1</boxsize>
+      <boxsize>4</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -120,7 +209,7 @@ MM: ev(lmax([ev(mat_norm(Interm1,1),simp),ev(mat_norm(Interm2,1),simp),ev(mat_no
     </input>
     <prt>
       <name>prt1</name>
-      <value>0.2000000</value>
+      <value>1.0000000</value>
       <autosimplify>1</autosimplify>
       <feedbackstyle>1</feedbackstyle>
       <feedbackvariables>
@@ -128,27 +217,77 @@ MM: ev(lmax([ev(mat_norm(Interm1,1),simp),ev(mat_norm(Interm2,1),simp),ev(mat_no
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
+        <description>Exact match with ABC</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans1</sans>
         <tans>ta1</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
-        <truepenalty/>
+        <truepenalty>0</truepenalty>
         <truenextnode>-1</truenextnode>
-        <trueanswernote>prt1-1-T</trueanswernote>
+        <trueanswernote>prt1-0-T</trueanswernote>
         <truefeedback format="html">
           <text/>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
-        <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
+        <falsepenalty>0</falsepenalty>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Check if student used rows of B instead of columns of B (computed A B^T C)</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>w_transB</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty>0.1</truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>It looks like you multiplied by the <em>rows</em> of \(B\) instead of the <em>columns</em> of \(B\) (evaluating \(AB^TC\) instead of \(ABC\)). Always multiply each <strong>row</strong> of the left matrix by each <strong>column</strong> of the right matrix.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty>0</falsepenalty>
+        <falsenextnode>2</falsenextnode>
         <falseanswernote>prt1-1-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Check if student swapped the two rows of ABC</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>w_rowswap</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty>0.1</truepenalty>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>The two entries of \(ABC\) are swapped. Row 1 of \(ABC\) comes from row 1 of \(A\), and row 2 comes from row 2 of \(A\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty>0.1</falsepenalty>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Check your intermediate products. You can compute \(ABC\) either as \((AB)C\) (first finding the \(2 \times 3\) matrix \(AB\)) or as \(A(BC)\) (first finding the \(3 \times 1\) column matrix \(BC\)), using row-by-column dot products at each step.</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -165,9 +304,61 @@ MM: ev(lmax([ev(mat_norm(Interm1,1),simp),ev(mat_norm(Interm2,1),simp),ev(mat_no
     <deployedseed>1485917163</deployedseed>
     <deployedseed>517462630</deployedseed>
     <deployedseed>967072693</deployedseed>
+    <deployedseed>1001</deployedseed>
+    <deployedseed>2002</deployedseed>
+    <deployedseed>3003</deployedseed>
+    <deployedseed>4004</deployedseed>
+    <deployedseed>5005</deployedseed>
+    <deployedseed>6006</deployedseed>
+    <deployedseed>7007</deployedseed>
+    <deployedseed>8008</deployedseed>
+    <deployedseed>9009</deployedseed>
+    <deployedseed>10010</deployedseed>
+    <deployedseed>11011</deployedseed>
+    <deployedseed>12012</deployedseed>
+    <deployedseed>1208687650</deployedseed>
+    <deployedseed>1171828450</deployedseed>
+    <deployedseed>203809566</deployedseed>
+    <deployedseed>1358911850</deployedseed>
+    <deployedseed>865629893</deployedseed>
+    <deployedseed>1293006893</deployedseed>
+    <deployedseed>48254555</deployedseed>
+    <deployedseed>1640043304</deployedseed>
+    <deployedseed>705526176</deployedseed>
+    <deployedseed>2035882942</deployedseed>
+    <deployedseed>2078184174</deployedseed>
+    <deployedseed>31619957</deployedseed>
+    <deployedseed>1104128086</deployedseed>
+    <deployedseed>1557521428</deployedseed>
+    <deployedseed>1404604052</deployedseed>
+    <deployedseed>1650214457</deployedseed>
+    <deployedseed>860275647</deployedseed>
+    <deployedseed>1355312022</deployedseed>
+    <deployedseed>1773344442</deployedseed>
+    <deployedseed>1626990778</deployedseed>
+    <deployedseed>1225230151</deployedseed>
+    <deployedseed>1764082786</deployedseed>
+    <deployedseed>702030940</deployedseed>
+    <deployedseed>190052936</deployedseed>
+    <deployedseed>2023450824</deployedseed>
+    <deployedseed>1460809922</deployedseed>
+    <deployedseed>1456373866</deployedseed>
+    <deployedseed>1019794142</deployedseed>
+    <deployedseed>1066869789</deployedseed>
+    <deployedseed>390631770</deployedseed>
+    <deployedseed>1989877366</deployedseed>
+    <deployedseed>783119190</deployedseed>
+    <deployedseed>939696118</deployedseed>
+    <deployedseed>281229100</deployedseed>
+    <deployedseed>441095351</deployedseed>
+    <deployedseed>1456568999</deployedseed>
+    <deployedseed>391715010</deployedseed>
+    <deployedseed>1380234813</deployedseed>
+    <deployedseed>1386752586</deployedseed>
+    <deployedseed>1836992557</deployedseed>
     <qtest>
       <testcase>1</testcase>
-      <description/>
+      <description>Correct 2x1 product ABC</description>
       <testinput>
         <name>ans1</name>
         <value>ta1</value>
@@ -175,22 +366,50 @@ MM: ev(lmax([ev(mat_norm(Interm1,1),simp),ev(mat_norm(Interm2,1),simp),ev(mat_no
       <expected>
         <name>prt1</name>
         <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty/>
-        <expectedanswernote>prt1-1-T</expectedanswernote>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-0-T</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
       <testcase>2</testcase>
-      <description/>
+      <description>Used rows of B instead of columns (A B^T C)</description>
       <testinput>
         <name>ans1</name>
-        <value>ev(ta1+1,simp)</value>
+        <value>w_transB</value>
       </testinput>
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-1-F</expectedanswernote>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Swapped rows 1 and 2 of ABC</description>
+      <testinput>
+        <name>ans1</name>
+        <value>w_rowswap</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description>Arithmetic error in entry</description>
+      <testinput>
+        <name>ans1</name>
+        <value>w_err</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-2-F</expectedanswernote>
       </expected>
     </qtest>
   </question>

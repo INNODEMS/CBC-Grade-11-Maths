@@ -5,152 +5,137 @@
       <text>Transformations of the tangent graph</text>
     </name>
     <questiontext format="moodle_auto_format">
-      <text>Consider the function
-
-\(f(x)=2\tan\left(x-\frac{\pi}{4}\right)+1.\)
-
-The graph below shows the transformed tangent function. Use it to identify the transformations and key features.
-
-[[jsxgraph]]
-var board = JXG.JSXGraph.initBoard(divid, {
-    boundingbox: [-3.5, 5, 3.5, -3],
-    axis: true,
-    showCopyright: false,
-    keepAspectRatio: false
-});
-
-var f = function(x) {
-    return 2*Math.tan(x-Math.PI/4)+1;
-};
-
-board.create('functiongraph', [f, -Math.PI+0.05, -Math.PI/4-0.08], {
-    strokeWidth: 2
-});
-
-board.create('functiongraph', [f, -Math.PI/4+0.08, 3*Math.PI/4-0.08], {
-    strokeWidth: 2
-});
-
-board.create('functiongraph', [f, 3*Math.PI/4+0.08, Math.PI-0.05], {
-    strokeWidth: 2
-});
-
-board.create('line', [[-Math.PI/4, -3], [-Math.PI/4, 5]], {
-    dash: 2,
-    strokeColor: '#C0392B'
-});
-
-board.create('line', [[3*Math.PI/4, -3], [3*Math.PI/4, 5]], {
-    dash: 2,
-    strokeColor: '#C0392B'
-});
-
-board.create('point', [Math.PI/4, 1], {
-    name: 'Centre',
-    size: 4,
-    fixed: true,
-    color: '#239B56'
-});
+      <text><![CDATA[<p>The graph below shows \(y = f(x)\), which is the graph of \(y = \tan x\) after a vertical stretch and two translations. It can be written in the form</p>
+\[ f(x) = a\tan(x - h) + k. \]
+<p>The dashed red lines are the vertical asymptotes of \(f\). \(C\) is the centre point of the middle branch (for \(y = \tan x\) this point is \((0, 0)\)). The point \(P\left({@px@}, {@py@}\right)\) also lies on the curve.</p>
+<div style="text-align:center;" role="img" aria-label="Graph of the transformed tangent function with its vertical asymptotes dashed.">
+[[jsxgraph width="600px" height="420px"]]
+(function() {
+  var A = {#a#}, K = {#k#}, hn = {#hn#}, H = hn*Math.PI/12;
+  var L = H - Math.PI/2, Rr = H + Math.PI/2, e = 0.03;
+  var f = function(t) { return A*Math.tan(t - H) + K; };
+  var b = JXG.JSXGraph.initBoard(divid, {boundingbox:[-3.6, 7, 3.75, -7], axis:false, grid:false,
+      keepaspectratio:false, showNavigation:false, showCopyright:false});
+  function gcd(m, n) { m = Math.abs(m); n = Math.abs(n); return n === 0 ? m : gcd(n, m % n); }
+  function lab(m) {                                   /* label for m*pi/12 */
+    m = Math.round(m);
+    if (m === 0) { return '0'; }
+    var p = m, q = 12, g = gcd(p, q); p = p/g; q = q/g;
+    var s = (p < 0 ? '−' : '') + (Math.abs(p) === 1 ? '' : Math.abs(p)) + 'π';
+    return q === 1 ? s : s + '/' + q;
+  }
+  for (var m = -12; m <= 12; m++) {
+    var t = m*Math.PI/12;
+    if (m !== 0) { b.create('segment', [[t, -6.6], [t, 6.6]], {strokeColor: m % 3 === 0 ? '#e0e5e8' : '#f3f5f6', strokeWidth:1, fixed:true, highlight:false}); }
+    b.create('segment', [[t, -0.1], [t, 0.1]], {strokeColor:'#444', fixed:true});
+    if (m !== 0) { b.create('text', [t, m % 2 === 0 ? -0.2 : 0.2, lab(m)], {fixed:true, anchorX:'middle', anchorY: m % 2 === 0 ? 'top' : 'bottom', fontSize:10}); }
+  }
+  for (var j = -6; j <= 6; j++) {
+    if (j !== 0) {
+      b.create('segment', [[-Math.PI, j], [Math.PI, j]], {strokeColor:'#f3f5f6', strokeWidth:1, fixed:true, highlight:false});
+      b.create('text', [-3.5, j, '' + j], {fixed:true, anchorX:'left', anchorY:'middle', fontSize:10});
+    }
+  }
+  b.create('arrow', [[-3.4, 0], [3.6, 0]], {strokeColor:'#444', fixed:true, highlight:false});
+  b.create('arrow', [[0, -6.8], [0, 6.9]], {strokeColor:'#444', fixed:true, highlight:false});
+  b.create('text', [3.55, 0.35, 'x'], {fixed:true}); b.create('text', [0.06, 6.75, 'y'], {fixed:true});
+  [[-Math.PI, L - e], [L + e, Rr - e], [Rr + e, Math.PI]].forEach(function(r) {
+    b.create('functiongraph', [f, r[0], r[1]], {strokeColor:'#1565c0', strokeWidth:2.5, fixed:true});
+  });
+  [L, Rr].forEach(function(xa) {
+    b.create('segment', [[xa, -6.8], [xa, 6.8]], {strokeColor:'#c62828', dash:2, strokeWidth:2, fixed:true, highlight:false});
+  });
+  b.create('point', [H, K], {name:'C', size:4, color:'#2e7d32', fixed:true, label:{offset:[8, -12], color:'#2e7d32', fontSize:14}});
+  b.create('point', [H + Math.PI/4, K + A], {name:'P', size:4, color:'#6a1b9a', fixed:true, label:{offset:[-18, 8], color:'#6a1b9a', fontSize:14}});
+})();
 [[/jsxgraph]]
+</div>
+<p><i>Use the graph to answer the questions. </i></p>
 
-1. Vertical scale factor
+<p><strong>(a)</strong> State the coordinates of the centre point \(C\). </p>
+<div>\(x\)-coordinate: [[input:anscx]] [[validation:anscx]] [[feedback:prt6]]</div>
+<div>\(y\)-coordinate: [[input:anscy]] [[validation:anscy]] [[feedback:prt7]]</div>
 
-Enter the value of \(a\).
+<p><strong>(b)</strong> State the equations of the asymptotes nearest to the origin. </p>
+<div>Left asymptote: \(x = \) [[input:ansl]] [[validation:ansl]] [[feedback:prt4]]</div>
+<div>Right asymptote: \(x = \) [[input:ansr]] [[validation:ansr]] [[feedback:prt5]]</div>
 
-[[input:ans_a]]
-[[validation:ans_a]] [[feedback:prt1]]
+<p><strong>(c)</strong> Hence find the values of \(a\), \(h\) and \(k\). <i>(Hint: \(P\) is \(\dfrac{\pi}{4}\) to the right of \(C\).)</i> </p>
+<div>Vertical stretch factor: \(a = \) [[input:ansa]] [[validation:ansa]] [[feedback:prt1]]</div>
+<div>Horizontal translation: \(h = \) [[input:ansh]] [[validation:ansh]] [[feedback:prt2]]</div>
+<div>Vertical translation: \(k = \) [[input:ansk]] [[validation:ansk]] [[feedback:prt3]]</div>
 
-2. Horizontal translation
-
-Enter the value of \(h\) in the form \(f(x)=a\tan(x-h)+k\).
-
-[[input:ans_h]]
-[[validation:ans_h]] [[feedback:prt2]]
-
-3. Vertical translation
-
-Enter the value of \(k\).
-
-[[input:ans_k]]
-[[validation:ans_k]] [[feedback:prt3]]
-
-4. Vertical asymptotes
-
-Enter the left asymptote nearest the origin.
-
-[[input:ans_asymL]]
-[[validation:ans_asymL]]
-
-Enter the right asymptote nearest the origin.
-
-[[input:ans_asymR]]
-[[validation:ans_asymR]] [[feedback:prt4]]
-
-5. Centre point
-
-Enter the \(x\)-coordinate of the centre.
-
-[[input:ans_centre_x]]
-[[validation:ans_centre_x]]
-
-Enter the \(y\)-coordinate of the centre.
-
-[[input:ans_centre_y]]
-[[validation:ans_centre_y]] [[feedback:prt5]]</text>
+<p><strong>(d)</strong> Write down the equation of the graph. <i>Type <code>tan</code> for the tangent, for example <code>3*tan(x-pi/6)+2</code>. </i></p>
+<div>\(f(x) = \) [[input:ansf]] [[validation:ansf]] [[feedback:prt8]]</div>]]></text>
     </questiontext>
     <generalfeedback format="moodle_auto_format">
       <text><![CDATA[<h3>Worked solution</h3>
+<p>The graph of \(y = \tan x\) has its centre point at \((0, 0)\) and vertical asymptotes at \(x = \pm\dfrac{\pi}{2}\). In \(f(x) = a\tan(x - h) + k\), the translations move the centre to \((h, k)\), and the stretch \(a\) makes the curve steeper.</p>
 
-<p>The function is
-\(f(x)=2\tan\left(x-\frac{\pi}{4}\right)+1\).</p>
+<h4>(a) The centre point</h4>
+<p><strong>Step 1: read \(C\) from the grid.</strong> \(C\) is on the vertical gridline \(x = {@h@}\) and the horizontal gridline \(y = {@k@}\), so \(C = \left({@h@}, {@k@}\right)\).</p>
 
-<p>The standard tangent function \(y=\tan x\) has period \(\pi\), vertical asymptotes at \(x=\frac{\pi}{2}+n\pi\), and its central point at \((0,0)\).</p>
+<h4>(b) The asymptotes</h4>
+<p><strong>Step 2: read the dashed lines.</strong> The asymptotes of \(\tan x\) are \(\dfrac{\pi}{2}\) either side of its centre, and the translation keeps that distance. So they are at \(x = {@h@} \pm \dfrac{\pi}{2}\): \(x = {@ta_asymL@}\) and \(x = {@ta_asymR@}\).</p>
 
-<p><strong>Step 1: Vertical scale factor</strong></p>
+<h4>(c) The values of \(a\), \(h\) and \(k\)</h4>
+<p><strong>Step 3: the translations from the centre.</strong> The centre \((0, 0)\) has moved to \(\left({@h@}, {@k@}\right)\), so \(h = {@h@}\) (a shift [[if test="is(h>0)"]]right[[else]]left[[/if]] by \([[if test="is(h>0)"]]{@h@}[[else]]{@-h@}[[/if]]\)) and \(k = {@k@}\) (a shift [[if test="is(k>0)"]]up[[else]]down[[/if]] by \([[if test="is(k>0)"]]{@k@}[[else]]{@-k@}[[/if]]\)).</p>
+<p><strong>Step 4: the stretch from \(P\).</strong> \(P\) is \(\dfrac{\pi}{4}\) to the right of \(C\). For \(y = \tan x\), going \(\dfrac{\pi}{4}\) right from the centre raises the curve by \(\tan\dfrac{\pi}{4} = 1\). Here \(P\) is \({@py@} - ({@k@}) = {@a@}\) above \(C\), so the stretch factor is \(a = {@a@}\).</p>
 
-<p>The coefficient of the tangent function is \(2\). Therefore, the graph is stretched vertically by a factor of \(2\).</p>
-
-
-<p>The correct answer is \(\displaystyle 2\).</p>
-
-<p><strong>Step 2: Horizontal translation</strong></p>
-
-<p>The expression \(x-\frac{\pi}{4}\) indicates a translation to the right by \(\frac{\pi}{4}\).</p>
-
-
-<p>The correct value is \(\displaystyle h=\frac{\pi}{4}\).</p>
-
-<p><strong>Step 3: Vertical translation</strong></p>
-
-<p>The constant \(+1\) outside the tangent function translates the graph upwards by \(1\) unit.</p>
-
-
-<p>The correct answer is \(\displaystyle k=1\).</p>
-
-<p><strong>Step 4: Vertical asymptotes</strong></p>
-
-<p>For \(f(x)=a\tan(x-h)+k\), the vertical asymptotes occur where
-\(x-h=\frac{\pi}{2}+n\pi\), so
-\(x=h+\frac{\pi}{2}+n\pi\).</p>
-
-<p>With \(h=\frac{\pi}{4}\), the two asymptotes nearest the origin are
-\(\displaystyle x=-\frac{\pi}{4}\) and
-\(\displaystyle x=\frac{3\pi}{4}\).</p>
-
-
-
-<p><strong>Step 5: Centre point</strong></p>
-
-<p>The centre point of the middle branch is translated from \((0,0)\) to \((h,k)\). Therefore, the centre is
-\(\displaystyle \left(\frac{\pi}{4},1\right)\).</p>
-
-
-
-<p><strong>Summary</strong></p>
-
-<p>The graph has vertical scale factor \(2\), horizontal translation \(\frac{\pi}{4}\) to the right, and vertical translation \(1\) unit upwards. Its nearest vertical asymptotes are \(x=-\frac{\pi}{4}\) and \(x=\frac{3\pi}{4}\), and the centre of the middle branch is \(\left(\frac{\pi}{4},1\right)\).</p>]]></text>
+<h4>(d) The equation</h4>
+<p><strong>Step 5: substitute the values.</strong></p>
+\[ f(x) = {@fx@}. \]
+<p>Check: at \(x = {@h@}\), \(f = {@a@}\tan 0 + ({@k@}) = {@k@}\), which is the centre \(C\).</p>
+<div style="text-align:center;" role="img" aria-label="Graph of the transformed tangent function with its vertical asymptotes dashed.">
+[[jsxgraph width="600px" height="420px"]]
+(function() {
+  var A = {#a#}, K = {#k#}, hn = {#hn#}, H = hn*Math.PI/12;
+  var L = H - Math.PI/2, Rr = H + Math.PI/2, e = 0.03;
+  var f = function(t) { return A*Math.tan(t - H) + K; };
+  var b = JXG.JSXGraph.initBoard(divid, {boundingbox:[-3.6, 7, 3.75, -7], axis:false, grid:false,
+      keepaspectratio:false, showNavigation:false, showCopyright:false});
+  function gcd(m, n) { m = Math.abs(m); n = Math.abs(n); return n === 0 ? m : gcd(n, m % n); }
+  function lab(m) {                                   /* label for m*pi/12 */
+    m = Math.round(m);
+    if (m === 0) { return '0'; }
+    var p = m, q = 12, g = gcd(p, q); p = p/g; q = q/g;
+    var s = (p < 0 ? '−' : '') + (Math.abs(p) === 1 ? '' : Math.abs(p)) + 'π';
+    return q === 1 ? s : s + '/' + q;
+  }
+  for (var m = -12; m <= 12; m++) {
+    var t = m*Math.PI/12;
+    if (m !== 0) { b.create('segment', [[t, -6.6], [t, 6.6]], {strokeColor: m % 3 === 0 ? '#e0e5e8' : '#f3f5f6', strokeWidth:1, fixed:true, highlight:false}); }
+    b.create('segment', [[t, -0.1], [t, 0.1]], {strokeColor:'#444', fixed:true});
+    if (m !== 0) { b.create('text', [t, m % 2 === 0 ? -0.2 : 0.2, lab(m)], {fixed:true, anchorX:'middle', anchorY: m % 2 === 0 ? 'top' : 'bottom', fontSize:10}); }
+  }
+  for (var j = -6; j <= 6; j++) {
+    if (j !== 0) {
+      b.create('segment', [[-Math.PI, j], [Math.PI, j]], {strokeColor:'#f3f5f6', strokeWidth:1, fixed:true, highlight:false});
+      b.create('text', [-3.5, j, '' + j], {fixed:true, anchorX:'left', anchorY:'middle', fontSize:10});
+    }
+  }
+  b.create('arrow', [[-3.4, 0], [3.6, 0]], {strokeColor:'#444', fixed:true, highlight:false});
+  b.create('arrow', [[0, -6.8], [0, 6.9]], {strokeColor:'#444', fixed:true, highlight:false});
+  b.create('text', [3.55, 0.35, 'x'], {fixed:true}); b.create('text', [0.06, 6.75, 'y'], {fixed:true});
+  [[-Math.PI, L - e], [L + e, Rr - e], [Rr + e, Math.PI]].forEach(function(r) {
+    b.create('functiongraph', [f, r[0], r[1]], {strokeColor:'#1565c0', strokeWidth:2.5, fixed:true});
+  });
+  [L, Rr].forEach(function(xa) {
+    b.create('segment', [[xa, -6.8], [xa, 6.8]], {strokeColor:'#c62828', dash:2, strokeWidth:2, fixed:true, highlight:false});
+  });
+  b.create('point', [H, K], {name:'', size:5, color:'#2e7d32', fixed:true});
+  b.create('point', [H + Math.PI/4, K + A], {name:'P', size:4, color:'#6a1b9a', fixed:true, label:{offset:[-18, 8], color:'#6a1b9a', fontSize:13}});
+  b.create('segment', [[H + Math.PI/4, K], [H + Math.PI/4, K + A]], {strokeColor:'#6a1b9a', dash:1, strokeWidth:2, fixed:true});
+  b.create('text', [H + Math.PI/4 + 0.06, K + A/2, 'a = ' + A], {fixed:true, color:'#6a1b9a', fontSize:12});
+  b.create('text', [H + 0.08, K - 0.45, '(' + lab(hn) + ', ' + K + ')'], {fixed:true, color:'#2e7d32', fontSize:12});
+  b.create('text', [L + 0.05, 6.4, 'x = ' + lab(hn - 6)], {fixed:true, color:'#c62828', fontSize:12});
+  b.create('text', [Rr + 0.05, 6.4, 'x = ' + lab(hn + 6)], {fixed:true, color:'#c62828', fontSize:12});
+})();
+[[/jsxgraph]]
+</div>
+<p><strong>Summary:</strong> centre \(\left({@h@}, {@k@}\right)\); asymptotes \(x = {@ta_asymL@}\) and \(x = {@ta_asymR@}\); \(a = {@a@}\), \(h = {@h@}\), \(k = {@k@}\); \(f(x) = {@fx@}\).</p>]]></text>
     </generalfeedback>
-    <defaultgrade>1</defaultgrade>
+    <defaultgrade>8</defaultgrade>
     <penalty>0.1</penalty>
     <hidden>0</hidden>
     <idnumber/>
@@ -158,34 +143,31 @@ Enter the \(y\)-coordinate of the centre.
       <text>2026063000</text>
     </stackversion>
     <questionvariables>
-      <text>/* Define the transformed tangent function */
-a: 2;
-h: %pi/4;
-k: 1;
-
-f(x) := a*tan(x-h)+k;
-
-/* Expected transformation parameters */
-ta_a: a;
-ta_h: h;
-ta_k: k;
-
-/* Expected vertical asymptotes nearest the origin */
-ta_asymL: h-%pi/2;
-ta_asymR: h+%pi/2;
-
-/* Centre point of the middle branch */
-ta_centre_x: h;
-ta_centre_y: k;</text>
+      <text><![CDATA[/* f(x) = a*tan(x - h) + k.  a in {2, 3, 4}; h in {+-pi/6, +-pi/4, +-pi/3}; k in {-2, -1, 1, 2}.
+   3 x 6 x 4 = 72 distinct variants. |h| < pi/2 keeps exactly one asymptote on each side of the origin.
+   (The unused function definition f(x) := ... has been removed.) */
+a : rand([2, 3, 4]);
+h : rand([-%pi/3, -%pi/4, -%pi/6, %pi/6, %pi/4, %pi/3]);
+k : rand([-2, -1, 1, 2]);
+fx : a*tan(x - h) + k;
+ta_asymL : h - %pi/2;
+ta_asymR : h + %pi/2;
+/* common slips */
+w_asymL_wrongway : -h - %pi/2;      /* shifted the wrong way */
+w_asymR_wrongway : -h + %pi/2;
+hn : float(h/%pi*12);                /* h in twelfths of pi, for the graph */
+px : h + %pi/4;                      /* P is a quarter-period right of the centre: tan(pi/4) = 1 */
+py : k + a;
+fwrong : a*tan(x + h) + k;           /* sign of h wrong in the equation */]]></text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
     <questionnote format="html">
-      <text>{@ta1@}</text>
+      <text>\(f(x) = {@fx@}\): asymptotes \({@ta_asymL@}, {@ta_asymR@}\), centre \(({@h@}, {@k@})\)</text>
     </questionnote>
     <questiondescription format="html">
-      <text/>
+      <text><![CDATA[<p>Objective: from the graph of a transformed tangent function, find its centre point and asymptotes, the values of a, h and k, and its equation f(x) = a tan(x − h) + k.</p>]]></text>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
@@ -208,19 +190,21 @@ ta_centre_y: k;</text>
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
-      <name>ans_a</name>
+      <name>ansa</name>
       <type>algebraic</type>
-      <tans>ta_a</tans>
-      <boxsize>7</boxsize>
+      <tans>a</tans>
+      <boxsize>8</boxsize>
       <strictsyntax>1</strictsyntax>
-      <insertstars>0</insertstars>
+      <insertstars>1</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
-      <forbidwords/>
+      <forbidwords>sin,cos,tan,asin,acos,atan,arcsin,arccos,arctan</forbidwords>
       <allowwords/>
-      <forbidfloat>0</forbidfloat>
+      <forbidfloat>1</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -228,17 +212,107 @@ ta_centre_y: k;</text>
       <options/>
     </input>
     <input>
-      <name>ans_asymL</name>
+      <name>anscx</name>
+      <type>algebraic</type>
+      <tans>h</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>1</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords>sin,cos,tan,asin,acos,atan,arcsin,arccos,arctan</forbidwords>
+      <allowwords/>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>anscy</name>
+      <type>algebraic</type>
+      <tans>k</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>1</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords>sin,cos,tan,asin,acos,atan,arcsin,arccos,arctan</forbidwords>
+      <allowwords/>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>ansf</name>
+      <type>algebraic</type>
+      <tans>fx</tans>
+      <boxsize>22</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>1</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords>sin,cos,asin,acos,atan,arcsin,arccos,arctan</forbidwords>
+      <allowwords/>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>ansh</name>
+      <type>algebraic</type>
+      <tans>h</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>1</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords>sin,cos,tan,asin,acos,atan,arcsin,arccos,arctan</forbidwords>
+      <allowwords/>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>ansk</name>
+      <type>algebraic</type>
+      <tans>k</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>1</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords>sin,cos,tan,asin,acos,atan,arcsin,arccos,arctan</forbidwords>
+      <allowwords/>
+      <forbidfloat>1</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>ansl</name>
       <type>algebraic</type>
       <tans>ta_asymL</tans>
-      <boxsize>7</boxsize>
+      <boxsize>8</boxsize>
       <strictsyntax>1</strictsyntax>
-      <insertstars>0</insertstars>
+      <insertstars>1</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
-      <forbidwords/>
+      <forbidwords>sin,cos,tan,asin,acos,atan,arcsin,arccos,arctan</forbidwords>
       <allowwords/>
-      <forbidfloat>0</forbidfloat>
+      <forbidfloat>1</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -246,89 +320,17 @@ ta_centre_y: k;</text>
       <options/>
     </input>
     <input>
-      <name>ans_asymR</name>
+      <name>ansr</name>
       <type>algebraic</type>
       <tans>ta_asymR</tans>
-      <boxsize>7</boxsize>
+      <boxsize>8</boxsize>
       <strictsyntax>1</strictsyntax>
-      <insertstars>0</insertstars>
+      <insertstars>1</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
-      <forbidwords/>
+      <forbidwords>sin,cos,tan,asin,acos,atan,arcsin,arccos,arctan</forbidwords>
       <allowwords/>
-      <forbidfloat>0</forbidfloat>
-      <requirelowestterms>0</requirelowestterms>
-      <checkanswertype>0</checkanswertype>
-      <mustverify>1</mustverify>
-      <showvalidation>3</showvalidation>
-      <options/>
-    </input>
-    <input>
-      <name>ans_centre_x</name>
-      <type>algebraic</type>
-      <tans>ta_centre_x</tans>
-      <boxsize>7</boxsize>
-      <strictsyntax>1</strictsyntax>
-      <insertstars>0</insertstars>
-      <syntaxhint/>
-      <syntaxattribute>0</syntaxattribute>
-      <forbidwords/>
-      <allowwords/>
-      <forbidfloat>0</forbidfloat>
-      <requirelowestterms>0</requirelowestterms>
-      <checkanswertype>0</checkanswertype>
-      <mustverify>1</mustverify>
-      <showvalidation>3</showvalidation>
-      <options/>
-    </input>
-    <input>
-      <name>ans_centre_y</name>
-      <type>algebraic</type>
-      <tans>ta_centre_y</tans>
-      <boxsize>7</boxsize>
-      <strictsyntax>1</strictsyntax>
-      <insertstars>0</insertstars>
-      <syntaxhint/>
-      <syntaxattribute>0</syntaxattribute>
-      <forbidwords/>
-      <allowwords/>
-      <forbidfloat>0</forbidfloat>
-      <requirelowestterms>0</requirelowestterms>
-      <checkanswertype>0</checkanswertype>
-      <mustverify>1</mustverify>
-      <showvalidation>3</showvalidation>
-      <options/>
-    </input>
-    <input>
-      <name>ans_h</name>
-      <type>algebraic</type>
-      <tans>ta_h</tans>
-      <boxsize>7</boxsize>
-      <strictsyntax>1</strictsyntax>
-      <insertstars>0</insertstars>
-      <syntaxhint/>
-      <syntaxattribute>0</syntaxattribute>
-      <forbidwords/>
-      <allowwords/>
-      <forbidfloat>0</forbidfloat>
-      <requirelowestterms>0</requirelowestterms>
-      <checkanswertype>0</checkanswertype>
-      <mustverify>1</mustverify>
-      <showvalidation>3</showvalidation>
-      <options/>
-    </input>
-    <input>
-      <name>ans_k</name>
-      <type>algebraic</type>
-      <tans>ta_k</tans>
-      <boxsize>7</boxsize>
-      <strictsyntax>1</strictsyntax>
-      <insertstars>0</insertstars>
-      <syntaxhint/>
-      <syntaxattribute>0</syntaxattribute>
-      <forbidwords/>
-      <allowwords/>
-      <forbidfloat>0</forbidfloat>
+      <forbidfloat>1</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
       <checkanswertype>0</checkanswertype>
       <mustverify>1</mustverify>
@@ -347,25 +349,50 @@ ta_centre_y: k;</text>
         <name>0</name>
         <description/>
         <answertest>AlgEquiv</answertest>
-        <sans>ans_a</sans>
-        <tans>ta_a</tans>
+        <sans>ansa</sans>
+        <tans>a</tans>
         <testoptions/>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
-        <trueanswernote>prt1-0-T</trueanswernote>
+        <trueanswernote>prt1-1-T</trueanswernote>
         <truefeedback format="html">
           <text/>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
-        <falseanswernote>prt1-0-F</falseanswernote>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
         <falsefeedback format="html">
-          <text><![CDATA[<p>\(a\) is the number multiplying \(\tan\); it stretches the graph vertically.</p>]]></text>
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansa</sans>
+        <tans>py</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>That is the \(y\)-coordinate of \(P\). The stretch factor \(a\) is how far \(P\) is <em>above \(C\)</em>.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Work out how far \(P\) is above \(C\). For \(y = \tan x\) that height would be \(\tan\frac{\pi}{4} = 1\), so the height here is the stretch factor.</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -381,15 +408,15 @@ ta_centre_y: k;</text>
         <name>0</name>
         <description/>
         <answertest>AlgEquiv</answertest>
-        <sans>ans_h</sans>
-        <tans>ta_h</tans>
+        <sans>ansh</sans>
+        <tans>h</tans>
         <testoptions/>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
-        <trueanswernote>prt2-0-T</trueanswernote>
+        <trueanswernote>prt2-1-T</trueanswernote>
         <truefeedback format="html">
           <text/>
         </truefeedback>
@@ -397,7 +424,7 @@ ta_centre_y: k;</text>
         <falsescore>0</falsescore>
         <falsepenalty/>
         <falsenextnode>1</falsenextnode>
-        <falseanswernote>prt2-0-F</falseanswernote>
+        <falseanswernote>prt2-1-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
@@ -406,25 +433,25 @@ ta_centre_y: k;</text>
         <name>1</name>
         <description/>
         <answertest>AlgEquiv</answertest>
-        <sans>ans_h</sans>
-        <tans>-ta_h</tans>
+        <sans>ansh</sans>
+        <tans>-h</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>0</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
-        <trueanswernote>prt2-1-T</trueanswernote>
+        <trueanswernote>prt2-2-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>Check the sign: \(x-\frac{\pi}{4}\) means \(h=\frac{\pi}{4}\), a shift to the right.</p>]]></text>
+          <text><![CDATA[<p>Check the sign. In \(a\tan(x - h) + k\), a shift to the right means \(h\) is positive and a shift to the left means \(h\) is negative. Is \(C\) to the right or to the left of the \(y\)-axis?</p>]]></text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
         <falsenextnode>-1</falsenextnode>
-        <falseanswernote>prt2-1-F</falseanswernote>
+        <falseanswernote>prt2-2-F</falseanswernote>
         <falsefeedback format="html">
-          <text><![CDATA[<p>In \(a\tan(x-h)+k\), \(h\) is the horizontal shift.</p>]]></text>
+          <text><![CDATA[<p>\(h\) is the horizontal translation: the \(x\)-coordinate of the centre \(C\).</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -440,25 +467,50 @@ ta_centre_y: k;</text>
         <name>0</name>
         <description/>
         <answertest>AlgEquiv</answertest>
-        <sans>ans_k</sans>
-        <tans>ta_k</tans>
+        <sans>ansk</sans>
+        <tans>k</tans>
         <testoptions/>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
-        <trueanswernote>prt3-0-T</trueanswernote>
+        <trueanswernote>prt3-1-T</trueanswernote>
         <truefeedback format="html">
           <text/>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
-        <falseanswernote>prt3-0-F</falseanswernote>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt3-1-F</falseanswernote>
         <falsefeedback format="html">
-          <text><![CDATA[<p>\(k\) is the vertical shift: the centre point moves up by \(k\).</p>]]></text>
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansk</sans>
+        <tans>-k</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Check the sign: \(k\) is the \(y\)-coordinate of \(C\). Is \(C\) above or below the \(x\)-axis?</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>\(k\) is the vertical translation: the \(y\)-coordinate of the centre \(C\).</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -474,25 +526,100 @@ ta_centre_y: k;</text>
         <name>0</name>
         <description/>
         <answertest>AlgEquiv</answertest>
-        <sans>[ans_asymL,ans_asymR]</sans>
-        <tans>[ta_asymL,ta_asymR]</tans>
+        <sans>ansl</sans>
+        <tans>ta_asymL</tans>
         <testoptions/>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
-        <trueanswernote>prt4-0-T</trueanswernote>
+        <trueanswernote>prt4-1-T</trueanswernote>
         <truefeedback format="html">
           <text/>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
-        <falseanswernote>prt4-0-F</falseanswernote>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt4-1-F</falseanswernote>
         <falsefeedback format="html">
-          <text><![CDATA[<p>The asymptotes of \(\tan x\) at \(\pm\frac{\pi}{2}\) move right by \(h\).</p>]]></text>
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansl</sans>
+        <tans>-%pi/2</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>That is the left asymptote of \(y = \tan x\). The translation moves the asymptotes too: each one stays \(\frac{\pi}{2}\) from the centre \(C\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt4-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansl</sans>
+        <tans>w_asymL_wrongway</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You have moved the asymptote the wrong way. The asymptotes move the same way as the centre \(C\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt4-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansl</sans>
+        <tans>ta_asymR</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt4-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>That is the asymptote on the other side of the origin. The left one has a negative value of \(x\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt4-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Read the dashed lines. Each asymptote is \(\frac{\pi}{2}\) from the centre \(C\).</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -508,212 +635,813 @@ ta_centre_y: k;</text>
         <name>0</name>
         <description/>
         <answertest>AlgEquiv</answertest>
-        <sans>[ans_centre_x,ans_centre_y]</sans>
-        <tans>[ta_centre_x,ta_centre_y]</tans>
+        <sans>ansr</sans>
+        <tans>ta_asymR</tans>
         <testoptions/>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
-        <trueanswernote>prt5-0-T</trueanswernote>
+        <trueanswernote>prt5-1-T</trueanswernote>
         <truefeedback format="html">
           <text/>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
-        <falseanswernote>prt5-0-F</falseanswernote>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt5-1-F</falseanswernote>
         <falsefeedback format="html">
-          <text><![CDATA[<p>The centre point \((0,0)\) of \(\tan x\) moves to \((h,k)\).</p>]]></text>
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansr</sans>
+        <tans>%pi/2</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>That is the right asymptote of \(y = \tan x\). The translation moves the asymptotes too: each one stays \(\frac{\pi}{2}\) from the centre \(C\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt5-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansr</sans>
+        <tans>w_asymR_wrongway</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You have moved the asymptote the wrong way. The asymptotes move the same way as the centre \(C\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prt5-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansr</sans>
+        <tans>ta_asymL</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt5-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>That is the asymptote on the other side of the origin. The right one has a positive value of \(x\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt5-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Read the dashed lines. Each asymptote is \(\frac{\pi}{2}\) from the centre \(C\).</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
+    <prt>
+      <name>prt6</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>anscx</sans>
+        <tans>h</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt6-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt6-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>anscx</sans>
+        <tans>-h</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt6-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Check the sign. Is \(C\) to the right or to the left of the \(y\)-axis?</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt6-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>anscx</sans>
+        <tans>k</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt6-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>That is the \(y\)-coordinate. The \(x\)-coordinate comes from the horizontal translation \(h\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt6-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Read the \(x\)-coordinate of \(C\) from the vertical gridlines, which are \(\frac{\pi}{12}\) apart.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt7</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>anscy</sans>
+        <tans>k</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt7-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt7-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>anscy</sans>
+        <tans>-k</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt7-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Check the sign. Is \(C\) above or below the \(x\)-axis?</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt7-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>anscy</sans>
+        <tans>h</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt7-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>That is the \(x\)-coordinate. The \(y\)-coordinate comes from the vertical translation \(k\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt7-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Read the \(y\)-coordinate of \(C\) from the horizontal gridlines.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt8</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansf</sans>
+        <tans>fx</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt8-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt8-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansf</sans>
+        <tans>ansa*tan(x - ansh) + ansk</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt8-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your equation matches your values of \(a\), \(h\) and \(k\) from part (c), but at least one of those is wrong. Correct part (c) first.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt8-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ansf</sans>
+        <tans>fwrong</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt8-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Check the sign inside the bracket. The form is \(a\tan(x - h) + k\), so you <em>subtract</em> \(h\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt8-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Substitute your values of \(a\), \(h\) and \(k\) into \(f(x) = a\tan(x - h) + k\).</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1301</deployedseed>
+    <deployedseed>1302</deployedseed>
+    <deployedseed>1303</deployedseed>
+    <deployedseed>1304</deployedseed>
+    <deployedseed>1305</deployedseed>
+    <deployedseed>1306</deployedseed>
+    <deployedseed>1307</deployedseed>
+    <deployedseed>1308</deployedseed>
+    <deployedseed>1309</deployedseed>
+    <deployedseed>1310</deployedseed>
+    <deployedseed>1311</deployedseed>
+    <deployedseed>1312</deployedseed>
+    <deployedseed>1313</deployedseed>
+    <deployedseed>1314</deployedseed>
+    <deployedseed>1315</deployedseed>
+    <deployedseed>1316</deployedseed>
+    <deployedseed>1317</deployedseed>
+    <deployedseed>1318</deployedseed>
+    <deployedseed>1319</deployedseed>
+    <deployedseed>1320</deployedseed>
+    <deployedseed>1321</deployedseed>
+    <deployedseed>1322</deployedseed>
+    <deployedseed>1323</deployedseed>
+    <deployedseed>1324</deployedseed>
+    <deployedseed>1325</deployedseed>
+    <deployedseed>1326</deployedseed>
+    <deployedseed>1327</deployedseed>
+    <deployedseed>1328</deployedseed>
+    <deployedseed>1329</deployedseed>
+    <deployedseed>1330</deployedseed>
+    <deployedseed>1331</deployedseed>
+    <deployedseed>1332</deployedseed>
+    <deployedseed>1333</deployedseed>
+    <deployedseed>1334</deployedseed>
+    <deployedseed>1335</deployedseed>
+    <deployedseed>1336</deployedseed>
+    <deployedseed>1337</deployedseed>
+    <deployedseed>1338</deployedseed>
+    <deployedseed>1339</deployedseed>
+    <deployedseed>1340</deployedseed>
     <qtest>
       <testcase>1</testcase>
       <description>All parts correct</description>
       <testinput>
-        <name>ans_a</name>
-        <value>ta_a</value>
+        <name>ansa</name>
+        <value>a</value>
       </testinput>
       <testinput>
-        <name>ans_asymL</name>
+        <name>anscx</name>
+        <value>h</value>
+      </testinput>
+      <testinput>
+        <name>anscy</name>
+        <value>k</value>
+      </testinput>
+      <testinput>
+        <name>ansf</name>
+        <value>fx</value>
+      </testinput>
+      <testinput>
+        <name>ansh</name>
+        <value>h</value>
+      </testinput>
+      <testinput>
+        <name>ansk</name>
+        <value>k</value>
+      </testinput>
+      <testinput>
+        <name>ansl</name>
         <value>ta_asymL</value>
       </testinput>
       <testinput>
-        <name>ans_asymR</name>
+        <name>ansr</name>
         <value>ta_asymR</value>
-      </testinput>
-      <testinput>
-        <name>ans_centre_x</name>
-        <value>ta_centre_x</value>
-      </testinput>
-      <testinput>
-        <name>ans_centre_y</name>
-        <value>ta_centre_y</value>
-      </testinput>
-      <testinput>
-        <name>ans_h</name>
-        <value>ta_h</value>
-      </testinput>
-      <testinput>
-        <name>ans_k</name>
-        <value>ta_k</value>
       </testinput>
       <expected>
         <name>prt1</name>
         <expectedscore>1.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-0-T</expectedanswernote>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
         <expectedscore>1.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt2-0-T</expectedanswernote>
-      </expected>
-      <expected>
-        <name>prt3</name>
-        <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt3-0-T</expectedanswernote>
-      </expected>
-      <expected>
-        <name>prt4</name>
-        <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt4-0-T</expectedanswernote>
-      </expected>
-      <expected>
-        <name>prt5</name>
-        <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt5-0-T</expectedanswernote>
-      </expected>
-    </qtest>
-    <qtest>
-      <testcase>2</testcase>
-      <description>Wrong sign of h</description>
-      <testinput>
-        <name>ans_a</name>
-        <value>ta_a</value>
-      </testinput>
-      <testinput>
-        <name>ans_asymL</name>
-        <value>ta_asymL</value>
-      </testinput>
-      <testinput>
-        <name>ans_asymR</name>
-        <value>ta_asymR</value>
-      </testinput>
-      <testinput>
-        <name>ans_centre_x</name>
-        <value>ta_centre_x</value>
-      </testinput>
-      <testinput>
-        <name>ans_centre_y</name>
-        <value>ta_centre_y</value>
-      </testinput>
-      <testinput>
-        <name>ans_h</name>
-        <value>-ta_h</value>
-      </testinput>
-      <testinput>
-        <name>ans_k</name>
-        <value>ta_k</value>
-      </testinput>
-      <expected>
-        <name>prt1</name>
-        <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-0-T</expectedanswernote>
-      </expected>
-      <expected>
-        <name>prt2</name>
-        <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.1000000</expectedpenalty>
         <expectedanswernote>prt2-1-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt3</name>
         <expectedscore>1.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt3-0-T</expectedanswernote>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt4</name>
         <expectedscore>1.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt4-0-T</expectedanswernote>
+        <expectedanswernote>prt4-1-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt5</name>
         <expectedscore>1.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt5-0-T</expectedanswernote>
+        <expectedanswernote>prt5-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt6</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt6-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt7</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt7-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt8</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt8-1-T</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
-      <testcase>3</testcase>
-      <description>All parts wrong</description>
+      <testcase>2</testcase>
+      <description>Signs wrong everywhere; y-coordinate of P given as a; equation with the wrong sign of h</description>
       <testinput>
-        <name>ans_a</name>
-        <value>ta_a+1</value>
+        <name>ansa</name>
+        <value>py</value>
       </testinput>
       <testinput>
-        <name>ans_asymL</name>
-        <value>ta_asymL+1</value>
+        <name>anscx</name>
+        <value>-h</value>
       </testinput>
       <testinput>
-        <name>ans_asymR</name>
-        <value>ta_asymR+1</value>
+        <name>anscy</name>
+        <value>-k</value>
       </testinput>
       <testinput>
-        <name>ans_centre_x</name>
-        <value>ta_centre_x+1</value>
+        <name>ansf</name>
+        <value>fwrong</value>
       </testinput>
       <testinput>
-        <name>ans_centre_y</name>
-        <value>ta_centre_y+1</value>
+        <name>ansh</name>
+        <value>-h</value>
       </testinput>
       <testinput>
-        <name>ans_h</name>
-        <value>ta_h+1</value>
+        <name>ansk</name>
+        <value>-k</value>
       </testinput>
       <testinput>
-        <name>ans_k</name>
-        <value>ta_k+1</value>
+        <name>ansl</name>
+        <value>w_asymL_wrongway</value>
+      </testinput>
+      <testinput>
+        <name>ansr</name>
+        <value>w_asymR_wrongway</value>
       </testinput>
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.1000000</expectedpenalty>
-        <expectedanswernote>prt1-0-F</expectedanswernote>
+        <expectedanswernote>prt1-2-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.1000000</expectedpenalty>
-        <expectedanswernote>prt2-1-F</expectedanswernote>
+        <expectedanswernote>prt2-2-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt3</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.1000000</expectedpenalty>
-        <expectedanswernote>prt3-0-F</expectedanswernote>
+        <expectedanswernote>prt3-2-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt4</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.1000000</expectedpenalty>
-        <expectedanswernote>prt4-0-F</expectedanswernote>
+        <expectedanswernote>prt4-3-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt5</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.1000000</expectedpenalty>
-        <expectedanswernote>prt5-0-F</expectedanswernote>
+        <expectedanswernote>prt5-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt6</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt6-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt7</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt7-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt8</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt8-3-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Asymptotes of tan x not moved; centre swapped; wrong (c), with (d) following from it</description>
+      <testinput>
+        <name>ansa</name>
+        <value>a+10</value>
+      </testinput>
+      <testinput>
+        <name>anscx</name>
+        <value>k</value>
+      </testinput>
+      <testinput>
+        <name>anscy</name>
+        <value>h</value>
+      </testinput>
+      <testinput>
+        <name>ansf</name>
+        <value>(a+10)*tan(x-h-1)+k+10</value>
+      </testinput>
+      <testinput>
+        <name>ansh</name>
+        <value>h+1</value>
+      </testinput>
+      <testinput>
+        <name>ansk</name>
+        <value>k+10</value>
+      </testinput>
+      <testinput>
+        <name>ansl</name>
+        <value>-%pi/2</value>
+      </testinput>
+      <testinput>
+        <name>ansr</name>
+        <value>%pi/2</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-2-F</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt2-2-F</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt3-2-F</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt4-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt5</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt5-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt6</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt6-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt7</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt7-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt8</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt8-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description>Asymptotes swapped; other wrong centre and equation</description>
+      <testinput>
+        <name>ansa</name>
+        <value>a</value>
+      </testinput>
+      <testinput>
+        <name>anscx</name>
+        <value>h+1</value>
+      </testinput>
+      <testinput>
+        <name>anscy</name>
+        <value>k+10</value>
+      </testinput>
+      <testinput>
+        <name>ansf</name>
+        <value>fx+1</value>
+      </testinput>
+      <testinput>
+        <name>ansh</name>
+        <value>h</value>
+      </testinput>
+      <testinput>
+        <name>ansk</name>
+        <value>k</value>
+      </testinput>
+      <testinput>
+        <name>ansl</name>
+        <value>ta_asymR</value>
+      </testinput>
+      <testinput>
+        <name>ansr</name>
+        <value>ta_asymL</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt4-4-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt5</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt5-4-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt6</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt6-3-F</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt7</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt7-3-F</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt8</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt8-3-F</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>5</testcase>
+      <description>Other wrong asymptotes; invalid decimal for a (so (d) is not marked)</description>
+      <testinput>
+        <name>ansa</name>
+        <value>float(a)+0.5</value>
+      </testinput>
+      <testinput>
+        <name>anscx</name>
+        <value>h</value>
+      </testinput>
+      <testinput>
+        <name>anscy</name>
+        <value>k</value>
+      </testinput>
+      <testinput>
+        <name>ansf</name>
+        <value>fx</value>
+      </testinput>
+      <testinput>
+        <name>ansh</name>
+        <value>h</value>
+      </testinput>
+      <testinput>
+        <name>ansk</name>
+        <value>k</value>
+      </testinput>
+      <testinput>
+        <name>ansl</name>
+        <value>ta_asymL+1</value>
+      </testinput>
+      <testinput>
+        <name>ansr</name>
+        <value>ta_asymR+1</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt4</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt4-4-F</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt5</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt5-4-F</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt6</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt6-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt7</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt7-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt8</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
       </expected>
     </qtest>
   </question>

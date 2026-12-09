@@ -2,56 +2,121 @@
 <quiz>
   <question type="stack">
     <name>
-      <text>7.4.2.5 Inverse of 2 x 2 rotation matrix</text>
+      <text>Inverse of a 2x2 rotation matrix</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p class="HELM_exercise">Exercise</p>
-<p>It can be shown that the matrix \({A}={@A@}\) represents a <b>clockwise</b> rotation through an angle \(\theta\) in an \(xy\)-plane about the origin. The matrix \(B\) represents a rotation <b>anti-clockwise</b>&nbsp;through an angle \(\theta\). It is therefore given by<br></p><p>\(B={@B1@}={@B@}\)</p><p>Form the products \(AB\) and \(BA\) for these 'rotation matrices'.<br></p>
-<div>\(AB=\) [[input:ans1]] [[validation:ans1]][[feedback:prt1]]</div><div><br></div>
-<div>\(BA=\) [[input:ans2]] [[validation:ans2]][[feedback:prt2]]</div>]]></text>
+      <text><![CDATA[<p>It can be shown that the matrix \[A = {@A@}\] represents a <strong>{@dir1_text@}</strong> rotation through an angle \({@u@}\) in the \(xy\)-plane about the origin. The matrix \(B\) represents an <strong>{@dir2_text@}</strong> rotation through the same angle \({@u@}\), and is therefore given by:</p>
+\[B = {@B1@} = {@B@}\]
+<p>Form the products \(AB\) and \(BA\) for these rotation matrices:</p>
+<div style="margin-bottom: 0.8em;">\(AB = \) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</div>
+<div>\(BA = \) [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</div>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[\[{AB} ={@AB@}={@I@}\] <br> \[{BA} ={@BA@}={@I@}\]<br><br><p></p><p>Effectively: a rotation through an angle \(\theta\) followed by a rotation through angle \(-\theta\) is equivalent to zero rotation.</p>]]></text>
+      <text><![CDATA[<p><b>Worked Solution:</b></p>
+<p>Multiply each row of the first matrix by each column of the second matrix and sum the products:</p>
+\[
+\begin{aligned}
+AB &= {@A@}{@B@} \\[6pt]
+   &= {@AB_raw_tex@} \\[6pt]
+   &= {@AB@} \\[6pt]
+   &= \boxed{{@I@}}
+\end{aligned}
+\]
+\[
+\begin{aligned}
+BA &= {@B@}{@A@} \\[6pt]
+   &= {@BA_raw_tex@} \\[6pt]
+   &= {@BA@} \\[6pt]
+   &= \boxed{{@I@}}
+\end{aligned}
+\]
+<p>Since \(\sin^2({@u@}) + \cos^2({@u@}) = 1\), both products simplify to the \(2 \times 2\) <strong>identity matrix</strong> \(I = {@I@}\). Geometrically, a {@dir1_text@} rotation through an angle \({@u@}\) followed by an {@dir2_text@} rotation through \({@u@}\) (or vice versa) leaves every point in the plane unchanged, which corresponds to multiplication by the identity matrix \(I\). Because \(AB = BA = I\), matrix \(B\) is the inverse of matrix \(A\) (\(B = A^{-1}\)).</p>]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
-    <penalty>0</penalty>
+    <penalty>0.1</penalty>
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
-      <text>2020120600</text>
+      <text>2026010500</text>
     </stackversion>
     <questionvariables>
-      <text>A:matrix([cos(theta), sin(theta)],[-sin(theta),cos(theta)]);
-B1:matrix([cos(-theta), sin(-theta)],[-sin(-theta),cos(-theta)]);
-B:matrix([cos(theta), -sin(theta)],[sin(theta),cos(theta)]);
-I:matrix([1,0],[0,1]);
+      <text><![CDATA[u : rand([theta, alpha, beta, phi, psi, gamma]);
+dir : rand([1, 2]);
+utex : tex1(u);
 
-AB:ev(A.B,simp);
-BA:ev(B.A,simp);
+I : matrix([1, 0], [0, 1]);
 
-ta1:I;
-ta2:I;</text>
+cw_mat     : matrix([cos(u), sin(u)], [-sin(u), cos(u)]);
+cw_neg_mat : matrix([cos(-u), sin(-u)], [-sin(-u), cos(-u)]);
+acw_mat    : matrix([cos(u), -sin(u)], [sin(u), cos(u)]);
+acw_neg_mat: matrix([cos(-u), -sin(-u)], [sin(-u), cos(-u)]);
+
+cw_acw_tex : sconcat(
+  "\\begin{bmatrix} ",
+  "\\cos(", utex, ")\\cos(", utex, ") + \\sin(", utex, ")\\sin(", utex, ") & ",
+  "\\cos(", utex, ")(-\\sin(", utex, ")) + \\sin(", utex, ")\\cos(", utex, ") \\\\ ",
+  "(-\\sin(", utex, "))\\cos(", utex, ") + \\cos(", utex, ")\\sin(", utex, ") & ",
+  "(-\\sin(", utex, "))(-\\sin(", utex, ")) + \\cos(", utex, ")\\cos(", utex, ")",
+  " \\end{bmatrix}"
+);
+
+acw_cw_tex : sconcat(
+  "\\begin{bmatrix} ",
+  "\\cos(", utex, ")\\cos(", utex, ") + (-\\sin(", utex, "))(-\\sin(", utex, ")) & ",
+  "\\cos(", utex, ")\\sin(", utex, ") + (-\\sin(", utex, "))\\cos(", utex, ") \\\\ ",
+  "\\sin(", utex, ")\\cos(", utex, ") + \\cos(", utex, ")(-\\sin(", utex, ")) & ",
+  "\\sin(", utex, ")\\sin(", utex, ") + \\cos(", utex, ")\\cos(", utex, ")",
+  " \\end{bmatrix}"
+);
+
+if ev(is(dir = 1), simp) then (
+  dir1_text : "clockwise",
+  dir2_text : "anti-clockwise",
+  A : cw_mat,
+  B1 : cw_neg_mat,
+  B : acw_mat,
+  AB_raw_tex : cw_acw_tex,
+  BA_raw_tex : acw_cw_tex
+) else (
+  dir1_text : "anti-clockwise",
+  dir2_text : "clockwise",
+  A : acw_mat,
+  B1 : acw_neg_mat,
+  B : cw_mat,
+  AB_raw_tex : acw_cw_tex,
+  BA_raw_tex : cw_acw_tex
+);
+
+AB : ev(A . B, simp);
+BA : ev(B . A, simp);
+
+ta1 : I;
+ta2 : I;
+
+/* Pre-evaluated distractor for qtest */
+w_err : matrix([2, 1], [1, 2]);]]></text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
-    <questionnote format="moodle_auto_format">
-      <text/>
+    <questionnote format="html">
+      <text>\(\text{Angle} = {@u@},\ \text{First rotation} = \text{{@dir1_text@}},\ AB = {@I@},\ BA = {@I@}\)</text>
     </questionnote>
-    <questiondescription format="moodle_auto_format">
-      <text/>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="concept">Inverse of 2 by 2 Matrices I (Rotation Matrices and the Identity Matrix)</p>
+<p id="description">Grade 11 CBE: Verifying that the product of clockwise and anti-clockwise 2x2 rotation matrices yields the 2x2 identity matrix I.</p>]]></text>
     </questiondescription>
     <questionsimplify>0</questionsimplify>
     <assumepositive>0</assumepositive>
     <assumereal>0</assumereal>
     <prtcorrect format="html">
-      <text><![CDATA[<p><span class="correct">Correct answer, well done.</span></p>]]></text>
+      <text><![CDATA[<span style="font-size: 1.5em; color:green;"><i class="fa fa-check"></i></span> Correct answer, well done.]]></text>
     </prtcorrect>
     <prtpartiallycorrect format="html">
-      <text><![CDATA[<p><span class="partially">Your answer is partially correct.</span></p>]]></text>
+      <text><![CDATA[<span style="font-size: 1.5em; color:orange;"><i class="fa fa-adjust"></i></span> Your answer is partially correct.]]></text>
     </prtpartiallycorrect>
     <prtincorrect format="html">
-      <text><![CDATA[<p><span class="incorrect">Incorrect answer.</span></p>]]></text>
+      <text><![CDATA[<span style="font-size: 1.5em; color:red;"><i class="fa fa-times"></i></span> Incorrect answer.]]></text>
     </prtincorrect>
     <decimals>.</decimals>
     <scientificnotation>*10</scientificnotation>
@@ -62,12 +127,14 @@ ta2:I;</text>
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
       <type>matrix</type>
       <tans>ta1</tans>
-      <boxsize>3</boxsize>
+      <boxsize>4</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -85,23 +152,23 @@ ta2:I;</text>
       <name>ans2</name>
       <type>matrix</type>
       <tans>ta2</tans>
-      <boxsize>3</boxsize>
+      <boxsize>4</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
-      <forbidwords/>
+      <forbidwords>determinant</forbidwords>
       <allowwords/>
       <forbidfloat>1</forbidfloat>
-      <requirelowestterms>0</requirelowestterms>
-      <checkanswertype>0</checkanswertype>
+      <requirelowestterms>1</requirelowestterms>
+      <checkanswertype>1</checkanswertype>
       <mustverify>1</mustverify>
       <showvalidation>3</showvalidation>
       <options/>
     </input>
     <prt>
       <name>prt1</name>
-      <value>1.0000000</value>
+      <value>0.5000000</value>
       <autosimplify>1</autosimplify>
       <feedbackstyle>1</feedbackstyle>
       <feedbackvariables>
@@ -109,15 +176,15 @@ ta2:I;</text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
+        <description>Exact match with the 2x2 identity matrix I</description>
         <answertest>CasEqual</answertest>
         <sans>ans1</sans>
         <tans>ta1</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1.0000000</truescore>
-        <truepenalty/>
+        <truepenalty>0</truepenalty>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-1-T</trueanswernote>
         <truefeedback format="html">
@@ -125,7 +192,7 @@ ta2:I;</text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0.0000000</falsescore>
-        <falsepenalty/>
+        <falsepenalty>0</falsepenalty>
         <falsenextnode>1</falsenextnode>
         <falseanswernote>prt1-1-F</falseanswernote>
         <falsefeedback format="html">
@@ -134,33 +201,33 @@ ta2:I;</text>
       </node>
       <node>
         <name>1</name>
-        <description/>
+        <description>Check if student left trigonometric expressions unsimplified</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans1</sans>
         <tans>AB</tans>
         <testoptions/>
-        <quiet>0</quiet>
-        <truescoremode>+</truescoremode>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
         <truescore>0.0000000</truescore>
-        <truepenalty/>
+        <truepenalty>0.1</truepenalty>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt1-2-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>You should ensure to simplify answers using trigonometric identities.</p>]]></text>
+          <text><![CDATA[<p>Simplify your entries using the Pythagorean trigonometric identity \(\sin^2({@u@}) + \cos^2({@u@}) = 1\) to obtain the identity matrix.</p>]]></text>
         </truefeedback>
-        <falsescoremode>-</falsescoremode>
+        <falsescoremode>=</falsescoremode>
         <falsescore>0.0000000</falsescore>
-        <falsepenalty/>
+        <falsepenalty>0.1</falsepenalty>
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt1-2-F</falseanswernote>
         <falsefeedback format="html">
-          <text/>
+          <text><![CDATA[<p>Multiply each row of \(A\) by each column of \(B\) and simplify using \(\sin^2({@u@}) + \cos^2({@u@}) = 1\).</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
     <prt>
       <name>prt2</name>
-      <value>1.0000000</value>
+      <value>0.5000000</value>
       <autosimplify>1</autosimplify>
       <feedbackstyle>1</feedbackstyle>
       <feedbackvariables>
@@ -168,15 +235,15 @@ ta2:I;</text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
+        <description>Exact match with the 2x2 identity matrix I</description>
         <answertest>CasEqual</answertest>
         <sans>ans2</sans>
         <tans>ta2</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1.0000000</truescore>
-        <truepenalty/>
+        <truepenalty>0</truepenalty>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt2-1-T</trueanswernote>
         <truefeedback format="html">
@@ -184,7 +251,7 @@ ta2:I;</text>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0.0000000</falsescore>
-        <falsepenalty/>
+        <falsepenalty>0</falsepenalty>
         <falsenextnode>1</falsenextnode>
         <falseanswernote>prt2-1-F</falseanswernote>
         <falsefeedback format="html">
@@ -193,33 +260,54 @@ ta2:I;</text>
       </node>
       <node>
         <name>1</name>
-        <description/>
+        <description>Check if student left trigonometric expressions unsimplified</description>
         <answertest>AlgEquiv</answertest>
         <sans>ans2</sans>
         <tans>BA</tans>
         <testoptions/>
-        <quiet>0</quiet>
-        <truescoremode>+</truescoremode>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
         <truescore>0.0000000</truescore>
-        <truepenalty/>
+        <truepenalty>0.1</truepenalty>
         <truenextnode>-1</truenextnode>
         <trueanswernote>prt2-2-T</trueanswernote>
         <truefeedback format="html">
-          <text><![CDATA[<p>You should ensure to simplify answers using trigonometric identities.<br></p>]]></text>
+          <text><![CDATA[<p>Simplify your entries using the Pythagorean trigonometric identity \(\sin^2({@u@}) + \cos^2({@u@}) = 1\) to obtain the identity matrix.</p>]]></text>
         </truefeedback>
-        <falsescoremode>-</falsescoremode>
+        <falsescoremode>=</falsescoremode>
         <falsescore>0.0000000</falsescore>
-        <falsepenalty/>
+        <falsepenalty>0.1</falsepenalty>
         <falsenextnode>-1</falsenextnode>
         <falseanswernote>prt2-2-F</falseanswernote>
         <falsefeedback format="html">
-          <text/>
+          <text><![CDATA[<p>Multiply each row of \(B\) by each column of \(A\) and simplify using \(\sin^2({@u@}) + \cos^2({@u@}) = 1\).</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
+    <deployedseed>1001</deployedseed>
+    <deployedseed>2002</deployedseed>
+    <deployedseed>3003</deployedseed>
+    <deployedseed>4004</deployedseed>
+    <deployedseed>5005</deployedseed>
+    <deployedseed>6006</deployedseed>
+    <deployedseed>7007</deployedseed>
+    <deployedseed>8008</deployedseed>
+    <deployedseed>9009</deployedseed>
+    <deployedseed>10010</deployedseed>
+    <deployedseed>11011</deployedseed>
+    <deployedseed>12012</deployedseed>
+    <deployedseed>13013</deployedseed>
+    <deployedseed>14014</deployedseed>
+    <deployedseed>15015</deployedseed>
+    <deployedseed>16016</deployedseed>
+    <deployedseed>17017</deployedseed>
+    <deployedseed>18018</deployedseed>
+    <deployedseed>19019</deployedseed>
+    <deployedseed>20020</deployedseed>
+    <deployedseed>1815896081</deployedseed>
     <qtest>
       <testcase>1</testcase>
-      <description/>
+      <description>Correct 2x2 identity matrices for AB and BA</description>
       <testinput>
         <name>ans1</name>
         <value>ta1</value>
@@ -243,7 +331,7 @@ ta2:I;</text>
     </qtest>
     <qtest>
       <testcase>2</testcase>
-      <description/>
+      <description>Unsimplified trigonometric matrices AB and BA</description>
       <testinput>
         <name>ans1</name>
         <value>AB</value>
@@ -255,37 +343,37 @@ ta2:I;</text>
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedpenalty>0.1000000</expectedpenalty>
         <expectedanswernote>prt1-2-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedpenalty>0.1000000</expectedpenalty>
         <expectedanswernote>prt2-2-T</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
       <testcase>3</testcase>
-      <description/>
+      <description>Incorrect matrix entries</description>
       <testinput>
         <name>ans1</name>
-        <value>ev(ta1+1,simp)</value>
+        <value>w_err</value>
       </testinput>
       <testinput>
         <name>ans2</name>
-        <value>ev(ta2+1,simp)</value>
+        <value>w_err</value>
       </testinput>
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedpenalty>0.1000000</expectedpenalty>
         <expectedanswernote>prt1-2-F</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedpenalty>0.1000000</expectedpenalty>
         <expectedanswernote>prt2-2-F</expectedanswernote>
       </expected>
     </qtest>

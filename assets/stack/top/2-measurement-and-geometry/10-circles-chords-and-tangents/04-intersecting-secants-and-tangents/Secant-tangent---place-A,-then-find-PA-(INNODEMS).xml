@@ -5,9 +5,10 @@
       <text>Secant-tangent - place A, then find PA (INNODEMS)</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p>In the diagram, \(P\) is an external point, \(B\) and \(T\) lie on the circle, and \(PT\) is the tangent (so \(PT\) touches the circle at \(T\)). You are given that \(PT = {@ta_pt@}\text{ cm}\) </p>
-<p><strong>(a)</strong> Drag the red point \(A\) onto the circle so that \(P\), \(A\) and \(B\) lie on one straight line &mdash; that is, so that \(PAB\) is a secant. We have labelled \(BA\) with its length.</p>
+      <text><![CDATA[<p>In the diagram, \(P\) is an external point, \(B\) and \(T\) lie on the circle, and \(PT\) is the tangent (so \(PT\) touches the circle at \(T\)). You are given that \(PT = {@ta_pt@}\text{ cm}\).</p>
+<p><strong>(a)</strong> Drag the red point \(A\) around the circle until \(P\), \(A\) and \(B\) lie on one straight line, with \(A\) between \(P\) and \(B\). Then \(PAB\) is a secant. The length of \(AB\) is shown on the diagram and updates as you drag.</p>
 
+<div style="text-align:center;" role="img" aria-label="A circle with an external point P on the right. The tangent PT, of length {#ta_pt#} cm, touches the circle at T. B is a fixed point on the far side of the circle. A red point A can be dragged around the circle; the segments PA, marked x, and AB are drawn, and the length of AB is shown beside it.">
 [[jsxgraph input-ref-ans1="refA" width="480px" height="430px"]]
 var PB = {#PB#}, PT = {#ta_pt#};
 
@@ -42,35 +43,61 @@ var T = board.create('point', Tp, {name: 'T', size: 2, fixed: true, fillColor: '
 
 board.create('segment', [P, T], {strokeColor: '#333', strokeWidth: 1.5, fixed: true});
 
-var A = board.create('glider', [ctr[0], ctr[1] + rr, circle],
+// Start A on the lower-left of the circle, well away from the answer, from B and from T.
+var A = board.create('glider', [ctr[0] + rr * Math.cos(225 * rad), ctr[1] + rr * Math.sin(225 * rad), circle],
     {name: 'A', size: 4, fillColor: '#d32f2f', strokeColor: '#d32f2f', label: {offset: [8, 8]}});
 
 board.create('segment', [P, A], {strokeColor: '#1565c0', strokeWidth: 2});
 board.create('segment', [A, B], {strokeColor: '#1565c0', strokeWidth: 2});
 
-/* AP labelled as the unknown x (follows the glider) */
+// Label position: midpoint of segment p1-p2, pushed off the line on the side away from the centre.
+function offMid(p1, p2, k) {
+    var mx = (p1.X() + p2.X()) / 2, my = (p1.Y() + p2.Y()) / 2;
+    var dx = p2.X() - p1.X(), dy = p2.Y() - p1.Y(), L = Math.hypot(dx, dy) || 1;
+    var nx = -dy / L, ny = dx / L;
+    if (nx * (mx - ctr[0]) + ny * (my - ctr[1]) < 0) { nx = -nx; ny = -ny; }
+    return [mx + k * rr * nx, my + k * rr * ny];
+}
+
+// AP labelled as the unknown x (follows the glider)
 board.create('text', [
-    function () { return (P.X() + A.X()) / 2 - 0.3; },
-    function () { return (P.Y() + A.Y()) / 2 + 0.5; },
+    function () { return offMid(P, A, 0.09)[0]; },
+    function () { return offMid(P, A, 0.09)[1]; },
     'x'
-], {anchorX: 'middle', anchorY: 'middle', fontSize: 15, fixed: true, cssStyle: 'color:#1565c0'});
+], {anchorX: 'middle', anchorY: 'middle', fontSize: 15, fixed: true, cssStyle: 'color:#1565c0;background:#fff;padding:0 2px'});
 
-/* AB labelled with its LIVE length (updates as A is dragged) */
+// AB labelled with its live length (updates as A is dragged)
 board.create('text', [
-    function () { return (A.X() + B.X()) / 2 - 0.3; },
-    function () { return (A.Y() + B.Y()) / 2 + 1; },
-    function () { return A.Dist(B).toFixed(1) + ' cm'; }
-], {anchorX: 'middle', anchorY: 'middle', fontSize: 13, fixed: true, cssStyle: 'color:#1565c0'});
+    function () { return offMid(A, B, 0.09)[0]; },
+    function () { return offMid(A, B, 0.09)[1]; },
+    function () {
+        var d = A.Dist(B);
+        return (Math.abs(d - Math.round(d)) < 0.05 ? Math.round(d) : d.toFixed(1)) + ' cm';
+    }
+], {anchorX: 'middle', anchorY: 'middle', fontSize: 13, fixed: true, cssStyle: 'color:#1565c0;background:#fff;padding:0 2px'});
 
-/* PT (given) on the tangent */
+// PT (given) on the tangent: pushed off the line along its normal, away from the circle
+// (-w[1], w[0]) points below-right of PT, by an amount that scales with the circle.
 board.create('text', [
-    (Pp[0] + Tp[0]) / 2 + 0.4,
-    (Pp[1] + Tp[1]) / 2,
+    (Pp[0] + Tp[0]) / 2 - 0.1 * rr * w[1],
+    (Pp[1] + Tp[1]) / 2 + 0.1 * rr * w[0],
     PT + ' cm'
-], {anchorX: 'left', anchorY: 'middle', fontSize: 13, fixed: true, cssStyle: 'color:#333'});
+], {anchorX: 'middle', anchorY: 'middle', fontSize: 13, fixed: true, highlight: false,
+    cssStyle: 'color:#333;background-color:#fff;padding:0 2px;border-radius:3px;white-space:nowrap;'});
+
+// Once A is released within the marking tolerance of the true near point,
+// snap it there so the AB label reads the exact length used in part (b).
+var Aexact = [(PT * PT / PB) * u[0], (PT * PT / PB) * u[1]];
+A.on('up', function () {
+    if (Math.hypot(A.X() - Aexact[0], A.Y() - Aexact[1]) < 0.8) {
+        A.setPosition(JXG.COORDS_BY_USER, Aexact);
+        board.update();
+    }
+});
 
 stack_jxg.bind_point(refA, A);
 [[/jsxgraph]]
+</div>
 
 <div style="display:none">[[input:ans1]] [[validation:ans1]]</div>
 <div>[[feedback:prt1]]</div>
@@ -79,18 +106,20 @@ stack_jxg.bind_point(refA, A);
 <div>\( PA = \) [[input:ans2]]\(\text{ cm}\) [[validation:ans2]] [[feedback:prt2]]</div>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p><strong>(a)</strong> The secant from \(P\) cuts the circle twice: at the far point \(B\) and at the near point \(A\). So \(A\) is the second crossing of the straight line \(PB\) with the circle.</p>
-<p><strong>(b)</strong> By the secant-tangent theorem \(PT^2 = PA\cdot PB\), and \(PB = PA + AB\), so</p>
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p><strong>(a)</strong> The secant from \(P\) cuts the circle twice: at the far point \(B\) and at the near point \(A\). So \(A\) is the second crossing of the straight line \(PB\) with the circle.</p>
+<p><strong>(b)</strong> By the <strong>Tangent-Secant Theorem</strong>, the square of the tangent length equals the external segment times the <em>whole</em> secant: \(PT^2 = PA\cdot PB\). We know \(AB\), not \(PB\), so write \(PB = PA + AB\):</p>
 \[ PA\,(PA + {@AB@}) = {@ta_pt@}^2 = {@PA*PB@}. \]
-<p>This gives \(PA^2 + {@AB@}\,PA - {@PA*PB@} = 0\), whose positive root is</p>
-\[ PA = \frac{-{@AB@} + \sqrt{{@AB@}^2 + 4\cdot{@PA*PB@}}}{2} = {@ta_pa@}\text{ cm}. \]]]></text>
+<p>This gives the quadratic \(PA^2 + {@AB@}\,PA - {@PA*PB@} = 0\), which factorises as</p>
+\[ (PA - {@PA@})(PA + {@PB@}) = 0, \]
+<p>so \(PA = {@PA@}\) or \(PA = -{@PB@}\). A length cannot be negative, so \(PA = {@ta_pa@}\) cm.</p>]]></text>
     </generalfeedback>
     <defaultgrade>2</defaultgrade>
     <penalty>0.3333333</penalty>
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
-      <text>2025010100</text>
+      <text>2026063000</text>
     </stackversion>
     <questionvariables>
       <text><![CDATA[/* Perfect-square products give whole PA and PT (PT = sqrt(PA*PB)). */
@@ -124,20 +153,20 @@ wrong_useAB_b : PA*PB/AB;     /* used PT^2 = PA*AB -> PA = PT^2/AB */]]></text>
     <questionnote format="moodle_auto_format">
       <text>\( PA={@PA@},\ AB={@AB@},\ PB={@PB@},\ PT={@ta_pt@} \) cm</text>
     </questionnote>
-    <questiondescription format="moodle_auto_format">
-      <text/>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Daniel Murunga</p><p id="concept"></p><p id="reviewer"></p><p id="reviewer"></p><p id="description">Given a circle with a tangent PT of known length and a far point B, the student drags A to the second point where the line PB meets the circle and then uses the Tangent-Secant Theorem to find the external segment PA.</p>]]></text>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
     <assumereal>0</assumereal>
     <prtcorrect format="html">
-      <text>Correct answer, well done.</text>
+      <text><![CDATA[[[commonstring key="symbolicprtcorrectfeedback"/]] [[commonstring key="defaultprtcorrectfeedback"/]]]]></text>
     </prtcorrect>
     <prtpartiallycorrect format="html">
-      <text>Your answer is partially correct.</text>
+      <text><![CDATA[[[commonstring key="symbolicprtpartiallycorrectfeedback"/]] [[commonstring key="defaultprtpartiallycorrectfeedback"/]]]]></text>
     </prtpartiallycorrect>
     <prtincorrect format="html">
-      <text>Incorrect answer.</text>
+      <text><![CDATA[[[commonstring key="symbolicprtincorrectfeedback"/]] [[commonstring key="defaultprtincorrectfeedback"/]]]]></text>
     </prtincorrect>
     <decimals>.</decimals>
     <scientificnotation>*10</scientificnotation>
@@ -148,6 +177,8 @@ wrong_useAB_b : PA*PB/AB;     /* used PT^2 = PA*AB -> PA = PT^2/AB */]]></text>
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
@@ -329,14 +360,16 @@ bdist : sqrt((ans1[1]-Bx)^2 + (ans1[2]-By)^2);</text>
         </falsefeedback>
       </node>
     </prt>
-    <deployedseed>1001</deployedseed>
-    <deployedseed>2002</deployedseed>
-    <deployedseed>3003</deployedseed>
-    <deployedseed>4004</deployedseed>
-    <deployedseed>5005</deployedseed>
-    <deployedseed>6006</deployedseed>
-    <deployedseed>7007</deployedseed>
-    <deployedseed>8008</deployedseed>
+    <deployedseed>1</deployedseed>
+    <deployedseed>2</deployedseed>
+    <deployedseed>6</deployedseed>
+    <deployedseed>7</deployedseed>
+    <deployedseed>11</deployedseed>
+    <deployedseed>13</deployedseed>
+    <deployedseed>15</deployedseed>
+    <deployedseed>17</deployedseed>
+    <deployedseed>22</deployedseed>
+    <deployedseed>39</deployedseed>
     <qtest>
       <testcase>1</testcase>
       <description>A placed correctly; PA correct</description>
@@ -375,14 +408,14 @@ bdist : sqrt((ans1[1]-Bx)^2 + (ans1[2]-By)^2);</text>
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-atB</expectedanswernote>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-atB</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt2-useAB</expectedanswernote>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt2-0-F | prt2-useAB</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
@@ -399,14 +432,14 @@ bdist : sqrt((ans1[1]-Bx)^2 + (ans1[2]-By)^2);</text>
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt1-notplaced</expectedanswernote>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-notplaced</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt2-gavePT</expectedanswernote>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt2-0-F | prt2-1-F | prt2-gavePT</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
@@ -429,8 +462,32 @@ bdist : sqrt((ans1[1]-Bx)^2 + (ans1[2]-By)^2);</text>
       <expected>
         <name>prt2</name>
         <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt2-0-F | prt2-1-F | prt2-incorrect</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>5</testcase>
+      <description>A correct; (b) a letter typed in the number box (invalid)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta_A</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>t</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>prt2-incorrect</expectedanswernote>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
       </expected>
     </qtest>
   </question>

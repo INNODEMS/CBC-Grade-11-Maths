@@ -2,40 +2,40 @@
 <quiz>
   <question type="stack">
     <name>
-      <text>7.2.2.2 Task: Find the product AB</text>
+      <text>Step-by-step multiplication of two 2x2 matrices</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p class="HELM_exercise">Exercise</p>
+      <text><![CDATA[<p>Find the product \(AB\) where \(A = {@matrixa@}\) and \(B = {@matrixb@}.\)</p>
 
-<p>Find the product \(AB\) where \(A = {@matrixa@}\) and \(B = {@matrixb@}.\)</p>
-
-<p>First write down row 1 of \(A\), column 2 of \(B\) and form the first element in product \(AB\):</p>
+<p>First write down row 1 of \(A\), column 2 of \(B\) and form the entry in row 1, column 2 of \(AB\):</p>
 <div>[[input:ans1]][[validation:ans1]][[feedback:prt1]]&nbsp;&nbsp;[[input:ans2]][[validation:ans2]][[feedback:prt2]] \(=\) [[input:ans3]][[validation:ans3]][[feedback:prt3]]</div>
 
 <p>Now repeat the process for row 2 of \(A\), column 1 of \(B\):</p>
 <div>[[input:ans4]][[validation:ans4]][[feedback:prt4]]&nbsp;&nbsp;[[input:ans5]][[validation:ans5]][[feedback:prt5]] \(=\) [[input:ans6]][[validation:ans6]][[feedback:prt6]]</div>
 
-<p>Finally find the other two elements of \(C=AB\) and hence write down the matrix \(C\):</p>
+<p>Finally find the remaining two entries of \(C = AB\) and write down the full matrix \(C\):</p>
 <div>[[input:ans7]][[validation:ans7]][[feedback:prt7]]</div>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>We are given the matrices \(A = {@matrixa@}\) and \(B = {@matrixb@}\) and are asked to compute their product \(AB\).</p>
-<p>We first compute the entry in the first row, second column of \(AB\). To do this, we must multiply the first row of \(A\) with the second column of \(B\):</p>
+      <text><![CDATA[<p><b>Worked Solution:</b></p>
+<p>We are given the matrices \(A = {@matrixa@}\) and \(B = {@matrixb@}\) and want to compute their product \(AB\).</p>
+<p>First, compute the entry in row 1, column 2 of \(AB\) by multiplying row 1 of \(A\) by column 2 of \(B\):</p>
 \[
-\begin{bmatrix} {@matrixa[1][1]@} & {@matrixa[1][2]@}\end{bmatrix} \cdot
-\begin{bmatrix} {@matrixb[1][2]@} \\ {@matrixb[2][2]@}\end{bmatrix} =
-({@matrixa[1][1]@}) \cdot ({@matrixb[1][2]@}) + ({@matrixa[1][2]@}) \cdot ({@matrixb[2][2]@}) =
-{@ta3@}
+\begin{bmatrix} {@matrixa[1,1]@} & {@matrixa[1,2]@} \end{bmatrix}
+\begin{bmatrix} {@matrixb[1,2]@} \\ {@matrixb[2,2]@} \end{bmatrix} =
+{@step12_tex@} = {@ta3@}
 \]
-<p>Next we compute the entry in the second row, first column of \(AB\). To do this, we must multiply the second row of \(A\) with the first column of \(B\):</p>
+<p>Next, compute the entry in row 2, column 1 of \(AB\) by multiplying row 2 of \(A\) by column 1 of \(B\):</p>
 \[
-\begin{bmatrix} {@matrixa[2][1]@} & {@matrixa[2][2]@}\end{bmatrix} \cdot
-\begin{bmatrix} {@matrixb[1][1]@} \\ {@matrixb[2][1]@}\end{bmatrix} =
-({@matrixa[2][1]@}) \cdot ({@matrixb[1][1]@}) + ({@matrixa[2][2]@}) \cdot ({@matrixb[2][1]@}) =
-{@ta6@}
+\begin{bmatrix} {@matrixa[2,1]@} & {@matrixa[2,2]@} \end{bmatrix}
+\begin{bmatrix} {@matrixb[1,1]@} \\ {@matrixb[2,1]@} \end{bmatrix} =
+{@step21_tex@} = {@ta6@}
 \]
-<p>Finally, we compute the last two entries and perform the multiplication:</p>
-\[AB = {@CC@} = {@DD@}\]]]></text>
+<p>Finally, compute the remaining two entries and write out the full product \(AB\):</p>
+\[
+AB = {@matrixa@}{@matrixb@} = {@CC_tex@} = \boxed{{@DD@}}
+\]
+<p>Therefore, \(C = \boxed{{@ta7@}}\).</p>]]></text>
     </generalfeedback>
     <defaultgrade>1</defaultgrade>
     <penalty>0</penalty>
@@ -45,38 +45,75 @@
       <text>2020120600</text>
     </stackversion>
     <questionvariables>
-      <text><![CDATA[matrixa: matrix([rand_with_step(-5,5,1),rand_with_step(-5,5,1)],[rand_with_step(-5,5,1),rand_with_step(-5,5,1)]);
-matrixa: ev(matrixa,simp);
-matrixb: matrix([rand_with_step(-5,5,1),rand_with_step(-5,5,1)],[rand_with_step(-5,5,1),rand_with_step(-5,5,1)]);
-matrixb: ev(matrixb,simp);
-correctanswer: ev(matrixa . matrixb,simp);
+      <text><![CDATA[a11 : rand_with_prohib(-5, 5, [0]);
+a12 : rand_with_prohib(-5, 5, [0]);
+a21 : rand_with_prohib(-5, 5, [0, a12]);
+a22 : rand_with_prohib(-5, 5, [0]);
+matrixa : matrix([a11, a12], [a21, a22]);
 
-AA: matrixa;
-BBT: transpose(matrixb);
-CC: zeromatrix (first(matrix_size(AA)), first(matrix_size(BBT)));
-SS: for a:1 thru first(matrix_size(AA)) do for b:1 thru first(matrix_size(BBT)) do CC[ev(a,simp),ev(b,simp)]:apply("+",zip_with("*",AA[ev(a,simp)],BBT[ev(b,simp)]));
-DD: ev(CC,simp);
+b11 : rand_with_prohib(-5, 5, [0]);
+b12 : rand_with_prohib(-5, 5, [0]);
+b21 : rand_with_prohib(-5, 5, [0, b12]);
+b22_raw : rand_with_prohib(-5, 5, [0]);
+b22 : if is(b11*b22_raw - b12*b21 = 0) then (if is(b22_raw = 5) then 4 else b22_raw + 1) else b22_raw;
+matrixb : matrix([b11, b12], [b21, b22]);
 
-ta1: row(matrixa,1)
-ta2: col(matrixb,2)
-ta3: correctanswer[1,2]
+correctanswer : matrixa . matrixb;
+DD : correctanswer;
 
-ta4: row(matrixa,2)
-ta5: col(matrixb,1)
-ta6: correctanswer[2,1]
+ta1 : row(matrixa, 1);
+ta2 : col(matrixb, 2);
+ta3 : correctanswer[1, 2];
 
-ta7: correctanswer]]></text>
+ta4 : row(matrixa, 2);
+ta5 : col(matrixb, 1);
+ta6 : correctanswer[2, 1];
+
+ta7 : correctanswer;
+
+/* Bracket-style intermediate step strings: e.g., 1(2) + (-3)(-3) */
+fmt_pair(x, y) := if is(x < 0) then sconcat("(", x, ")(", y, ")") else sconcat(x, "(", y, ")");
+cell_tex(i, j) := sconcat(fmt_pair(matrixa[i,1], matrixb[1,j]), " + ", fmt_pair(matrixa[i,2], matrixb[2,j]));
+
+step12_tex : cell_tex(1, 2);
+step21_tex : cell_tex(2, 1);
+CC_tex : sconcat("\\begin{bmatrix} ", cell_tex(1, 1), " & ", cell_tex(1, 2), " \\\\ ", cell_tex(2, 1), " & ", cell_tex(2, 2), " \\end{bmatrix}");
+
+/* Pre-evaluated, collision-safe inputs for Testcase 2 */
+tc2_ans1 : transpose(col(matrixa, 1));
+tc2_ans2 : col(matrixb, 2);
+tc2_ans3_raw : transpose(col(matrixa, 1)) . col(matrixb, 2);
+tc2_ans3 : if is(tc2_ans3_raw = ta3) then ta3 + 1 else tc2_ans3_raw;
+tc2_ans4 : transpose(col(matrixa, 2));
+tc2_ans5 : col(matrixb, 1);
+tc2_ans6_raw : transpose(col(matrixa, 2)) . col(matrixb, 1);
+tc2_ans6 : if is(tc2_ans6_raw = ta6) then ta6 + 1 else tc2_ans6_raw;
+wrong7_tc2_raw : transpose(matrixa) . matrixb;
+wrong7_tc2 : if is(wrong7_tc2_raw = ta7) then ta7 + matrix([1, 0], [0, 0]) else wrong7_tc2_raw;
+
+/* Pre-evaluated, collision-safe inputs for Testcase 3 */
+tc3_ans1 : transpose(col(matrixa, 1));
+tc3_ans2 : transpose(row(matrixb, 2));
+tc3_ans3_raw : transpose(col(matrixa, 1)) . transpose(row(matrixb, 2));
+tc3_ans3 : if is(tc3_ans3_raw = ta3) then ta3 + 1 else tc3_ans3_raw;
+tc3_ans4 : transpose(col(matrixa, 2));
+tc3_ans5 : transpose(row(matrixb, 1));
+tc3_ans6_raw : transpose(col(matrixa, 2)) . transpose(row(matrixb, 1));
+tc3_ans6 : if is(tc3_ans6_raw = ta6) then ta6 + 1 else tc3_ans6_raw;
+wrong7_tc3_raw : transpose(matrixb . matrixa);
+wrong7_tc3 : if is(wrong7_tc3_raw = ta7) then ta7 + matrix([0, 1], [0, 0]) else wrong7_tc3_raw;]]></text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
-    <questionnote format="moodle_auto_format">
-      <text>\(A = {@matrixa@}, B = {@matrixb@}, AB ={@correctanswer@}\)</text>
+    <questionnote format="html">
+      <text>\(A = {@matrixa@},\ B = {@matrixb@},\ AB = {@correctanswer@}\)</text>
     </questionnote>
-    <questiondescription format="moodle_auto_format">
-      <text/>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="concept">Multiplying Matrices II (Step-by-Step Multiplication of 2x2 Matrices)</p>
+<p id="description">Grade 11 CBE: Identifying corresponding rows and columns and computing individual entries and the full product of two 2x2 matrices.</p>]]></text>
     </questiondescription>
-    <questionsimplify>0</questionsimplify>
+    <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
     <assumereal>0</assumereal>
     <prtcorrect format="html">
@@ -97,12 +134,14 @@ ta7: correctanswer]]></text>
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
       <type>matrix</type>
       <tans>ta1</tans>
-      <boxsize>1</boxsize>
+      <boxsize>2</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -120,7 +159,7 @@ ta7: correctanswer]]></text>
       <name>ans2</name>
       <type>matrix</type>
       <tans>ta2</tans>
-      <boxsize>1</boxsize>
+      <boxsize>2</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -138,7 +177,7 @@ ta7: correctanswer]]></text>
       <name>ans3</name>
       <type>algebraic</type>
       <tans>ta3</tans>
-      <boxsize>2</boxsize>
+      <boxsize>3</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -156,7 +195,7 @@ ta7: correctanswer]]></text>
       <name>ans4</name>
       <type>matrix</type>
       <tans>ta4</tans>
-      <boxsize>1</boxsize>
+      <boxsize>2</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -174,7 +213,7 @@ ta7: correctanswer]]></text>
       <name>ans5</name>
       <type>matrix</type>
       <tans>ta5</tans>
-      <boxsize>1</boxsize>
+      <boxsize>2</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -192,7 +231,7 @@ ta7: correctanswer]]></text>
       <name>ans6</name>
       <type>algebraic</type>
       <tans>ta6</tans>
-      <boxsize>2</boxsize>
+      <boxsize>3</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -210,7 +249,7 @@ ta7: correctanswer]]></text>
       <name>ans7</name>
       <type>matrix</type>
       <tans>ta7</tans>
-      <boxsize>1</boxsize>
+      <boxsize>2</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -235,11 +274,11 @@ ta7: correctanswer]]></text>
       <node>
         <name>0</name>
         <description/>
-        <answertest>CasEqual</answertest>
+        <answertest>AlgEquiv</answertest>
         <sans>ans1</sans>
         <tans>ta1</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1.0000000</truescore>
         <truepenalty/>
@@ -269,11 +308,11 @@ ta7: correctanswer]]></text>
       <node>
         <name>0</name>
         <description/>
-        <answertest>CasEqual</answertest>
+        <answertest>AlgEquiv</answertest>
         <sans>ans2</sans>
         <tans>ta2</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1.0000000</truescore>
         <truepenalty/>
@@ -303,11 +342,11 @@ ta7: correctanswer]]></text>
       <node>
         <name>0</name>
         <description/>
-        <answertest>CasEqual</answertest>
+        <answertest>AlgEquiv</answertest>
         <sans>ans3</sans>
         <tans>ta3</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1.0000000</truescore>
         <truepenalty/>
@@ -337,11 +376,11 @@ ta7: correctanswer]]></text>
       <node>
         <name>0</name>
         <description/>
-        <answertest>CasEqual</answertest>
+        <answertest>AlgEquiv</answertest>
         <sans>ans4</sans>
         <tans>ta4</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1.0000000</truescore>
         <truepenalty/>
@@ -371,11 +410,11 @@ ta7: correctanswer]]></text>
       <node>
         <name>0</name>
         <description/>
-        <answertest>CasEqual</answertest>
+        <answertest>AlgEquiv</answertest>
         <sans>ans5</sans>
         <tans>ta5</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1.0000000</truescore>
         <truepenalty/>
@@ -405,11 +444,11 @@ ta7: correctanswer]]></text>
       <node>
         <name>0</name>
         <description/>
-        <answertest>CasEqual</answertest>
+        <answertest>AlgEquiv</answertest>
         <sans>ans6</sans>
         <tans>ta6</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1.0000000</truescore>
         <truepenalty/>
@@ -439,11 +478,11 @@ ta7: correctanswer]]></text>
       <node>
         <name>0</name>
         <description/>
-        <answertest>CasEqual</answertest>
+        <answertest>AlgEquiv</answertest>
         <sans>ans7</sans>
         <tans>ta7</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1.0000000</truescore>
         <truepenalty/>
@@ -477,9 +516,79 @@ ta7: correctanswer]]></text>
     <deployedseed>1966106599</deployedseed>
     <deployedseed>1211628417</deployedseed>
     <deployedseed>239342529</deployedseed>
+    <deployedseed>111122233</deployedseed>
+    <deployedseed>222233344</deployedseed>
+    <deployedseed>333344455</deployedseed>
+    <deployedseed>444455566</deployedseed>
+    <deployedseed>555566677</deployedseed>
+    <deployedseed>666677788</deployedseed>
+    <deployedseed>777788899</deployedseed>
+    <deployedseed>888899911</deployedseed>
+    <deployedseed>999911122</deployedseed>
+    <deployedseed>123456789</deployedseed>
+    <deployedseed>1418632297</deployedseed>
+    <deployedseed>1372275878</deployedseed>
+    <deployedseed>966942512</deployedseed>
+    <deployedseed>800994373</deployedseed>
+    <deployedseed>773015832</deployedseed>
+    <deployedseed>2022234324</deployedseed>
+    <deployedseed>1883558672</deployedseed>
+    <deployedseed>1342719465</deployedseed>
+    <deployedseed>1004782099</deployedseed>
+    <deployedseed>1045632467</deployedseed>
+    <deployedseed>788113786</deployedseed>
+    <deployedseed>1694803525</deployedseed>
+    <deployedseed>25358492</deployedseed>
+    <deployedseed>1682213703</deployedseed>
+    <deployedseed>1063015018</deployedseed>
+    <deployedseed>1577353921</deployedseed>
+    <deployedseed>1605958861</deployedseed>
+    <deployedseed>2020334940</deployedseed>
+    <deployedseed>320717221</deployedseed>
+    <deployedseed>2109243460</deployedseed>
+    <deployedseed>696844108</deployedseed>
+    <deployedseed>1951923885</deployedseed>
+    <deployedseed>2020148626</deployedseed>
+    <deployedseed>1899608011</deployedseed>
+    <deployedseed>972515403</deployedseed>
+    <deployedseed>1947538314</deployedseed>
+    <deployedseed>311163018</deployedseed>
+    <deployedseed>1991781162</deployedseed>
+    <deployedseed>871762397</deployedseed>
+    <deployedseed>1226552065</deployedseed>
+    <deployedseed>1290593826</deployedseed>
+    <deployedseed>1342427661</deployedseed>
+    <deployedseed>814875376</deployedseed>
+    <deployedseed>160237010</deployedseed>
+    <deployedseed>919969806</deployedseed>
+    <deployedseed>1138304214</deployedseed>
+    <deployedseed>1694858319</deployedseed>
+    <deployedseed>615896871</deployedseed>
+    <deployedseed>881006951</deployedseed>
+    <deployedseed>1215813883</deployedseed>
+    <deployedseed>48236011</deployedseed>
+    <deployedseed>1645730484</deployedseed>
+    <deployedseed>996765460</deployedseed>
+    <deployedseed>1375663021</deployedseed>
+    <deployedseed>1129139210</deployedseed>
+    <deployedseed>577035928</deployedseed>
+    <deployedseed>386544457</deployedseed>
+    <deployedseed>1308614558</deployedseed>
+    <deployedseed>444985868</deployedseed>
+    <deployedseed>1544790750</deployedseed>
+    <deployedseed>34193901</deployedseed>
+    <deployedseed>1070678550</deployedseed>
+    <deployedseed>1505499044</deployedseed>
+    <deployedseed>454048455</deployedseed>
+    <deployedseed>414780902</deployedseed>
+    <deployedseed>1206628444</deployedseed>
+    <deployedseed>292102366</deployedseed>
+    <deployedseed>1762525966</deployedseed>
+    <deployedseed>2020256264</deployedseed>
+    <deployedseed>912647659</deployedseed>
     <qtest>
       <testcase>1</testcase>
-      <description/>
+      <description>All 7 parts correct</description>
       <testinput>
         <name>ans1</name>
         <value>ta1</value>
@@ -511,150 +620,150 @@ ta7: correctanswer]]></text>
       <expected>
         <name>prt1</name>
         <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty/>
+        <expectedpenalty>0.0000000</expectedpenalty>
         <expectedanswernote>prt1-1-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
         <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty/>
+        <expectedpenalty>0.0000000</expectedpenalty>
         <expectedanswernote>prt2-1-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt3</name>
         <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty/>
+        <expectedpenalty>0.0000000</expectedpenalty>
         <expectedanswernote>prt3-1-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt4</name>
         <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty/>
+        <expectedpenalty>0.0000000</expectedpenalty>
         <expectedanswernote>prt4-1-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt5</name>
         <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty/>
+        <expectedpenalty>0.0000000</expectedpenalty>
         <expectedanswernote>prt5-1-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt6</name>
         <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty/>
+        <expectedpenalty>0.0000000</expectedpenalty>
         <expectedanswernote>prt6-1-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt7</name>
         <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty/>
+        <expectedpenalty>0.0000000</expectedpenalty>
         <expectedanswernote>prt7-1-T</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
       <testcase>2</testcase>
-      <description/>
+      <description>Used columns of A instead of rows of A</description>
       <testinput>
         <name>ans1</name>
-        <value>ev(transpose(col(matrixa,1)),simp)</value>
+        <value>tc2_ans1</value>
       </testinput>
       <testinput>
         <name>ans2</name>
-        <value>ev(col(matrixb,2),simp)</value>
+        <value>tc2_ans2</value>
       </testinput>
       <testinput>
         <name>ans3</name>
-        <value>ev(transpose(col(matrixa,1)).col(matrixb,2),simp)</value>
+        <value>tc2_ans3</value>
       </testinput>
       <testinput>
         <name>ans4</name>
-        <value>ev(transpose(col(matrixa,2)),simp)</value>
+        <value>tc2_ans4</value>
       </testinput>
       <testinput>
         <name>ans5</name>
-        <value>ev(col(matrixb,1),simp)</value>
+        <value>tc2_ans5</value>
       </testinput>
       <testinput>
         <name>ans6</name>
-        <value>ev(transpose(col(matrixa,2)).col(matrixb,1),simp)</value>
+        <value>tc2_ans6</value>
       </testinput>
       <testinput>
         <name>ans7</name>
-        <value>ev(transpose(matrixa).matrixb,simp)</value>
+        <value>wrong7_tc2</value>
       </testinput>
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty/>
+        <expectedpenalty>0.0000000</expectedpenalty>
         <expectedanswernote>prt1-1-F</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
         <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty/>
+        <expectedpenalty>0.0000000</expectedpenalty>
         <expectedanswernote>prt2-1-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt3</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty/>
+        <expectedpenalty>0.0000000</expectedpenalty>
         <expectedanswernote>prt3-1-F</expectedanswernote>
       </expected>
       <expected>
         <name>prt4</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty/>
+        <expectedpenalty>0.0000000</expectedpenalty>
         <expectedanswernote>prt4-1-F</expectedanswernote>
       </expected>
       <expected>
         <name>prt5</name>
         <expectedscore>1.0000000</expectedscore>
-        <expectedpenalty/>
+        <expectedpenalty>0.0000000</expectedpenalty>
         <expectedanswernote>prt5-1-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt6</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty/>
+        <expectedpenalty>0.0000000</expectedpenalty>
         <expectedanswernote>prt6-1-F</expectedanswernote>
       </expected>
       <expected>
         <name>prt7</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty/>
+        <expectedpenalty>0.0000000</expectedpenalty>
         <expectedanswernote>prt7-1-F</expectedanswernote>
       </expected>
     </qtest>
     <qtest>
       <testcase>3</testcase>
-      <description/>
+      <description>Swapped rows and columns across both matrices</description>
       <testinput>
         <name>ans1</name>
-        <value>ev(transpose(col(matrixa,1)),simp)</value>
+        <value>tc3_ans1</value>
       </testinput>
       <testinput>
         <name>ans2</name>
-        <value>ev(transpose(row(matrixb,2)),simp)</value>
+        <value>tc3_ans2</value>
       </testinput>
       <testinput>
         <name>ans3</name>
-        <value>ev(transpose(col(matrixa,1)).transpose(row(matrixb,2)),simp)</value>
+        <value>tc3_ans3</value>
       </testinput>
       <testinput>
         <name>ans4</name>
-        <value>ev(transpose(col(matrixa,2)),simp)</value>
+        <value>tc3_ans4</value>
       </testinput>
       <testinput>
         <name>ans5</name>
-        <value>ev(transpose(row(matrixb,1)),simp)</value>
+        <value>tc3_ans5</value>
       </testinput>
       <testinput>
         <name>ans6</name>
-        <value>ev(transpose(col(matrixa,2)).transpose(row(matrixb,1)),simp)</value>
+        <value>tc3_ans6</value>
       </testinput>
       <testinput>
         <name>ans7</name>
-        <value>ev(transpose(matrixb.matrixa),simp)</value>
+        <value>wrong7_tc3</value>
       </testinput>
       <expected>
         <name>prt1</name>
@@ -677,25 +786,25 @@ ta7: correctanswer]]></text>
       <expected>
         <name>prt4</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty/>
+        <expectedpenalty>0.0000000</expectedpenalty>
         <expectedanswernote>prt4-1-F</expectedanswernote>
       </expected>
       <expected>
         <name>prt5</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty/>
+        <expectedpenalty>0.0000000</expectedpenalty>
         <expectedanswernote>prt5-1-F</expectedanswernote>
       </expected>
       <expected>
         <name>prt6</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty/>
+        <expectedpenalty>0.0000000</expectedpenalty>
         <expectedanswernote>prt6-1-F</expectedanswernote>
       </expected>
       <expected>
         <name>prt7</name>
         <expectedscore>0.0000000</expectedscore>
-        <expectedpenalty/>
+        <expectedpenalty>0.0000000</expectedpenalty>
         <expectedanswernote>prt7-1-F</expectedanswernote>
       </expected>
     </qtest>

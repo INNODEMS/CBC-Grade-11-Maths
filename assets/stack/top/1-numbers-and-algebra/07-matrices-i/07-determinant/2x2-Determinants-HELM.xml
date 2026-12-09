@@ -2,78 +2,109 @@
 <quiz>
   <question type="stack">
     <name>
-      <text>2x2 Determinants HELM</text>
+      <text>Evaluating determinants of 2x2 matrices with signed integer entries</text>
     </name>
     <questiontext format="html">
-      <text><![CDATA[<p class="HELM_exercise">Exercise</p>
-<p>Evaluate the determinants of the following matrices.</p>
+      <text><![CDATA[<p>Evaluate the determinants of the following \(2 \times 2\) matrices. <em>(Enter each answer as a single integer, such as <code>-16</code> or <code>24</code>.)</em></p>
 <ol type="(a)">
-<li>\(A={@matrixa@}\)</li>
-<li>\(B={@matrixb@}\)</li>
-<li>\(C={@matrixc@}\)</li></ol>
-
-<ol type="(a)">
-
-<li>\(\det{A}=\) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</li>
-
-<li>\(\det{B}=\) [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</li>
-
-<li>\(\det{C}=\) [[input:ans3]] [[validation:ans3]] [[feedback:prt3]]</li>
-
+  <li>For \(A = {@matrixa@}\), \(\quad \det(A) =\) [[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</li>
+  <li>For \(B = {@matrixb@}\), \(\quad \det(B) =\) [[input:ans2]] [[validation:ans2]] [[feedback:prt2]]</li>
+  <li>For \(C = {@matrixc@}\), \(\quad \det(C) =\) [[input:ans3]] [[validation:ans3]] [[feedback:prt3]]</li>
 </ol>]]></text>
     </questiontext>
     <generalfeedback format="html">
-      <text><![CDATA[<p>We use the definition to find the determinant of the following matrices.</p>
-<ol>
-  <li><p>For \(A={@matrixa@},\)</p>
-    <p>\(\det(A) = {@detAA@} = {@ta1@}.\)</p>
-    </li>
-    <li><p>For \(B={@matrixb@},\)</p>
-      <p>\(\det(B) = {@detBB@} = {@ta2@}.\)</p>
-    </li>
-    <li><p>For \(C={@matrixc@},\)</p>
-      <p>\(\det(C) = {@detCC@} = {@ta3@}.\)</p>
+      <text><![CDATA[<p><b>Worked Solution:</b></p>
+<p>For a \(2 \times 2\) matrix \(\begin{bmatrix} a & b \\ c & d \end{bmatrix}\), the determinant is given by \(\det\begin{bmatrix} a & b \\ c & d \end{bmatrix} = ad - bc\).</p>
+<ol type="(a)">
+  <li>
+    <p>For \(A = {@matrixa@}\):</p>
+    \[
+    \begin{aligned}
+    \det(A) &= ({@a11@})({@a22@}) - ({@a12@})({@a21@}) \\[4pt]
+            &= ({@a_prod1@}) - ({@a_prod2@}) \\[4pt]
+            &= \boxed{{@ta1@}}.
+    \end{aligned}
+    \]
+  </li>
+  <li>
+    <p>For \(B = {@matrixb@}\):</p>
+    \[
+    \begin{aligned}
+    \det(B) &= ({@b11@})({@b22@}) - ({@b12@})({@b21@}) \\[4pt]
+            &= ({@b_prod1@}) - ({@b_prod2@}) \\[4pt]
+            &= \boxed{{@ta2@}}.
+    \end{aligned}
+    \]
+  </li>
+  <li>
+    <p>For \(C = {@matrixc@}\):</p>
+    \[
+    \begin{aligned}
+    \det(C) &= ({@c11@})({@c22@}) - ({@c12@})({@c21@}) \\[4pt]
+            &= ({@c_prod1@}) - ({@c_prod2@}) \\[4pt]
+            &= \boxed{{@ta3@}}.
+    \end{aligned}
+    \]
   </li>
 </ol>]]></text>
     </generalfeedback>
-    <defaultgrade>1</defaultgrade>
+    <defaultgrade>3</defaultgrade>
     <penalty>0.1</penalty>
     <hidden>0</hidden>
     <idnumber/>
     <stackversion>
-      <text>2026010500</text>
+      <text>2026063000</text>
     </stackversion>
     <questionvariables>
-      <text>matrixa: matrix([rand_with_step(-5,5,1),rand_with_step(-5,5,1)],[rand_with_step(-5,5,1),rand_with_step(-5,5,1)]);
-matrixb: ev(matrixa,simp);
-matrixb: matrix([rand_with_step(-5,5,1),0],[rand_with_step(-5,5,1),rand_with_step(-5,5,1)]);
-matrixb: ev(matrixb,simp);
-c1 : rand_with_step(-5,5,1);
-c2 : rand_with_step(-5,5,1);
-co1 : 2+rand(4);
-co2 : rand_with_step(-5,5,1);
-matrixc: matrix([co1*c1,co2*c1],[co1*c2,co2*c2]);
-matrixc: ev(matrixc,simp);
-ta1: ev(determinant(matrixa),simp);
-ta2: ev(determinant(matrixb),simp);
-ta3: ev(determinant(matrixc),simp);
-AA: matrixa;
-BB: matrixb;
-CC: matrixc;
-detAA: unary_minus_sort(AA[1,1]*AA[2,2]-AA[1,2]*AA[2,1]);
-detBB: unary_minus_sort(BB[1,1]*BB[2,2]-BB[1,2]*BB[2,1]);
-detCC: unary_minus_sort(CC[1,1]*CC[2,2]-CC[1,2]*CC[2,1]);</text>
+      <text>/* Non-zero integer pool for rich signed arithmetic variance */
+nz_pool : [-7, -6, -5, -4, -3, -2, -1, 1, 2, 3, 4, 5, 6, 7];
+
+/* Matrix A: general signed entries with distinct diagonal products */
+a11 : rand(nz_pool);
+a12 : rand(nz_pool);
+a21 : rand(nz_pool);
+a22 : rand(delete(a12*a21, nz_pool));
+matrixa : matrix([a11, a12], [a21, a22]);
+a_prod1 : a11*a22;
+a_prod2 : a12*a21;
+ta1 : a_prod1 - a_prod2;
+w1_rev : a_prod2 - a_prod1;
+w1_add : a_prod1 + a_prod2;
+
+/* Matrix B: upper/lower zero entry to test zero-product handling */
+b11 : rand(nz_pool);
+b12 : 0;
+b21 : rand(nz_pool);
+b22 : rand(nz_pool);
+matrixb : matrix([b11, b12], [b21, b22]);
+b_prod1 : b11*b22;
+b_prod2 : b12*b21;
+ta2 : b_prod1 - b_prod2;
+w2_rev : b_prod2 - b_prod1;
+
+/* Matrix C: full 2x2 signed integer matrix */
+c11 : rand(nz_pool);
+c12 : rand(nz_pool);
+c21 : rand(nz_pool);
+c22 : rand(nz_pool);
+matrixc : matrix([c11, c12], [c21, c22]);
+c_prod1 : c11*c22;
+c_prod2 : c12*c21;
+ta3 : c_prod1 - c_prod2;
+w3_rev : c_prod2 - c_prod1;
+w3_add : c_prod1 + c_prod2;</text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
-    <questionnote format="moodle_auto_format">
-      <text>\(A = {@matrixa@}\),\(B = {@matrixb@}\),\(C = {@matrixc@}\)</text>
+    <questionnote format="html">
+      <text>\(A = {@matrixa@},\ B = {@matrixb@},\ C = {@matrixc@}\)</text>
     </questionnote>
-    <questiondescription format="moodle_auto_format">
-      <text/>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="concept">Determinants of 2x2 Matrices</p>
+<p id="description">Grade 11 CBE: Evaluating determinants of 2x2 matrices with signed integer entries using ad - bc.</p>]]></text>
     </questiondescription>
-    <questionsimplify>0</questionsimplify>
+    <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
     <assumereal>0</assumereal>
     <prtcorrect format="html">
@@ -94,12 +125,14 @@ detCC: unary_minus_sort(CC[1,1]*CC[2,2]-CC[1,2]*CC[2,1]);</text>
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
       <name>ans1</name>
       <type>algebraic</type>
       <tans>ta1</tans>
-      <boxsize>4</boxsize>
+      <boxsize>6</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -108,7 +141,7 @@ detCC: unary_minus_sort(CC[1,1]*CC[2,2]-CC[1,2]*CC[2,1]);</text>
       <allowwords/>
       <forbidfloat>1</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
-      <checkanswertype>0</checkanswertype>
+      <checkanswertype>1</checkanswertype>
       <mustverify>1</mustverify>
       <showvalidation>3</showvalidation>
       <options/>
@@ -117,7 +150,7 @@ detCC: unary_minus_sort(CC[1,1]*CC[2,2]-CC[1,2]*CC[2,1]);</text>
       <name>ans2</name>
       <type>algebraic</type>
       <tans>ta2</tans>
-      <boxsize>4</boxsize>
+      <boxsize>6</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -126,7 +159,7 @@ detCC: unary_minus_sort(CC[1,1]*CC[2,2]-CC[1,2]*CC[2,1]);</text>
       <allowwords/>
       <forbidfloat>1</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
-      <checkanswertype>0</checkanswertype>
+      <checkanswertype>1</checkanswertype>
       <mustverify>1</mustverify>
       <showvalidation>3</showvalidation>
       <options/>
@@ -135,7 +168,7 @@ detCC: unary_minus_sort(CC[1,1]*CC[2,2]-CC[1,2]*CC[2,1]);</text>
       <name>ans3</name>
       <type>algebraic</type>
       <tans>ta3</tans>
-      <boxsize>4</boxsize>
+      <boxsize>6</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
@@ -144,7 +177,7 @@ detCC: unary_minus_sort(CC[1,1]*CC[2,2]-CC[1,2]*CC[2,1]);</text>
       <allowwords/>
       <forbidfloat>1</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
-      <checkanswertype>0</checkanswertype>
+      <checkanswertype>1</checkanswertype>
       <mustverify>1</mustverify>
       <showvalidation>3</showvalidation>
       <options/>
@@ -159,12 +192,12 @@ detCC: unary_minus_sort(CC[1,1]*CC[2,2]-CC[1,2]*CC[2,1]);</text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
-        <answertest>CasEqual</answertest>
+        <description>Check exact determinant of A</description>
+        <answertest>AlgEquiv</answertest>
         <sans>ans1</sans>
         <tans>ta1</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
@@ -176,10 +209,60 @@ detCC: unary_minus_sort(CC[1,1]*CC[2,2]-CC[1,2]*CC[2,1]);</text>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
+        <falsenextnode>1</falsenextnode>
         <falseanswernote>prt1-1-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Check reversed diagonal subtraction bc - ad</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>w1_rev</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You subtracted in the reverse order (\(bc - ad\)). Multiply the main diagonal first, then subtract the other diagonal: \(({@a11@})({@a22@}) - ({@a12@})({@a21@})\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Check sign error ad + bc</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans1</sans>
+        <tans>w1_add</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Check your sign when subtracting the second diagonal product: \(\det(A) = ({@a11@})({@a22@}) - ({@a12@})({@a21@})\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Use \(\det(A) = ({@a11@})({@a22@}) - ({@a12@})({@a21@})\) and carefully simplify the signed products.</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -193,12 +276,12 @@ detCC: unary_minus_sort(CC[1,1]*CC[2,2]-CC[1,2]*CC[2,1]);</text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
-        <answertest>CasEqual</answertest>
+        <description>Check exact determinant of B</description>
+        <answertest>AlgEquiv</answertest>
         <sans>ans2</sans>
         <tans>ta2</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
@@ -210,10 +293,35 @@ detCC: unary_minus_sort(CC[1,1]*CC[2,2]-CC[1,2]*CC[2,1]);</text>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
+        <falsenextnode>1</falsenextnode>
         <falseanswernote>prt2-1-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Check sign error on main diagonal product</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans2</sans>
+        <tans>w2_rev</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Check the sign of the product \(({@b11@})({@b22@})\). Since the off-diagonal product is \(0\), \(\det(B) = ({@b11@})({@b22@}) - 0\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Compute \(\det(B) = ({@b11@})({@b22@}) - ({@b12@})({@b21@})\).</p>]]></text>
         </falsefeedback>
       </node>
     </prt>
@@ -227,12 +335,12 @@ detCC: unary_minus_sort(CC[1,1]*CC[2,2]-CC[1,2]*CC[2,1]);</text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description/>
-        <answertest>CasEqual</answertest>
+        <description>Check exact determinant of C</description>
+        <answertest>AlgEquiv</answertest>
         <sans>ans3</sans>
         <tans>ta3</tans>
         <testoptions/>
-        <quiet>0</quiet>
+        <quiet>1</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
@@ -244,28 +352,159 @@ detCC: unary_minus_sort(CC[1,1]*CC[2,2]-CC[1,2]*CC[2,1]);</text>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
+        <falsenextnode>1</falsenextnode>
         <falseanswernote>prt3-1-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
       </node>
+      <node>
+        <name>1</name>
+        <description>Check reversed diagonal subtraction bc - ad</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>w3_rev</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You subtracted in the reverse order (\(bc - ad\)). Evaluate \(({@c11@})({@c22@}) - ({@c12@})({@c21@})\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt3-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Check sign error ad + bc</description>
+        <answertest>AlgEquiv</answertest>
+        <sans>ans3</sans>
+        <tans>w3_add</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt3-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Check your sign when subtracting the second diagonal product: \(\det(C) = ({@c11@})({@c22@}) - ({@c12@})({@c21@})\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt3-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Use \(\det(C) = ({@c11@})({@c22@}) - ({@c12@})({@c21@})\) and carefully simplify the signed products.</p>]]></text>
+        </falsefeedback>
+      </node>
     </prt>
-    <deployedseed>466424202</deployedseed>
-    <deployedseed>1777813533</deployedseed>
-    <deployedseed>843783569</deployedseed>
-    <deployedseed>1106046459</deployedseed>
-    <deployedseed>1774083428</deployedseed>
-    <deployedseed>889156642</deployedseed>
-    <deployedseed>1653393095</deployedseed>
-    <deployedseed>806336047</deployedseed>
-    <deployedseed>233433725</deployedseed>
-    <deployedseed>2139012953</deployedseed>
-    <deployedseed>1128825046</deployedseed>
-    <deployedseed>345756603</deployedseed>
+    <deployedseed>101101</deployedseed>
+    <deployedseed>202202</deployedseed>
+    <deployedseed>303303</deployedseed>
+    <deployedseed>404404</deployedseed>
+    <deployedseed>505505</deployedseed>
+    <deployedseed>606606</deployedseed>
+    <deployedseed>707707</deployedseed>
+    <deployedseed>808808</deployedseed>
+    <deployedseed>909909</deployedseed>
+    <deployedseed>1010101</deployedseed>
+    <deployedseed>1111111</deployedseed>
+    <deployedseed>1212121</deployedseed>
+    <deployedseed>1313131</deployedseed>
+    <deployedseed>1414141</deployedseed>
+    <deployedseed>1515151</deployedseed>
+    <deployedseed>1616161</deployedseed>
+    <deployedseed>1717171</deployedseed>
+    <deployedseed>1818181</deployedseed>
+    <deployedseed>1919191</deployedseed>
+    <deployedseed>2020202</deployedseed>
+    <deployedseed>2121212</deployedseed>
+    <deployedseed>2222222</deployedseed>
+    <deployedseed>2323232</deployedseed>
+    <deployedseed>2424242</deployedseed>
+    <deployedseed>2525252</deployedseed>
+    <deployedseed>603947381</deployedseed>
+    <deployedseed>942614948</deployedseed>
+    <deployedseed>572020921</deployedseed>
+    <deployedseed>991150451</deployedseed>
+    <deployedseed>58697851</deployedseed>
+    <deployedseed>462235585</deployedseed>
+    <deployedseed>92685531</deployedseed>
+    <deployedseed>589658623</deployedseed>
+    <deployedseed>1417478208</deployedseed>
+    <deployedseed>1446878551</deployedseed>
+    <deployedseed>257474028</deployedseed>
+    <deployedseed>1928976361</deployedseed>
+    <deployedseed>1184818964</deployedseed>
+    <deployedseed>940857868</deployedseed>
+    <deployedseed>1757317288</deployedseed>
+    <deployedseed>402824584</deployedseed>
+    <deployedseed>14105685</deployedseed>
+    <deployedseed>1784989512</deployedseed>
+    <deployedseed>1084687163</deployedseed>
+    <deployedseed>314856767</deployedseed>
+    <deployedseed>88401064</deployedseed>
+    <deployedseed>699119140</deployedseed>
+    <deployedseed>831980639</deployedseed>
+    <deployedseed>788657866</deployedseed>
+    <deployedseed>554192035</deployedseed>
+    <deployedseed>747373541</deployedseed>
+    <deployedseed>1556205683</deployedseed>
+    <deployedseed>1166543009</deployedseed>
+    <deployedseed>817948178</deployedseed>
+    <deployedseed>1150734707</deployedseed>
+    <deployedseed>1198871560</deployedseed>
+    <deployedseed>823482150</deployedseed>
+    <deployedseed>829440557</deployedseed>
+    <deployedseed>1870135026</deployedseed>
+    <deployedseed>690223563</deployedseed>
+    <deployedseed>1141547895</deployedseed>
+    <deployedseed>1481965030</deployedseed>
+    <deployedseed>597990459</deployedseed>
+    <deployedseed>1767090056</deployedseed>
+    <deployedseed>250762638</deployedseed>
+    <deployedseed>420024736</deployedseed>
+    <deployedseed>1112043767</deployedseed>
+    <deployedseed>762560671</deployedseed>
+    <deployedseed>1305575002</deployedseed>
+    <deployedseed>1710052108</deployedseed>
+    <deployedseed>685637699</deployedseed>
+    <deployedseed>758520121</deployedseed>
+    <deployedseed>675542833</deployedseed>
+    <deployedseed>830091261</deployedseed>
+    <deployedseed>713221010</deployedseed>
+    <deployedseed>709668741</deployedseed>
+    <deployedseed>282621158</deployedseed>
+    <deployedseed>2036379412</deployedseed>
+    <deployedseed>1429333069</deployedseed>
+    <deployedseed>1913606002</deployedseed>
+    <deployedseed>736082452</deployedseed>
+    <deployedseed>1279210694</deployedseed>
+    <deployedseed>1317583685</deployedseed>
+    <deployedseed>1617504857</deployedseed>
+    <deployedseed>397066579</deployedseed>
+    <deployedseed>1344644818</deployedseed>
+    <deployedseed>495256482</deployedseed>
+    <deployedseed>616332651</deployedseed>
+    <deployedseed>667710412</deployedseed>
+    <deployedseed>839960258</deployedseed>
+    <deployedseed>54357033</deployedseed>
+    <deployedseed>1467811744</deployedseed>
+    <deployedseed>1003366253</deployedseed>
     <qtest>
       <testcase>1</testcase>
-      <description/>
+      <description>All three determinants correct</description>
       <testinput>
         <name>ans1</name>
         <value>ta1</value>
@@ -299,36 +538,138 @@ detCC: unary_minus_sort(CC[1,1]*CC[2,2]-CC[1,2]*CC[2,1]);</text>
     </qtest>
     <qtest>
       <testcase>2</testcase>
-      <description/>
+      <description>Reversed diagonal subtraction (bc - ad) across all parts</description>
       <testinput>
         <name>ans1</name>
-        <value>ta1+1</value>
+        <value>w1_rev</value>
       </testinput>
       <testinput>
         <name>ans2</name>
-        <value>ta2+1</value>
+        <value>w2_rev</value>
       </testinput>
       <testinput>
         <name>ans3</name>
-        <value>ta3+1</value>
+        <value>w3_rev</value>
       </testinput>
       <expected>
         <name>prt1</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.1000000</expectedpenalty>
-        <expectedanswernote>prt1-1-F</expectedanswernote>
+        <expectedanswernote>prt1-2-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt2</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.1000000</expectedpenalty>
-        <expectedanswernote>prt2-1-F</expectedanswernote>
+        <expectedanswernote>prt2-2-T</expectedanswernote>
       </expected>
       <expected>
         <name>prt3</name>
         <expectedscore>0.0000000</expectedscore>
         <expectedpenalty>0.1000000</expectedpenalty>
-        <expectedanswernote>prt3-1-F</expectedanswernote>
+        <expectedanswernote>prt3-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Sign error ad + bc on parts (a) and (c)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>w1_add</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>w3_add</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt3-3-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description>Unrelated arithmetic errors across all parts</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta1 + 5</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta2 + 5</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>ta3 + 5</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt1-3-F</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt2-2-F</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prt3-3-F</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>5</testcase>
+      <description>Unsimplified expression input accepted by AlgEquiv</description>
+      <testinput>
+        <name>ans1</name>
+        <value>a11*a22 - a12*a21</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>b11*b22 - b12*b21</value>
+      </testinput>
+      <testinput>
+        <name>ans3</name>
+        <value>c11*c22 - c12*c21</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt3</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt3-1-T</expectedanswernote>
       </expected>
     </qtest>
   </question>

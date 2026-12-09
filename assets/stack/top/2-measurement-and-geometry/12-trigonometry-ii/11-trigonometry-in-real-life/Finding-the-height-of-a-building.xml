@@ -2,164 +2,105 @@
 <quiz>
   <question type="stack">
     <name>
-      <text>Finding the height of a building</text>
+      <text>Finding the height of a building (angle of elevation)</text>
     </name>
     <questiontext format="moodle_auto_format">
-      <text><![CDATA[<p>A student stands {@distance@} metres from the base of a building. The angle of elevation from the student's position to the top of the building is {@theta@} degrees.</p>
-
-<p>Use the information to calculate the height of the building.</p>
-
-[[jsxgraph height='400px' width='600px']]
-
-var theta = {#theta#};
-var d = {#distance#};
-var h = {#height#};
-
-/* Initialise the JSXGraph board */
-var board = JXG.JSXGraph.initBoard(divid, {
-    boundingbox: [-0.15*d, 1.25*h, 1.25*d, -0.2*h],
-    axis: false,
-    showCopyright: false,
-    showNavigation: false,
-    keepaspectratio: false
-});
-
-/* Define the triangle vertices */
-var P = board.create('point', [0,0], {
-    name: 'P',
-    fixed: true,
-    size: 3,
-    color: 'black'
-});
-
-var Q = board.create('point', [d,0], {
-    name: 'Q',
-    fixed: true,
-    size: 3,
-    color: 'black'
-});
-
-var R = board.create('point', [d,h], {
-    name: 'R',
-    fixed: true,
-    size: 3,
-    color: 'black'
-});
-
-/* Horizontal ground */
-board.create('segment', [P,Q], {
-    strokeColor: 'black',
-    strokeWidth: 3
-});
-
-/* Vertical building */
-board.create('segment', [Q,R], {
-    strokeColor: 'black',
-    strokeWidth: 3
-});
-
-/* Line of sight */
-board.create('segment', [P,R], {
-    strokeColor: '#2563eb',
-    strokeWidth: 3
-});
-
-/* Right-angle marker */
-var s = Math.min(d,h)*0.06;
-
-board.create('segment', [[d-s,0],[d-s,s]], {
-    strokeColor: 'black',
-    strokeWidth: 1
-});
-
-board.create('segment', [[d-s,s],[d,s]], {
-    strokeColor: 'black',
-    strokeWidth: 1
-});
-
-/* Angle of elevation marker */
-board.create('angle', [Q,P,R], {
-    radius: Math.min(d,h)*0.18,
-    name: '',
-    withLabel: false,
-    strokeColor: '#2563eb',
-    strokeWidth: 2
-});
-
-/* Angle label */
-board.create('text', [0.18*d,0.08*h,theta+'°'], {
-    fixed: true,
-    fontSize: 16,
-    color: '#2563eb'
-});
-
-/* Distance label */
-board.create('text', [d/2,-0.10*h,'Distance = '+d+' m'], {
-    fixed: true,
-    fontSize: 13,
-    anchorX: 'middle'
-});
-
-/* Building height label */
-board.create('text', [d+0.04*d,h/2,'Height = ?'], {
-    fixed: true,
-    fontSize: 13
-});
-
-/* Line of sight label */
-board.create('text', [0.40*d,0.60*h,'Line of sight'], {
-    fixed: true,
-    fontSize: 13,
-    color: '#2563eb'
-});
-
-board.update();
-
+      <text><![CDATA[<p>Wanjiru wants to find the height of a {@obj@} near her school. She stands on level ground \({@distance@}\) m from its base and uses a clinometer to measure the angle of elevation of the top: it is \({@theta@}^\circ\). Her eyes are \({@eye@}\) m above the ground.</p>
+<div style="text-align:center;" role="img" aria-label="A person looks up at the top of a tall structure; the line of sight makes an angle of elevation with the horizontal at eye level.">
+[[jsxgraph width="600px" height="400px"]]
+(function() {
+  var th = {#theta#}, d = {#distance#}, eye = {#eye#}, kk = {#kk#}, h = {#h1#}, th2 = {#th2#};
+  var ey = Math.max(eye, 0.12*h);                         /* eye height is exaggerated: not to scale */
+  var top = ey + h;
+  var b = JXG.JSXGraph.initBoard(divid, {boundingbox:[-0.12*d, 1.18*top, 1.32*d, -0.2*top], axis:false, grid:false,
+      keepaspectratio:false, showNavigation:false, showCopyright:false});
+  function person(x, col) {
+    b.create('segment', [[x, 0], [x, 0.62*ey]], {strokeColor:col, strokeWidth:3, fixed:true});
+    b.create('segment', [[x - 0.012*d, 0], [x, 0.3*ey]], {strokeColor:col, strokeWidth:2, fixed:true});
+    b.create('segment', [[x + 0.012*d, 0], [x, 0.3*ey]], {strokeColor:col, strokeWidth:2, fixed:true});
+    b.create('circle', [[x, 0.82*ey], [x, ey]], {strokeColor:col, fillColor:'#fff', strokeWidth:2, fixed:true});
+    b.create('point', [x, ey], {name:'', size:2, color:col, fixed:true});
+  }
+  b.create('segment', [[-0.1*d, 0], [1.3*d, 0]], {strokeColor:'#5d4037', strokeWidth:3, fixed:true});
+  b.create('polygon', [[d, 0], [d + 0.1*d, 0], [d + 0.1*d, top], [d, top]], {fillColor:'#cfd8dc', fillOpacity:0.9, borders:{strokeColor:'#455a64', strokeWidth:2}, vertices:{visible:false}, fixed:true, highlight:false});
+  person(0, '#1565c0');
+  var E = [0, ey], T = [d, top];
+  b.create('segment', [E, [d, ey]], {strokeColor:'#757575', strokeWidth:1.5, dash:2, fixed:true});
+  b.create('segment', [E, T], {strokeColor:'#1565c0', strokeWidth:2.5, fixed:true});
+  b.create('angle', [[d, ey], E, T], {radius:0.11*d, name:th + '°', fillColor:'#90caf9', fillOpacity:0.4, strokeColor:'#1565c0', fixed:true, label:{color:'#1565c0', fontSize:14}});
+  b.create('polygon', [[d, ey], [d - 0.03*d, ey], [d - 0.03*d, ey + 0.04*top], [d, ey + 0.04*top]], {fillColor:'none', borders:{strokeColor:'#424242', strokeWidth:1}, vertices:{visible:false}, fixed:true, highlight:false});
+  b.create('segment', [[d - 0.02*d, ey], [d - 0.02*d, top]], {strokeColor:'#c62828', strokeWidth:2, fixed:true, lastArrow:true, firstArrow:true});
+  b.create('text', [d - 0.04*d, ey + h/2, 'h'], {fixed:true, anchorX:'right', color:'#c62828', fontSize:14});
+  b.create('text', [d/2, -0.09*top, 'd = ' + d + ' m'], {fixed:true, anchorX:'middle', fontSize:13});
+  b.create('text', [-0.02*d, ey/2, eye + ' m'], {fixed:true, anchorX:'right', fontSize:12, color:'#1565c0'});
+  b.create('text', [0.5*d, ey + 0.02*top, 'eye level'], {fixed:true, anchorX:'middle', anchorY:'bottom', fontSize:11, color:'#757575'});
+  b.create('text', [1.3*d, 1.12*top, 'not to scale'], {fixed:true, anchorX:'right', fontSize:11, color:'#9e9e9e', cssStyle:'font-style:italic'});
+})();
 [[/jsxgraph]]
+</div>
 
-<p>Calculate the height of the building.</p>
-
-<p>[[input:ans1]] [[validation:ans1]] [[feedback:prt1]]</p>
-
-<p><strong>Instructions:</strong> Give your answer correct to 1 decimal place. Your answer should be expressed in metres.</p>]]></text>
+<p><strong>(a)</strong> The angle is measured from Wanjiru's eye level. Calculate the height \(h\) of the top of the {@obj@} <em>above her eye level</em>. </p>
+<div>\(h = \) [[input:ansa]] m [[validation:ansa]] [[feedback:prta]]</div>
+<p><strong>(b)</strong> Hence find the height of the {@obj@} above the ground. </p>
+<div>Height \(= \) [[input:ansb]] m [[validation:ansb]] [[feedback:prtb]]</div>
+<p><strong>(c)</strong> Wanjiru walks \({@kk@}\) m straight towards the {@obj@}. Calculate the new angle of elevation of the top from her eye. </p>
+<div>New angle \(= \) [[input:ansc]]\(^\circ\) [[validation:ansc]] [[feedback:prtc]]</div>]]></text>
     </questiontext>
     <generalfeedback format="moodle_auto_format">
       <text><![CDATA[<h3>Worked solution</h3>
+<p>In real measurements the angle of elevation is taken from the observer's eye, so the right-angled triangle sits on the dashed eye-level line, not on the ground. That is why the eye height is added at the end.</p>
+<div style="text-align:center;" role="img" aria-label="A person looks up at the top of a tall structure; the line of sight makes an angle of elevation with the horizontal at eye level.">
+[[jsxgraph width="600px" height="400px"]]
+(function() {
+  var th = {#theta#}, d = {#distance#}, eye = {#eye#}, kk = {#kk#}, h = {#h1#}, th2 = {#th2#};
+  var ey = Math.max(eye, 0.12*h);                         /* eye height is exaggerated: not to scale */
+  var top = ey + h;
+  var b = JXG.JSXGraph.initBoard(divid, {boundingbox:[-0.12*d, 1.18*top, 1.32*d, -0.2*top], axis:false, grid:false,
+      keepaspectratio:false, showNavigation:false, showCopyright:false});
+  function person(x, col) {
+    b.create('segment', [[x, 0], [x, 0.62*ey]], {strokeColor:col, strokeWidth:3, fixed:true});
+    b.create('segment', [[x - 0.012*d, 0], [x, 0.3*ey]], {strokeColor:col, strokeWidth:2, fixed:true});
+    b.create('segment', [[x + 0.012*d, 0], [x, 0.3*ey]], {strokeColor:col, strokeWidth:2, fixed:true});
+    b.create('circle', [[x, 0.82*ey], [x, ey]], {strokeColor:col, fillColor:'#fff', strokeWidth:2, fixed:true});
+    b.create('point', [x, ey], {name:'', size:2, color:col, fixed:true});
+  }
+  b.create('segment', [[-0.1*d, 0], [1.3*d, 0]], {strokeColor:'#5d4037', strokeWidth:3, fixed:true});
+  b.create('polygon', [[d, 0], [d + 0.1*d, 0], [d + 0.1*d, top], [d, top]], {fillColor:'#cfd8dc', fillOpacity:0.9, borders:{strokeColor:'#455a64', strokeWidth:2}, vertices:{visible:false}, fixed:true, highlight:false});
+  person(0, '#1565c0');
+  var E = [0, ey], T = [d, top];
+  b.create('segment', [E, [d, ey]], {strokeColor:'#757575', strokeWidth:1.5, dash:2, fixed:true});
+  b.create('segment', [E, T], {strokeColor:'#1565c0', strokeWidth:2.5, fixed:true});
+  b.create('angle', [[d, ey], E, T], {radius:0.11*d, name:th + '°', fillColor:'#90caf9', fillOpacity:0.4, strokeColor:'#1565c0', fixed:true, label:{color:'#1565c0', fontSize:14}});
+  b.create('polygon', [[d, ey], [d - 0.03*d, ey], [d - 0.03*d, ey + 0.04*top], [d, ey + 0.04*top]], {fillColor:'none', borders:{strokeColor:'#424242', strokeWidth:1}, vertices:{visible:false}, fixed:true, highlight:false});
+  b.create('segment', [[d - 0.02*d, ey], [d - 0.02*d, top]], {strokeColor:'#c62828', strokeWidth:2, fixed:true, lastArrow:true, firstArrow:true});
+  b.create('text', [d - 0.04*d, ey + h/2, 'h = ' + h.toFixed(1) + ' m'], {fixed:true, anchorX:'right', color:'#c62828', fontSize:14});
+  b.create('text', [d/2, -0.09*top, 'd = ' + d + ' m'], {fixed:true, anchorX:'middle', fontSize:13});
+  b.create('text', [-0.02*d, ey/2, eye + ' m'], {fixed:true, anchorX:'right', fontSize:12, color:'#1565c0'});
+  b.create('text', [0.5*d, ey + 0.02*top, 'eye level'], {fixed:true, anchorX:'middle', anchorY:'bottom', fontSize:11, color:'#757575'});
+  b.create('text', [1.3*d, 1.12*top, 'not to scale'], {fixed:true, anchorX:'right', fontSize:11, color:'#9e9e9e', cssStyle:'font-style:italic'});
+  /* second position, kk m closer */
+  var x2 = kk, E2 = [x2, ey];
+  person(x2, '#6a1b9a');
+  b.create('segment', [E2, [d, ey + h]], {strokeColor:'#6a1b9a', strokeWidth:2.5, fixed:true});
+  b.create('angle', [[d, ey], E2, [d, ey + h]], {radius:0.09*d, name:th2.toFixed(1) + '°', fillColor:'#ce93d8', fillOpacity:0.4, strokeColor:'#6a1b9a', fixed:true, label:{color:'#6a1b9a', fontSize:13}});
+  b.create('text', [x2/2, -0.09*top, kk + ' m'], {fixed:true, anchorX:'middle', fontSize:12, color:'#6a1b9a'});
+})();
+[[/jsxgraph]]
+</div>
+<h4>(a) Height above eye level</h4>
+<p><strong>Step 1: choose the ratio.</strong> In the right-angled triangle, \(h\) is <em>opposite</em> the \({@theta@}^\circ\) angle and the distance \({@distance@}\) m is <em>adjacent</em> to it, so use tangent:</p>
+\[ \tan {@theta@}^\circ = \frac{h}{ {@distance@} } \quad\Longrightarrow\quad h = {@distance@} \times \tan {@theta@}^\circ = {@dispdp(h1,3)@} \approx {@dispdp(ha,1)@} \text{ m}. \]
 
-<p>We are given:</p>
+<h4>(b) Height above the ground</h4>
+<p><strong>Step 2: add the eye height.</strong> \({@dispdp(h1,3)@} + {@eye@} = {@dispdp(H,3)@} \approx {@dispdp(hb,1)@}\) m.</p>
 
-<ul>
-    <li>Angle of elevation: \({@theta@}^\circ\)</li>
-    <li>Horizontal distance: \({@distance@}\text{ m}\)</li>
-</ul>
-
-<p>We need to calculate the height of the building.</p>
-
-<p><strong>Step 1: Identify the appropriate trigonometric ratio.</strong></p>
-
-<p>We know the adjacent side and need to find the opposite side. Therefore, we use tangent:</p>
-
-\(\tan\theta=\dfrac{\text{opposite}}{\text{adjacent}}\)
-
-<p><strong>Step 2: Substitute the known values.</strong></p>
-
-\(\tan({@theta@}^\circ)=\dfrac{h}{@distance@}\)
-
-<p><strong>Step 3: Rearrange to make the height the subject.</strong></p>
-
-\(h={@distance@}\times\tan({@theta@}^\circ)\)
-
-<p><strong>Step 4: Calculate the height.</strong></p>
-
-\(h\approx {@ta1@}\text{ m}\)
-
-<p><strong>Final Answer:</strong></p>
-
-\(\boxed{h={@ta1@}\text{ m}}\)
-
-<p>Remember to use degree mode on your calculator and round your answer to 1 decimal place.</p>]]></text>
+<h4>(c) The new angle of elevation</h4>
+<p><strong>Step 3: the new horizontal distance.</strong> After walking \({@kk@}\) m closer, Wanjiru is \({@distance@} - {@kk@} = {@distance-kk@}\) m from the base. The height above her eye level is still \(h = {@dispdp(h1,3)@}\) m (the purple triangle in the diagram).</p>
+<p><strong>Step 4: use the inverse tangent.</strong></p>
+\[ \tan\alpha = \frac{ {@dispdp(h1,3)@} }{ {@distance-kk@} } \quad\Longrightarrow\quad \alpha = \tan^{-1}\left(\frac{ {@dispdp(h1,3)@} }{ {@distance-kk@} }\right) = {@dispdp(th2,2)@}^\circ \approx {@dispdp(hc,1)@}^\circ. \]
+<p>The angle gets bigger as she walks closer, as you would expect: she has to look up more steeply.</p>]]></text>
     </generalfeedback>
-    <defaultgrade>1</defaultgrade>
+    <defaultgrade>5</defaultgrade>
     <penalty>0.1</penalty>
     <hidden>0</hidden>
     <idnumber/>
@@ -167,29 +108,44 @@ board.update();
       <text>2026063000</text>
     </stackversion>
     <questionvariables>
-      <text>/* Randomly select the angle of elevation */
-theta: 25+5*rand(7);
-
-/* Randomly select the horizontal distance in metres */
-distance: 15+5*rand(8);
-
-/* Convert the angle to radians */
-theta_rad: theta*%pi/180;
-
-/* Calculate the building height */
-height: distance*tan(theta_rad);
-
-/* Round the answer to 1 decimal place */
-ta1: round(height*10)/10;</text>
+      <text><![CDATA[/* Real-life context: the angle of elevation is measured from the observer's EYE, not from the ground.
+   theta = 25..60 (step 5, without 45), d = 15..50 m (step 5), eye height 1.5/1.6/1.7 m, walk k = 5 or 10 m closer,
+   object: building / water tower / phone mast.  7 x 8 x 3 x 2 = 336 different sets of numbers. */
+theta : rand([25, 30, 35, 40, 50, 55, 60]);      /* 45 left out: tan 45 = 1, so h = d tan(theta) and h = d/tan(theta) would be equal */
+distance : 15 + 5*rand(8);
+eye : rand([1.5, 1.6, 1.7]);
+kk : rand([5, 10]);
+objs : ["school building", "water tower", "mobile phone mast"];
+obj : objs[rand(3) + 1];
+thr : float(theta*%pi/180);
+/* (a) height above eye level, (b) total height, (c) new angle after walking kk m closer */
+h1 : float(distance*tan(thr));
+ha : float(round(10*h1)/10);
+H : float(h1 + eye);
+hb : float(round(10*H)/10);
+th2 : float(atan(h1/(distance - kk))*180/%pi);
+hc : float(round(10*th2)/10);
+/* common slips */
+w_sin : float(distance*sin(thr));
+w_inv : float(distance/tan(thr));
+w_rad : float(distance*tan(theta));
+w_sub : float(h1 - eye);
+w_total : float(atan(H/(distance - kk))*180/%pi);     /* used the total height from the ground */
+w_away : float(atan(h1/(distance + kk))*180/%pi);     /* walked away instead of closer */
+w_crad : float(atan(h1/(distance - kk)));             /* angle in radians */
+/* for testing follow-through: (b) and (c) worked from the sine slip in (a) */
+wsin1 : float(round(10*w_sin)/10);
+fb_sin : float(round(10*(wsin1 + eye))/10);
+fc_sin : float(round(10*atan(wsin1/(distance - kk))*180/%pi)/10);]]></text>
     </questionvariables>
     <specificfeedback format="html">
       <text/>
     </specificfeedback>
     <questionnote format="html">
-      <text>{@ta1@}</text>
+      <text>{@obj@}: \(\theta = {@theta@}^\circ, d = {@distance@}, \) eye {@eye@}, walk {@kk@}: \({@dispdp(ha,1)@}, {@dispdp(hb,1)@}, {@dispdp(hc,1)@}^\circ\)</text>
     </questionnote>
     <questiondescription format="html">
-      <text/>
+      <text><![CDATA[<p>Objective: appreciate the use of trigonometry in real-life situations: angle of elevation measured from eye level, total height, and how the angle changes when the observer moves.</p>]]></text>
     </questiondescription>
     <questionsimplify>1</questionsimplify>
     <assumepositive>0</assumepositive>
@@ -212,17 +168,55 @@ ta1: round(height*10)/10;</text>
     <logicsymbol>lang</logicsymbol>
     <matrixparens>[</matrixparens>
     <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
     <variantsselectionseed/>
     <input>
-      <name>ans1</name>
+      <name>ansa</name>
       <type>algebraic</type>
-      <tans>ta1</tans>
-      <boxsize>7</boxsize>
+      <tans>ha</tans>
+      <boxsize>8</boxsize>
       <strictsyntax>1</strictsyntax>
       <insertstars>0</insertstars>
       <syntaxhint/>
       <syntaxattribute>0</syntaxattribute>
-      <forbidwords/>
+      <forbidwords>sin,cos,tan,asin,acos,atan,arcsin,arccos,arctan</forbidwords>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>ansb</name>
+      <type>algebraic</type>
+      <tans>hb</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords>sin,cos,tan,asin,acos,atan,arcsin,arccos,arctan</forbidwords>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>ansc</name>
+      <type>algebraic</type>
+      <tans>hc</tans>
+      <boxsize>8</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords>sin,cos,tan,asin,acos,atan,arcsin,arccos,arctan</forbidwords>
       <allowwords/>
       <forbidfloat>0</forbidfloat>
       <requirelowestterms>0</requirelowestterms>
@@ -232,52 +226,647 @@ ta1: round(height*10)/10;</text>
       <options/>
     </input>
     <prt>
-      <name>prt1</name>
-      <value>1.0000000</value>
+      <name>prta</name>
+      <value>2.0000000</value>
       <autosimplify>1</autosimplify>
       <feedbackstyle>1</feedbackstyle>
       <feedbackvariables>
-        <text/>
+        <text><![CDATA[va : float(ansa);
+oka : is(abs(va - h1) <= 0.06);
+wsin : is(abs(va - w_sin) <= 0.06);
+winv : is(abs(va - w_inv) <= 0.06);
+wrad : is(abs(va - w_rad) <= 0.06);]]></text>
       </feedbackvariables>
       <node>
         <name>0</name>
-        <description>Checks for the correct height of the building</description>
+        <description/>
         <answertest>AlgEquiv</answertest>
-        <sans>ans1</sans>
-        <tans>ta1</tans>
+        <sans>oka</sans>
+        <tans>true</tans>
         <testoptions/>
         <quiet>0</quiet>
         <truescoremode>=</truescoremode>
         <truescore>1</truescore>
         <truepenalty/>
         <truenextnode>-1</truenextnode>
-        <trueanswernote>prt1-1-T</trueanswernote>
+        <trueanswernote>prta-1-T</trueanswernote>
         <truefeedback format="html">
           <text/>
         </truefeedback>
         <falsescoremode>=</falsescoremode>
         <falsescore>0</falsescore>
         <falsepenalty/>
-        <falsenextnode>-1</falsenextnode>
-        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prta-1-F</falseanswernote>
         <falsefeedback format="html">
           <text/>
         </falsefeedback>
       </node>
+      <node>
+        <name>1</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>wsin</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prta-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You have used sine. The distance along the ground is <em>adjacent</em> to the angle, not the hypotenuse, so use tangent.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prta-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>winv</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prta-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your ratio is upside down. \(\tan\theta = \dfrac{\text{opposite}}{\text{adjacent}} = \dfrac{h}{d}\), so \(h = d\tan\theta\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prta-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>wrad</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prta-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>Your calculator seems to be in radian mode. Switch it to degree mode and try again.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prta-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>In the right-angled triangle on eye level, \(h\) is opposite the angle and the distance is adjacent to it. Which ratio links these two sides?</p>]]></text>
+        </falsefeedback>
+      </node>
     </prt>
-    <deployedseed>5</deployedseed>
+    <prt>
+      <name>prtb</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text><![CDATA[vb : float(ansb);
+okb : is(abs(vb - H) <= 0.06);
+ecfb : is(abs(vb - (float(ansa) + eye)) <= 0.06);
+noeye : is(abs(vb - h1) <= 0.06);
+subeye : is(abs(vb - w_sub) <= 0.06);]]></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>okb</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtb-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prtb-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ecfb</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtb-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You have added the eye height to your answer to part (a) correctly, but part (a) is not right. Correct it first.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prtb-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>noeye</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtb-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>That is only the height above Wanjiru's eyes. The angle was measured from eye level, so add the height of her eyes above the ground.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prtb-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>subeye</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtb-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>The top of the structure is <em>above</em> eye level, and her eyes are above the ground, so add the eye height rather than subtracting it.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtb-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Height above the ground \(=\) height above eye level \(+\) height of the eyes above the ground.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prtc</name>
+      <value>2.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text><![CDATA[vc : float(ansc);
+okc : is(abs(vc - th2) <= 0.06);
+va2 : float(ansa);
+ecfc : if va2 > 0 then is(abs(vc - float(atan(va2/(distance - kk))*180/%pi)) <= 0.06) else false;
+wtot : is(abs(vc - w_total) <= 0.06);
+waway : is(abs(vc - w_away) <= 0.06);
+wcr : is(abs(vc - w_crad) <= 0.006);]]></text>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>okc</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtc-1-T</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prtc-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>ecfc</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtc-2-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You have used your height from part (a) correctly, but part (a) is not right. Correct it first.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prtc-2-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>wtot</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtc-3-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>The angle is measured from Wanjiru's <em>eye</em>, so use the height above eye level from part (a), not the height above the ground.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>3</falsenextnode>
+        <falseanswernote>prtc-3-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>3</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>waway</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtc-4-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>She walks <em>towards</em> the structure, so the new distance is shorter: subtract, don't add.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>4</falsenextnode>
+        <falseanswernote>prtc-4-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>4</name>
+        <description/>
+        <answertest>AlgEquiv</answertest>
+        <sans>wcr</sans>
+        <tans>true</tans>
+        <testoptions/>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prtc-5-T</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>That is the angle in radians. Switch your calculator to degree mode.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prtc-5-F</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Find the new horizontal distance first. Then use \(\tan\alpha = \dfrac{h}{\text{new distance}}\) and the inverse tangent.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1901</deployedseed>
+    <deployedseed>1902</deployedseed>
+    <deployedseed>1903</deployedseed>
+    <deployedseed>1904</deployedseed>
+    <deployedseed>1905</deployedseed>
+    <deployedseed>1906</deployedseed>
+    <deployedseed>1907</deployedseed>
+    <deployedseed>1908</deployedseed>
+    <deployedseed>1909</deployedseed>
+    <deployedseed>1910</deployedseed>
+    <deployedseed>1911</deployedseed>
+    <deployedseed>1912</deployedseed>
+    <deployedseed>1913</deployedseed>
+    <deployedseed>1914</deployedseed>
+    <deployedseed>1915</deployedseed>
+    <deployedseed>1916</deployedseed>
+    <deployedseed>1917</deployedseed>
+    <deployedseed>1918</deployedseed>
+    <deployedseed>1919</deployedseed>
+    <deployedseed>1920</deployedseed>
+    <deployedseed>1921</deployedseed>
+    <deployedseed>1922</deployedseed>
+    <deployedseed>1923</deployedseed>
+    <deployedseed>1924</deployedseed>
+    <deployedseed>1925</deployedseed>
+    <deployedseed>1926</deployedseed>
+    <deployedseed>1927</deployedseed>
+    <deployedseed>1928</deployedseed>
+    <deployedseed>1929</deployedseed>
+    <deployedseed>1930</deployedseed>
+    <deployedseed>1931</deployedseed>
+    <deployedseed>1932</deployedseed>
+    <deployedseed>1933</deployedseed>
+    <deployedseed>1934</deployedseed>
+    <deployedseed>1935</deployedseed>
+    <deployedseed>1936</deployedseed>
+    <deployedseed>1937</deployedseed>
+    <deployedseed>1938</deployedseed>
+    <deployedseed>1939</deployedseed>
+    <deployedseed>1940</deployedseed>
     <qtest>
       <testcase>1</testcase>
-      <description/>
+      <description>All parts correct</description>
       <testinput>
-        <name>ans1</name>
-        <value>ta1</value>
+        <name>ansa</name>
+        <value>ha</value>
+      </testinput>
+      <testinput>
+        <name>ansb</name>
+        <value>hb</value>
+      </testinput>
+      <testinput>
+        <name>ansc</name>
+        <value>hc</value>
       </testinput>
       <expected>
-        <name>prt1</name>
+        <name>prta</name>
         <expectedscore>1.0000000</expectedscore>
         <expectedpenalty>0.0000000</expectedpenalty>
-        <expectedanswernote>[ prt1-1-T ]</expectedanswernote>
+        <expectedanswernote>prta-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtb</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtb-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtc</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtc-1-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Used sine in (a); (b) and (c) follow on correctly from it</description>
+      <testinput>
+        <name>ansa</name>
+        <value>wsin1</value>
+      </testinput>
+      <testinput>
+        <name>ansb</name>
+        <value>fb_sin</value>
+      </testinput>
+      <testinput>
+        <name>ansc</name>
+        <value>fc_sin</value>
+      </testinput>
+      <expected>
+        <name>prta</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prta-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtb</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtb-2-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtc</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtc-2-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Ratio upside down; eye height not added; total height used in (c)</description>
+      <testinput>
+        <name>ansa</name>
+        <value>w_inv</value>
+      </testinput>
+      <testinput>
+        <name>ansb</name>
+        <value>ha</value>
+      </testinput>
+      <testinput>
+        <name>ansc</name>
+        <value>w_total</value>
+      </testinput>
+      <expected>
+        <name>prta</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prta-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtb</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prtb-3-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtc</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prtc-3-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description>Radian mode in (a); correct (b); walked away in (c)</description>
+      <testinput>
+        <name>ansa</name>
+        <value>w_rad</value>
+      </testinput>
+      <testinput>
+        <name>ansb</name>
+        <value>hb</value>
+      </testinput>
+      <testinput>
+        <name>ansc</name>
+        <value>w_away</value>
+      </testinput>
+      <expected>
+        <name>prta</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prta-4-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtb</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prtb-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtc</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prtc-4-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>5</testcase>
+      <description>Correct (a); eye height subtracted in (b); angle in radians in (c)</description>
+      <testinput>
+        <name>ansa</name>
+        <value>ha</value>
+      </testinput>
+      <testinput>
+        <name>ansb</name>
+        <value>w_sub</value>
+      </testinput>
+      <testinput>
+        <name>ansc</name>
+        <value>w_crad</value>
+      </testinput>
+      <expected>
+        <name>prta</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prta-1-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtb</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prtb-4-T</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtc</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prtc-5-T</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>6</testcase>
+      <description>Other wrong answers</description>
+      <testinput>
+        <name>ansa</name>
+        <value>ha+100</value>
+      </testinput>
+      <testinput>
+        <name>ansb</name>
+        <value>hb+200</value>
+      </testinput>
+      <testinput>
+        <name>ansc</name>
+        <value>hc+30</value>
+      </testinput>
+      <expected>
+        <name>prta</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prta-4-F</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtb</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prtb-4-F</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtc</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.1000000</expectedpenalty>
+        <expectedanswernote>prtc-5-F</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>7</testcase>
+      <description>Invalid: tan typed in (a), so (b) and (c), which use (a) for follow-through, are not marked either</description>
+      <testinput>
+        <name>ansa</name>
+        <value>distance*tan(theta)</value>
+      </testinput>
+      <testinput>
+        <name>ansb</name>
+        <value>hb</value>
+      </testinput>
+      <testinput>
+        <name>ansc</name>
+        <value>hc</value>
+      </testinput>
+      <expected>
+        <name>prta</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtb</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prtc</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
       </expected>
     </qtest>
   </question>

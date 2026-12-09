@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Tangent length from an external point (INNODEMS)</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Two tangents are drawn from an external point \(T\) to a circle with centre \(O\) and radius \({@r@}\) cm. The tangents touch the circle at \(A\) and \(B\), and \(OT = {@OT@}\) cm.</p>
+
+<div style="text-align:center;" role="img" aria-label="A circle with centre O and radius {#r#} cm. Tangents from the external point T touch the circle at A and B. OT = {#OT#} cm, and the radii OA and OB meet the tangents at right angles.">
+[[jsxgraph width="460px" height="320px"]]
+var r = {#r#}, d = {#OT#};
+var a = Math.acos(r / d), p = 0.18 * d;
+var board = JXG.JSXGraph.initBoard(divid, {boundingbox: [-r - p, r + p, d + p, -r - p],
+    keepaspectratio: true, axis: false, showCopyright: false, showNavigation: false});
+
+function lbl(x, y, txt) {
+    board.create('text', [x, y, txt], {anchorX: 'middle', anchorY: 'middle', fontSize: 13, fixed: true, highlight: false,
+        cssStyle: 'color:#333;background-color:#fff;padding:0 2px;border-radius:3px;white-space:nowrap;'});
+}
+function pt(c, name, ox, oy) {
+    return board.create('point', c, {name: name, size: 2, fixed: true, fillColor: '#333', strokeColor: '#333',
+        label: {offset: [ox, oy], anchorX: 'middle', anchorY: 'middle'}});
+}
+
+var Oc = [0, 0], Tc = [d, 0], Ac = [r * Math.cos(a), r * Math.sin(a)], Bc = [r * Math.cos(a), -r * Math.sin(a)];
+board.create('circle', [Oc, r], {strokeColor: '#178a8a', strokeWidth: 1.5, fixed: true});
+board.create('segment', [Tc, Ac], {strokeColor: '#333', strokeWidth: 1.5, fixed: true});
+board.create('segment', [Tc, Bc], {strokeColor: '#333', strokeWidth: 1.5, fixed: true});
+board.create('segment', [Oc, Ac], {strokeColor: '#555', strokeWidth: 1, fixed: true});
+board.create('segment', [Oc, Bc], {strokeColor: '#555', strokeWidth: 1, fixed: true});
+board.create('segment', [Oc, Tc], {strokeColor: '#555', strokeWidth: 1, dash: 2, fixed: true});
+pt(Oc, 'O', -10, 0); pt(Tc, 'T', 10, 0); pt(Ac, 'A', 0, 12); pt(Bc, 'B', 0, -12);
+lbl(Ac[0] / 2 - 0.06 * d, Ac[1] / 2 + 0.04 * d, r + ' cm');
+lbl(d / 2, -0.06 * d, d + ' cm');
+[[/jsxgraph]]
+</div>
+
+<p>(a) Find the length of the tangent \(TA\).</p>
+<div>\( TA = \) [[input:ans1]]\(\text{ cm}\) [[validation:ans1]] [[feedback:prt1]]</div>
+<p>(b) Find the area of the quadrilateral \(OATB\).</p>
+<div>Area \( = \) [[input:ans2]]\(\text{ cm}^2\) [[validation:ans2]] [[feedback:prt2]]</div>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>A tangent is perpendicular to the radius at the point of tangency, so \(\angle OAT = 90^\circ\) and triangle \(OAT\) is right-angled at \(A\). Its hypotenuse is \(OT\).</p>
+<p>(a) By Pythagoras' theorem,</p>
+\[ TA^2 = OT^2 - OA^2 = {@OT@}^2 - {@r@}^2 = {@OT^2 - r^2@}, \quad\text{so}\quad TA = \sqrt{{@OT^2 - r^2@}} = {@ta_t@}\text{ cm}. \]
+<p>(b) The tangents from \(T\) are equal, so triangles \(OAT\) and \(OBT\) are congruent. Each has area \(\tfrac{1}{2}\times OA\times TA\), so</p>
+\[ \text{Area of } OATB = 2\times\tfrac{1}{2}\times{@r@}\times{@ta_t@} = {@ta_area@}\text{ cm}^2. \]]]></text>
+    </generalfeedback>
+    <defaultgrade>2</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+    <stackversion>
+      <text>2026063000</text>
+    </stackversion>
+    <questionvariables>
+      <text>/* Pythagorean triples (r, TA, OT) so that the tangent length is a whole number. */
+triples : [[3,4,5],[5,12,13],[8,15,17],[6,8,10],[7,24,25],[9,12,15],[20,21,29],[12,16,20]];
+sel : rand(triples);
+r : sel[1];
+OT : sel[3];
+ta_t : sel[2];                    /* tangent length TA */
+ta_area : r*ta_t;                 /* kite OATB = two right triangles of area r*TA/2 */
+wrong_nosqrt : OT^2 - r^2;        /* gave TA^2 */
+wrong_add : sqrt(OT^2 + r^2);     /* added the squares (treated TA as the hypotenuse) */
+wrong_half : r*ta_t/2;            /* area of one triangle only */</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text/>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>\( r={@r@},\ OT={@OT@};\ TA={@ta_t@},\ \text{area}={@ta_area@} \)</text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Daniel Murunga</p><p id="concept"></p><p id="reviewer"></p><p id="reviewer"></p><p id="description">Given the radius of a circle and the distance from its centre to an external point T, the student uses the tangent-radius right angle and Pythagoras' theorem to find the tangent length TA and the area of the kite OATB.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[[[commonstring key="symbolicprtcorrectfeedback"/]] [[commonstring key="defaultprtcorrectfeedback"/]]]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[[[commonstring key="symbolicprtpartiallycorrectfeedback"/]] [[commonstring key="defaultprtpartiallycorrectfeedback"/]]]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[[[commonstring key="symbolicprtincorrectfeedback"/]] [[commonstring key="defaultprtincorrectfeedback"/]]]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
+    <variantsselectionseed/>
+    <input>
+      <name>ans1</name>
+      <type>numerical</type>
+      <tans>ta_t</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>numerical</type>
+      <tans>ta_area</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct TA = sqrt(OT^2 - r^2).</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>ta_t</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-correct</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Gave TA^2 (forgot the square root).</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>wrong_nosqrt</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-nosqrt</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You have found \(TA^2\). The length \(TA\) is the <em>square root</em> of that. Try again.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt1-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Added the squares, treating TA as the hypotenuse.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>wrong_add</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-added</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You added the squares. The right angle is at \(A\), so the hypotenuse of triangle \(OAT\) is \(OT\), the longest side. Subtract: \(TA^2 = OT^2 - OA^2\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-incorrect</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>The radius \(OA\) is perpendicular to the tangent at \(A\). Use Pythagoras' theorem in triangle \(OAT\), whose hypotenuse is \(OT\).</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct kite area r*TA.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>ta_area</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-correct</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Area of only one triangle.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>wrong_half</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-onetriangle</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>That is the area of triangle \(OAT\) only. The quadrilateral \(OATB\) is made of two equal triangles, \(OAT\) and \(OBT\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-incorrect</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>Split \(OATB\) along \(OT\) into two right-angled triangles. Each has base \(OA\) and height \(TA\).</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1</deployedseed>
+    <deployedseed>2</deployedseed>
+    <deployedseed>3</deployedseed>
+    <deployedseed>5</deployedseed>
+    <deployedseed>7</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Both correct</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta_t</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_area</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Forgot the square root, area of one triangle</description>
+      <testinput>
+        <name>ans1</name>
+        <value>wrong_nosqrt</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>wrong_half</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-nosqrt</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt2-0-F | prt2-onetriangle</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Added the squares, other wrong area</description>
+      <testinput>
+        <name>ans1</name>
+        <value>float(wrong_add)</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_area+1</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-added</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt2-0-F | prt2-incorrect</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description>Other wrong TA</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta_t+1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_area</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-1-F | prt1-incorrect</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>5</testcase>
+      <description>A letter in the number box (invalid)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>t</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_area</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>

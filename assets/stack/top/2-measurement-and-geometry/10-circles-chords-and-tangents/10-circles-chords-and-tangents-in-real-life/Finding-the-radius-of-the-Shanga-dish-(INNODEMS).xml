@@ -1,0 +1,409 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<quiz>
+  <question type="stack">
+    <name>
+      <text>Finding the radius of the Shanga dish (INNODEMS)</text>
+    </name>
+    <questiontext format="html">
+      <text><![CDATA[<p>Archaeologists at Shanga on Pate Island found a fragment of the rim of a circular Chinese dish. To find the dish's original radius, a student lays a straight ruler across the fragment. The ruler meets the rim at \(A\) and \(B\), so \(AB = {@chord@}\) cm. From the midpoint \(M\) of \(AB\), the student measures straight across to the rim at \(C\), at right angles to the ruler, and finds \(CM = {@h@}\) cm. The line \(CM\), extended, is a diameter \(CD\) of the dish.</p>
+
+<div style="text-align:center;" role="img" aria-label="An arc of a circle with a chord AB of length {#chord#} cm. M is the midpoint of AB. A perpendicular from M meets the arc at C, with CM = {#h#} cm. Dashed, the rest of the circle and the diameter CD through M.">
+[[jsxgraph width="420px" height="360px"]]
+var R = {#ta_R#}, h = {#h#}, half = {#half#};
+var y = R - h, p = 0.15 * R;
+var board = JXG.JSXGraph.initBoard(divid, {boundingbox: [-R - p, R + p, R + p, -R - p],
+    keepaspectratio: true, axis: false, showCopyright: false, showNavigation: false});
+
+function lbl(x, y, txt) {
+    board.create('text', [x, y, txt], {anchorX: 'middle', anchorY: 'middle', fontSize: 13, fixed: true, highlight: false,
+        cssStyle: 'color:#333;background-color:#fff;padding:0 2px;border-radius:3px;white-space:nowrap;'});
+}
+function pt(c, name, ox, oy) {
+    return board.create('point', c, {name: name, size: 2, fixed: true, fillColor: '#333', strokeColor: '#333',
+        label: {offset: [ox, oy], anchorX: 'middle', anchorY: 'middle'}});
+}
+
+var a1 = Math.atan2(y, half), a2 = Math.atan2(y, -half);
+board.create('circle', [[0, 0], R], {strokeColor: '#bbb', dash: 2, fixed: true});
+board.create('arc', [[0, 0], [R * Math.cos(a1), R * Math.sin(a1)], [R * Math.cos(a2), R * Math.sin(a2)]], {strokeColor: '#178a8a', strokeWidth: 3, fixed: true});
+board.create('segment', [[-half, y], [half, y]], {strokeColor: '#333', strokeWidth: 1.5, fixed: true});
+board.create('segment', [[0, R], [0, y]], {strokeColor: '#333', strokeWidth: 1.5, fixed: true});
+board.create('segment', [[0, y], [0, -R]], {strokeColor: '#999', dash: 2, fixed: true});
+pt([-half, y], 'A', -10, -8); pt([half, y], 'B', 10, -8); pt([0, y], 'M', 10, -10);
+pt([0, R], 'C', 10, 10); pt([0, -R], 'D', 10, -10);
+lbl(half / 2, y - 0.09 * R, half + ' cm');
+lbl(0.13 * R, (R + y) / 2, h + ' cm');
+[[/jsxgraph]]
+</div>
+
+<p>(a) Use the intersecting chords theorem to find \(MD\).</p>
+<div>\( MD = \) [[input:ans1]]\(\text{ cm}\) [[validation:ans1]] [[feedback:prt1]]</div>
+<p>(b) Find the original radius of the dish.</p>
+<div>Radius \( = \) [[input:ans2]]\(\text{ cm}\) [[validation:ans2]] [[feedback:prt2]]</div>]]></text>
+    </questiontext>
+    <generalfeedback format="html">
+      <text><![CDATA[<h3>Worked Solution</h3>
+<p>The perpendicular from the midpoint of a chord passes through the centre, so \(CD\) is a diameter and it bisects \(AB\) at \(M\). Then \(AM = MB = \tfrac{1}{2}\times{@chord@} = {@half@}\) cm.</p>
+<p>(a) The chords \(AB\) and \(CD\) cross at \(M\), so by the intersecting chords theorem</p>
+\[ AM\times MB = CM\times MD \quad\Rightarrow\quad {@half@}\times{@half@} = {@h@}\times MD \quad\Rightarrow\quad MD = \frac{{@half^2@}}{{@h@}} = {@ta_md@}\text{ cm}. \]
+<p>(b) The diameter is \(CD = CM + MD = {@h@} + {@ta_md@} = {@2*ta_R@}\) cm, so the radius is \(\tfrac{1}{2}\times{@2*ta_R@} = {@ta_R@}\) cm.</p>]]></text>
+    </generalfeedback>
+    <defaultgrade>2</defaultgrade>
+    <penalty>0.3333333</penalty>
+    <hidden>0</hidden>
+    <idnumber/>
+    <stackversion>
+      <text>2026063000</text>
+    </stackversion>
+    <questionvariables>
+      <text>/* (R, h, half-chord) with half^2 = h*(2R - h), so every length is a whole number. */
+data : [[20,4,12],[25,5,15],[13,8,12],[17,2,8],[10,4,8],[30,6,18],[15,6,12],[26,2,10]];
+sel : rand(data);
+ta_R : sel[1];
+h : sel[2];
+half : sel[3];
+chord : 2*half;
+ta_md : half^2/h;                  /* AM*MB = CM*MD */
+wrong_nodiv : half^2;              /* forgot to divide by CM */
+wrong_diam : 2*ta_R;               /* gave the diameter */
+wrong_noh : ta_md/2;               /* halved MD without adding CM */</text>
+    </questionvariables>
+    <specificfeedback format="html">
+      <text/>
+    </specificfeedback>
+    <questionnote format="moodle_auto_format">
+      <text>\( AB={@chord@},\ CM={@h@};\ MD={@ta_md@},\ R={@ta_R@} \)</text>
+    </questionnote>
+    <questiondescription format="html">
+      <text><![CDATA[<p id="author">Daniel Murunga</p><p id="concept"></p><p id="reviewer"></p><p id="reviewer"></p><p id="description">Given a chord across the fragment of a circular dish and the depth of the arc above its midpoint, the student uses the intersecting chords theorem to find the rest of the diameter and the original radius of the dish.</p>]]></text>
+    </questiondescription>
+    <questionsimplify>1</questionsimplify>
+    <assumepositive>0</assumepositive>
+    <assumereal>0</assumereal>
+    <prtcorrect format="html">
+      <text><![CDATA[[[commonstring key="symbolicprtcorrectfeedback"/]] [[commonstring key="defaultprtcorrectfeedback"/]]]]></text>
+    </prtcorrect>
+    <prtpartiallycorrect format="html">
+      <text><![CDATA[[[commonstring key="symbolicprtpartiallycorrectfeedback"/]] [[commonstring key="defaultprtpartiallycorrectfeedback"/]]]]></text>
+    </prtpartiallycorrect>
+    <prtincorrect format="html">
+      <text><![CDATA[[[commonstring key="symbolicprtincorrectfeedback"/]] [[commonstring key="defaultprtincorrectfeedback"/]]]]></text>
+    </prtincorrect>
+    <decimals>.</decimals>
+    <scientificnotation>*10</scientificnotation>
+    <multiplicationsign>dot</multiplicationsign>
+    <sqrtsign>1</sqrtsign>
+    <complexno>i</complexno>
+    <inversetrig>cos-1</inversetrig>
+    <logicsymbol>lang</logicsymbol>
+    <matrixparens>[</matrixparens>
+    <isbroken>0</isbroken>
+    <prescribedmetadata/>
+    <metadata/>
+    <variantsselectionseed/>
+    <input>
+      <name>ans1</name>
+      <type>numerical</type>
+      <tans>ta_md</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <input>
+      <name>ans2</name>
+      <type>numerical</type>
+      <tans>ta_R</tans>
+      <boxsize>5</boxsize>
+      <strictsyntax>1</strictsyntax>
+      <insertstars>0</insertstars>
+      <syntaxhint/>
+      <syntaxattribute>0</syntaxattribute>
+      <forbidwords/>
+      <allowwords/>
+      <forbidfloat>0</forbidfloat>
+      <requirelowestterms>0</requirelowestterms>
+      <checkanswertype>0</checkanswertype>
+      <mustverify>1</mustverify>
+      <showvalidation>3</showvalidation>
+      <options/>
+    </input>
+    <prt>
+      <name>prt1</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct MD = AM*MB/CM.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>ta_md</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-correct</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt1-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Gave AM*MB without dividing by CM.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans1</sans>
+        <tans>wrong_nodiv</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt1-nodiv</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You have found \(AM\times MB\). The theorem says this equals \(CM\times MD\), so divide by \(CM\) to find \(MD\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt1-incorrect</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>\(M\) is the midpoint of \(AB\), so \(AM = MB = \tfrac{1}{2}AB\). Then use \(AM\times MB = CM\times MD\).</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <prt>
+      <name>prt2</name>
+      <value>1.0000000</value>
+      <autosimplify>1</autosimplify>
+      <feedbackstyle>1</feedbackstyle>
+      <feedbackvariables>
+        <text/>
+      </feedbackvariables>
+      <node>
+        <name>0</name>
+        <description>Correct radius.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>ta_R</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>0</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>1</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-correct</trueanswernote>
+        <truefeedback format="html">
+          <text/>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>1</falsenextnode>
+        <falseanswernote>prt2-0-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>1</name>
+        <description>Gave the diameter CD.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>wrong_diam</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-diameter</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>That is the diameter \(CD\). The radius is half of it.</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>2</falsenextnode>
+        <falseanswernote>prt2-1-F</falseanswernote>
+        <falsefeedback format="html">
+          <text/>
+        </falsefeedback>
+      </node>
+      <node>
+        <name>2</name>
+        <description>Halved MD without adding CM.</description>
+        <answertest>NumAbsolute</answertest>
+        <sans>ans2</sans>
+        <tans>wrong_noh</tans>
+        <testoptions>0.01</testoptions>
+        <quiet>1</quiet>
+        <truescoremode>=</truescoremode>
+        <truescore>0</truescore>
+        <truepenalty/>
+        <truenextnode>-1</truenextnode>
+        <trueanswernote>prt2-noCM</trueanswernote>
+        <truefeedback format="html">
+          <text><![CDATA[<p>You halved \(MD\), but \(MD\) is only part of the diameter. The whole diameter is \(CD = CM + MD\).</p>]]></text>
+        </truefeedback>
+        <falsescoremode>=</falsescoremode>
+        <falsescore>0</falsescore>
+        <falsepenalty/>
+        <falsenextnode>-1</falsenextnode>
+        <falseanswernote>prt2-incorrect</falseanswernote>
+        <falsefeedback format="html">
+          <text><![CDATA[<p>The diameter is \(CD = CM + MD\), and the radius is half of the diameter.</p>]]></text>
+        </falsefeedback>
+      </node>
+    </prt>
+    <deployedseed>1</deployedseed>
+    <deployedseed>2</deployedseed>
+    <deployedseed>3</deployedseed>
+    <deployedseed>5</deployedseed>
+    <deployedseed>7</deployedseed>
+    <qtest>
+      <testcase>1</testcase>
+      <description>Both correct</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta_md</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_R</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>2</testcase>
+      <description>Forgot to divide, gave the diameter</description>
+      <testinput>
+        <name>ans1</name>
+        <value>wrong_nodiv</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>wrong_diam</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-nodiv</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt2-0-F | prt2-diameter</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>3</testcase>
+      <description>Other MD, halved MD only</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta_md+1</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>wrong_noh</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt1-0-F | prt1-incorrect</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt2-0-F | prt2-1-F | prt2-noCM</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>4</testcase>
+      <description>Other wrong radius</description>
+      <testinput>
+        <name>ans1</name>
+        <value>ta_md</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_R+1</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt1-correct</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>0.0000000</expectedscore>
+        <expectedpenalty>0.3333333</expectedpenalty>
+        <expectedanswernote>prt2-0-F | prt2-1-F | prt2-incorrect</expectedanswernote>
+      </expected>
+    </qtest>
+    <qtest>
+      <testcase>5</testcase>
+      <description>A letter in the number box (invalid)</description>
+      <testinput>
+        <name>ans1</name>
+        <value>m</value>
+      </testinput>
+      <testinput>
+        <name>ans2</name>
+        <value>ta_R</value>
+      </testinput>
+      <expected>
+        <name>prt1</name>
+        <expectedscore/>
+        <expectedpenalty/>
+        <expectedanswernote>NULL</expectedanswernote>
+      </expected>
+      <expected>
+        <name>prt2</name>
+        <expectedscore>1.0000000</expectedscore>
+        <expectedpenalty>0.0000000</expectedpenalty>
+        <expectedanswernote>prt2-correct</expectedanswernote>
+      </expected>
+    </qtest>
+  </question>
+</quiz>
